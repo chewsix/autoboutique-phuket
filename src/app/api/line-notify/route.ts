@@ -103,12 +103,25 @@ export async function POST(req: NextRequest) {
       process.env.LINE_TOKEN ||
       '';
 
-    const adminUserId =
-      process.env.LINE_ADMIN_USER_ID ||
-      process.env.LINE_DEFAULT_USER_ID ||
-      process.env.LINE_USER_ID ||
-      process.env.LINE_TARGET_USER_ID ||
-      '';
+    const rawAdminIds = [
+      process.env.LINE_ADMIN_USER_IDS,
+      process.env.LINE_ADMIN_USER_ID,
+      process.env.LINE_DEFAULT_USER_ID,
+      process.env.LINE_USER_ID,
+      process.env.LINE_TARGET_USER_ID,
+    ]
+      .filter(Boolean)
+      .join(',');
+
+    const adminUserIds = Array.from(
+      new Set(
+        rawAdminIds
+          .split(',')
+          .map((id) => id.trim())
+          .filter((id) => id.length >= 10)
+      )
+    );
+    const adminUserId = adminUserIds[0] || '';
 
     // Real customer LINE user ID (direct, auto-resolved from webhook cache, or active tester session)
     const directUserId =
@@ -638,9 +651,10 @@ export async function POST(req: NextRequest) {
         }
 
         // 2. Always notify studio admin of incoming bookings
-        if (adminUserId) {
+        if (adminUserIds.length > 0) {
           const adminText = `🔔 [แจ้งเตือนสตูดิโอ] มีคิวจองใหม่ #${bookingId}\n🚗 รถยนต์: ${carInfo}\n👤 ลูกค้า: ${customerName} (${phone})\n📅 นัดหมาย: ${date} (${timeSlot} น.)\n💰 ชำระ: ${paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `฿${paidAmount.toLocaleString()}`}\n📱 LINE ลูกค้า: ${customerUserId ? 'ส่งแจ้งเตือนลูกค้าแล้ว' : 'ยังไม่ผูก LINE'}`;
-          adminSent = await sendPush(adminUserId, adminFlexMessage, adminText);
+          const results = await Promise.all(adminUserIds.map((id) => sendPush(id, adminFlexMessage, adminText)));
+          adminSent = results.some(Boolean);
         }
       } else {
         // Stage update:
@@ -654,9 +668,10 @@ export async function POST(req: NextRequest) {
         }
 
         // 2. ALWAYS notify studio admin / developer of stage updates so operations & tests are immediately visible
-        if (adminUserId) {
+        if (adminUserIds.length > 0) {
           const adminStageText = `🚗 [Autoboutique Phuket] อัปเดตสถานะรถสด!\nทะเบียน/รถ: ${carInfo} (#${bookingId})\n👤 ลูกค้า: ${customerName} (${phone})\n📍 ขั้นตอนที่ ${stageNumber}/5: ${stageName}\n📱 ลูกค้า: ${customerUserId ? 'ส่งแจ้งเตือนลูกค้าแล้ว' : 'ยังไม่ผูก LINE'}\n🌐 เช็กสถานะสด: https://autoboutique-phuket.vercel.app/`;
-          adminSent = await sendPush(adminUserId, adminStageFlexMessage, adminStageText);
+          const results = await Promise.all(adminUserIds.map((id) => sendPush(id, adminStageFlexMessage, adminStageText)));
+          adminSent = results.some(Boolean);
         }
       }
     }
@@ -684,6 +699,7 @@ export async function POST(req: NextRequest) {
       success: true,
       deliveredToCustomer: customerSent,
       deliveredToAdmin: adminSent,
+      adminRecipientsCount: adminUserIds.length,
       customerUserId: customerUserId ? `${customerUserId.slice(0, 4)}...${customerUserId.slice(-4)}` : null,
       adminUserId: adminUserId ? `${adminUserId.slice(0, 4)}...${adminUserId.slice(-4)}` : null,
       message: customerSent
