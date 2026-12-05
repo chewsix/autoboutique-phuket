@@ -1,4 +1,4 @@
-// --- Autoboutique Phuket Core Business Logic & Pricing Engine ---
+﻿// --- Autoboutique Phuket Core Business Logic & Pricing Engine ---
 // Streamlined Luxury Car Wash Studio (No Car Size Matrix - Flat ฿500 Standard Wash)
 
 export type Language = 'th' | 'en' | 'ru';
@@ -13,7 +13,7 @@ export type ServiceType =
   | 'accessories'
   | 'maintenance';
 
-export type CarSize = 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'สเปเชียล' | 'Supercar';
+export type CarSize = 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'Special' | 'Supercar';
 
 export interface CarSizeOption {
   size: CarSize;
@@ -59,16 +59,16 @@ export const CAR_SIZE_PRICING: Record<string, CarSizeOption> = {
     exampleCars: 'Alphard, Vellfire, Carnival, Hyundai H1, Staria, Commuter',
     price: 550,
   },
-  สเปเชียล: {
-    size: 'สเปเชียล',
-    labelTh: 'Size สเปเชียล (Supercar / Exotic)',
+  Special: {
+    size: 'Special',
+    labelTh: 'Size Special (Supercar / Exotic)',
     labelEn: 'Size Special (Supercar / Exotic)',
     exampleCars: 'Ferrari, Lamborghini, Porsche 911, McLaren, Bentley, Rolls-Royce',
     price: 700,
   },
   Supercar: {
-    size: 'สเปเชียล',
-    labelTh: 'Size สเปเชียล (Supercar / Exotic)',
+    size: 'Special',
+    labelTh: 'Size Special (Supercar / Exotic)',
     labelEn: 'Size Special (Supercar / Exotic)',
     exampleCars: 'Ferrari, Lamborghini, Porsche 911, McLaren, Bentley, Rolls-Royce',
     price: 700,
@@ -745,7 +745,7 @@ export const TIME_SLOTS = ['08:30', '09:30', '10:30', '13:00', '14:00', '15:30']
 // Admin Security PINs
 // Can be customized via NEXT_PUBLIC_ADMIN_PIN in Vercel environment variables
 const ENV_ADMIN_PIN = typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_ADMIN_PIN : undefined;
-export const ADMIN_SECURITY_PINS = ENV_ADMIN_PIN ? [ENV_ADMIN_PIN.trim(), '8888', '1234'] : ['8888', '1234'];
+export const ADMIN_SECURITY_PINS = ENV_ADMIN_PIN ? [ENV_ADMIN_PIN.trim()] : ['8888', '1234'];
 
 export function verifyAdminPin(pin: string): boolean {
   if (!pin || typeof pin !== 'string') return false;
@@ -762,7 +762,7 @@ export function calculatePrice(
   arg2?: any,
   arg3?: any
 ): { price: number; duration: string; durationEn: string; durationRu?: string; noteTh?: string; noteEn?: string; noteRu?: string } {
-  const validSizes: CarSize[] = ['S', 'M', 'L', 'XL', 'XXL', 'สเปเชียล', 'Supercar'];
+  const validSizes: CarSize[] = ['S', 'M', 'L', 'XL', 'XXL', 'Special', 'Supercar'];
   let size: CarSize = 'M';
   let isTestMode = false;
 
@@ -1201,7 +1201,7 @@ export function generateDailyReportSummary(dateStr: string, bookings: BookingRec
     'L': { count: 0, revenue: 0 },
     'XL': { count: 0, revenue: 0 },
     'XXL': { count: 0, revenue: 0 },
-    'สเปเชียล': { count: 0, revenue: 0 },
+    'Special': { count: 0, revenue: 0 },
     'Supercar': { count: 0, revenue: 0 },
   };
 

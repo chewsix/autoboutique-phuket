@@ -29,12 +29,19 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: false, error: 'Unauthorized: Missing LINE signature' }, { status: 401 });
       }
       const expectedSignature = crypto.createHmac('sha256', CHANNEL_SECRET).update(rawBody).digest('base64');
-      if (signature !== expectedSignature) {
+      const sigBuf = Buffer.from(signature);
+      const expectedBuf = Buffer.from(expectedSignature);
+      if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
         return NextResponse.json({ success: false, error: 'Unauthorized: Invalid LINE signature' }, { status: 401 });
       }
     }
 
-    const body = rawBody ? JSON.parse(rawBody) : {};
+    let body: any = {};
+    try {
+      body = rawBody ? JSON.parse(rawBody) : {};
+    } catch {
+      return NextResponse.json({ success: false, error: 'Invalid JSON payload' }, { status: 400 });
+    }
     const events = body.events || [];
 
     for (const event of events) {

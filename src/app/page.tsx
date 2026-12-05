@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
@@ -122,7 +122,7 @@ import {
   upsertRemotePackage,
 } from '@/utils/supabaseClient';
 
-// Initial Realistic Car Wash Bookings (Car Size Matrix: S, M, L, XL, XXL, สเปเชียล)
+// Initial Realistic Car Wash Bookings (Car Size Matrix: S, M, L, XL, XXL, Special)
 const INITIAL_BOOKINGS: BookingRecord[] = [
   {
     id: 'BK-001',
@@ -223,7 +223,7 @@ const INITIAL_BOOKINGS: BookingRecord[] = [
     carColor: 'เหลือง Racing Yellow',
     licensePlate: '111 ภูเก็ต',
     carInfo: 'Porsche 911 (111 ภูเก็ต)',
-    size: 'สเปเชียล',
+    size: 'Special',
     service: 'ล้างรถพรีเมียม & ดูดฝุ่นภายใน',
     date: '2026-11-26',
     status: 'completed',
@@ -1896,7 +1896,7 @@ export default function AutoboutiqueApp() {
                 </div>
               </div>
 
-              {/* Dynamic Vehicle Size Matrix (S, M, L, XL, XXL, สเปเชียล) */}
+              {/* Dynamic Vehicle Size Matrix (S, M, L, XL, XXL, Special) */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
@@ -1909,7 +1909,7 @@ export default function AutoboutiqueApp() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {(['S', 'M', 'L', 'XL', 'XXL', 'สเปเชียล'] as CarSize[]).map((szKey) => {
+                  {(['S', 'M', 'L', 'XL', 'XXL', 'Special'] as CarSize[]).map((szKey) => {
                     const szInfo = CAR_SIZE_PRICING[szKey];
                     const isSelected = selectedCarSize === szKey;
                     const displayAmt = isTestPriceMode ? 1 : szInfo.price;
@@ -1939,7 +1939,7 @@ export default function AutoboutiqueApp() {
                                 : 'border-slate-600 bg-slate-800 text-slate-300'
                             }`}
                           >
-                            {szKey === 'สเปเชียล' ? 'SP' : szKey}
+                            {szKey === 'Special' ? 'SP' : szKey}
                           </div>
                           <div className="truncate">
                             <div className="flex items-center gap-1.5">
@@ -1948,7 +1948,7 @@ export default function AutoboutiqueApp() {
                               }`}>
                                 {isTh ? szInfo.labelTh : szInfo.labelEn}
                               </p>
-                              {szKey === 'สเปเชียล' && (
+                              {szKey === 'Special' && (
                                 <span className="px-1.5 py-0.2 rounded text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">
                                   Supercar
                                 </span>
@@ -2258,7 +2258,7 @@ export default function AutoboutiqueApp() {
                     setFormCarColor('เหลือง Racing Yellow');
                     setFormLicensePlate('111 ภูเก็ต');
                     setFormCar('Porsche 911 GT3 RS (เหลือง Racing Yellow) 111 ภูเก็ต');
-                    setSelectedCarSize('สเปเชียล');
+                    setSelectedCarSize('Special');
                     showToast(isTh ? '⚡ กรอกข้อมูลทดสอบด่วนเรียบร้อย (คุณกรกนก • Porsche 911)' : '⚡ Test data auto-filled', 2500);
                   }}
                   className="text-[11px] font-semibold text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:underline flex items-center gap-1 transition"
@@ -3090,7 +3090,7 @@ export default function AutoboutiqueApp() {
                         type="text"
                         value={adminSearchTerm}
                         onChange={(e) => setAdminSearchTerm(e.target.value)}
-                        placeholder={isTh ? 'ค้นหาคิวงาน, ทะเบียน, รุ่นรถ, สีรถ, ไซส์ (S/M/L/XL/XXL/สเปเชียล)...' : 'Search plate, model, color, size...'}
+                        placeholder={isTh ? 'ค้นหาคิวงาน, ทะเบียน, รุ่นรถ, สีรถ, ไซส์ (S/M/L/XL/XXL/Special)...' : 'Search plate, model, color, size...'}
                         className="w-full pl-8 pr-8 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500"
                       />
                       {adminSearchTerm && (
@@ -3105,13 +3105,13 @@ export default function AutoboutiqueApp() {
                     </div>
                   </div>
 
-                  {/* Vehicle Size Filter Pills (S, M, L, XL, XXL, สเปเชียล) */}
+                  {/* Vehicle Size Filter Pills (S, M, L, XL, XXL, Special) */}
                   <div className="flex items-center gap-1.5 overflow-x-auto text-xs pt-1.5 border-t border-slate-800/60">
                     <span className="text-[11px] text-slate-400 font-semibold mr-1 shrink-0 flex items-center gap-1">
                       <Car className="w-3 h-3 text-blue-400" />
                       <span>{isTh ? 'กรองตามขนาดรถ:' : 'Filter Size:'}</span>
                     </span>
-                    {(['all', 'S', 'M', 'L', 'XL', 'XXL', 'สเปเชียล'] as ('all' | CarSize)[]).map((sz) => {
+                    {(['all', 'S', 'M', 'L', 'XL', 'XXL', 'Special'] as ('all' | CarSize)[]).map((sz) => {
                       const count = sz === 'all'
                         ? bookings.filter((b) => b.status !== 'cancelled').length
                         : bookings.filter((b) => b.status !== 'cancelled' && (b.size || 'M') === sz).length;
@@ -3531,14 +3531,14 @@ export default function AutoboutiqueApp() {
                       </div>
                     </div>
 
-                    {/* Breakdown by Vehicle Size (S, M, L, XL, XXL, สเปเชียล) */}
+                    {/* Breakdown by Vehicle Size (S, M, L, XL, XXL, Special) */}
                     <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <Car className="w-3.5 h-3.5 text-blue-400" />
                         <span>{isTh ? 'สรุปยอดแยกตามขนาดรถ (Vehicle Size Breakdown):' : 'Size Breakdown:'}</span>
                       </h4>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                        {(['S', 'M', 'L', 'XL', 'XXL', 'สเปเชียล'] as CarSize[]).map((sz) => {
+                        {(['S', 'M', 'L', 'XL', 'XXL', 'Special'] as CarSize[]).map((sz) => {
                           const item = dailyReport.sizeBreakdown[sz];
                           return (
                             <div key={sz} className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">

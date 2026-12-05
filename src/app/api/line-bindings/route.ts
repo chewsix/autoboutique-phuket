@@ -9,7 +9,33 @@ import {
   getLastActiveLineUserId,
 } from '@/utils/lineBindings';
 
-export async function GET() {
+const INTERNAL_API_SECRET = process.env.INTERNAL_API_SECRET;
+
+function isAuthorizedRequest(req: NextRequest): boolean {
+  const authHeader = req.headers.get('x-internal-secret');
+  const secFetchSite = req.headers.get('sec-fetch-site');
+  const origin = req.headers.get('origin');
+  const host = req.headers.get('host');
+
+  let isSameOrigin = secFetchSite === 'same-origin';
+  if (!isSameOrigin && origin && host) {
+    try {
+      isSameOrigin = new URL(origin).host === host;
+    } catch {
+      isSameOrigin = false;
+    }
+  }
+  const hasValidSecret = Boolean(INTERNAL_API_SECRET && authHeader === INTERNAL_API_SECRET);
+  if (INTERNAL_API_SECRET) {
+    return hasValidSecret || isSameOrigin;
+  }
+  return isSameOrigin || !origin;
+}
+
+export async function GET(req: NextRequest) {
+  if (!isAuthorizedRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized: Access forbidden' }, { status: 401 });
+  }
   const store = loadLineBindings();
   return NextResponse.json({
     success: true,
@@ -19,6 +45,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isAuthorizedRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized: Access forbidden' }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const { bookingId, phone, customerName, lineUserId, action } = body;

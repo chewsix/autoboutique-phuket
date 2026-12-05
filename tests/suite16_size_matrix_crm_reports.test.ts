@@ -1,4 +1,4 @@
-// tests/suite16_size_matrix_crm_reports.test.ts
+﻿// tests/suite16_size_matrix_crm_reports.test.ts
 // Unit Tests for Dynamic Car Size Matrix, Customer CRM Directory, and Multi-Scale Reports
 
 import { test, describe } from 'node:test';
@@ -19,14 +19,14 @@ import {
 } from '../src/utils/bookingLogic';
 
 describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Engine', () => {
-  test('TC-55: Dynamic Car Size Pricing Matrix (S, M, L, XL, XXL, สเปเชียล)', () => {
+  test('TC-55: Dynamic Car Size Pricing Matrix (S, M, L, XL, XXL, Special)', () => {
     // Official Size Pricing
     assert.equal(CAR_SIZE_PRICING['S'].price, 250, 'Size S base price must be ฿250');
     assert.equal(CAR_SIZE_PRICING['M'].price, 300, 'Size M base price must be ฿300');
     assert.equal(CAR_SIZE_PRICING['L'].price, 350, 'Size L base price must be ฿350');
     assert.equal(CAR_SIZE_PRICING['XL'].price, 450, 'Size XL base price must be ฿450');
     assert.equal(CAR_SIZE_PRICING['XXL'].price, 550, 'Size XXL base price must be ฿550');
-    assert.equal(CAR_SIZE_PRICING['สเปเชียล'].price, 700, 'Size สเปเชียล base price must be ฿700');
+    assert.equal(CAR_SIZE_PRICING['Special'].price, 700, 'Size Special base price must be ฿700');
 
     // Dynamic Calculation via calculatePrice
     const calcS = calculatePrice('wash', 'S', false);
@@ -37,12 +37,12 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
     assert.equal(calcXXL.price, 550);
     assert.ok(calcXXL.noteTh && calcXXL.noteTh.includes('ขนาด XXL'));
 
-    const calcSpecial = calculatePrice('wash', 'สเปเชียล', false);
+    const calcSpecial = calculatePrice('wash', 'Special', false);
     assert.equal(calcSpecial.price, 700);
-    assert.ok(calcSpecial.noteTh && calcSpecial.noteTh.includes('ขนาด สเปเชียล'));
+    assert.ok(calcSpecial.noteTh && calcSpecial.noteTh.includes('ขนาด Special'));
 
     // Test mode override (฿1 flat rate)
-    const testModeCalc = calculatePrice('wash', 'สเปเชียล', true);
+    const testModeCalc = calculatePrice('wash', 'Special', true);
     assert.equal(testModeCalc.price, 1, 'In test mode, price must be ฿1 flat rate');
   });
 
@@ -74,7 +74,7 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
         carColor: 'เหลือง',
         licensePlate: '111 ภูเก็ต',
         carInfo: 'Porsche 911 (111 ภูเก็ต)',
-        size: 'สเปเชียล',
+        size: 'Special',
         service: 'ล้างรถพรีเมียม',
         date: '2026-11-20',
         status: 'completed',
@@ -91,7 +91,7 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
         carColor: 'เหลือง',
         licensePlate: '111 ภูเก็ต',
         carInfo: 'Porsche 911 (111 ภูเก็ต)',
-        size: 'สเปเชียล',
+        size: 'Special',
         service: 'ล้างรถพรีเมียม',
         date: '2026-11-26',
         status: 'in_progress',
@@ -136,7 +136,7 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
     assert.ok(kornkanok, 'Customer กรกนก profile should exist');
     assert.equal(kornkanok.visitCount, 2, 'Visit count should be 2');
     assert.equal(kornkanok.totalSpent, 1400, 'Total spent should be 700 + 700 = 1400');
-    assert.equal(kornkanok.defaultSize, 'สเปเชียล');
+    assert.equal(kornkanok.defaultSize, 'Special');
     assert.equal(kornkanok.lastVisitDate, '2026-11-26');
     assert.equal(kornkanok.lineUserId, 'U1234567890');
   });
@@ -175,7 +175,7 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
         customerName: 'Customer Special',
         phone: '083-333-3333',
         carInfo: 'Ferrari',
-        size: 'สเปเชียล',
+        size: 'Special',
         service: 'Wash',
         date: '2026-11-25',
         status: 'completed',
@@ -217,7 +217,7 @@ describe('Suite 16: Dynamic Car Size Matrix, Customer CRM & Studio Reporting Eng
     assert.equal(daily.completedCars, 3);
     assert.equal(daily.inProgressCars, 1);
     assert.equal(daily.sizeBreakdown['S'].count, 1);
-    assert.equal(daily.sizeBreakdown['สเปเชียล'].count, 1);
+    assert.equal(daily.sizeBreakdown['Special'].count, 1);
     assert.equal(daily.paymentBreakdown.package.count, 1);
 
     // 2. Monthly Report for 2026-11

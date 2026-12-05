@@ -44,7 +44,14 @@ export async function POST(req: NextRequest) {
   const origin = req.headers.get('origin');
   const host = req.headers.get('host');
 
-  const isSameOrigin = secFetchSite === 'same-origin' || Boolean(origin && host && origin.includes(host));
+  let isSameOrigin = secFetchSite === 'same-origin';
+  if (!isSameOrigin && origin && host) {
+    try {
+      isSameOrigin = new URL(origin).host === host;
+    } catch {
+      isSameOrigin = false;
+    }
+  }
   const hasValidSecret = Boolean(INTERNAL_API_SECRET && authHeader === INTERNAL_API_SECRET);
 
   if (INTERNAL_API_SECRET && !hasValidSecret && !isSameOrigin) {
@@ -67,10 +74,10 @@ export async function POST(req: NextRequest) {
       bookingId,
       customerName,
       phone,
-      carInfo,
-      service,
-      timeSlot,
-      date,
+      carInfo = '',
+      service = '',
+      timeSlot = '',
+      date = '',
       paidAmount = 0,
       paymentMethod = 'promptpay',
       stageName = 'รับรถ & ตรวจสภาพก่อนล้าง',
@@ -159,7 +166,7 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    const isDone = stageName.includes('เสร็จ') || stageName.includes('ready') || stageNumber === 5;
+    const isDone = stageName.includes('เสร็จ') || stageName.includes('พร้อมรับรถ') || stageName.includes('ready') || stageNumber === 5;
     const isWashing = stageName.includes('ดำเนิน') || stageName.includes('progress') || stageNumber < 5;
 
     // Build Customer Flex Message Payload (Bubble format - Clean executive card)
@@ -168,8 +175,8 @@ export async function POST(req: NextRequest) {
       altText: isBookingConfirmed
         ? `✅ ยืนยันการจองคิวล้างรถสำเร็จ: ${carDisplay} (${date} เวลา ${timeSlot} น.)`
         : isDone
-        ? `✨ [Autoboutique Phuket] รถของคุณล้างเสร็จแล้ว: ${carDisplay}`
-        : `🚗 [Autoboutique Phuket] กำลังดำเนินการล้างรถของคุณ: ${carDisplay}`,
+        ? `✨ [Autoboutique Phuket] พร้อมรับรถ: ${carDisplay}`
+        : `🚗 [Autoboutique Phuket] กำลังดำเนินการ: ${carDisplay}`,
       contents: {
         type: 'bubble',
         header: {
@@ -190,8 +197,8 @@ export async function POST(req: NextRequest) {
               text: isBookingConfirmed
                 ? '✅ ยืนยันการจองคิวล้างรถสำเร็จ!'
                 : isDone
-                ? '✨ รถของคุณล้างเสร็จเรียบร้อยแล้ว!'
-                : '🚗 กำลังดำเนินการล้างรถของคุณ',
+                ? '✨ พร้อมรับรถ'
+                : '🚗 กำลังดำเนินการ',
               weight: 'bold',
               color: '#FFFFFF',
               size: 'md',
@@ -212,7 +219,7 @@ export async function POST(req: NextRequest) {
             },
             {
               type: 'text',
-              text: isDone ? 'สถานะ: รถสะอาดเงางาม 100% พร้อมรับรถ' : 'สถานะ: ช่างกำลังทำความสะอาดในช่องบริการ',
+              text: isDone ? 'สถานะ: พร้อมรับรถ' : 'สถานะ: กำลังดำเนินการ',
               size: 'xs',
               color: isDone ? '#059669' : '#1D4ED8',
               weight: 'bold',
@@ -281,7 +288,7 @@ export async function POST(req: NextRequest) {
                         { type: 'text', text: 'สถานะงาน:', size: 'xs', color: '#64748B', flex: 4 },
                         {
                           type: 'text',
-                          text: isDone ? '✨ รถเสร็จแล้ว' : '🚗 กำลังดำเนินการ',
+                          text: isDone ? '✨ พร้อมรับรถ' : '🚗 กำลังดำเนินการ',
                           size: 'xs',
                           color: isDone ? '#059669' : '#0284C7',
                           weight: 'bold',
@@ -639,10 +646,10 @@ export async function POST(req: NextRequest) {
         // Stage update:
         // 1. If customer has a LINE User ID, push to customer
         if (customerUserId) {
-          const isDone = stageName.includes('เสร็จ') || stageName.includes('ready') || stageNumber === 5;
+          const isDone = stageName.includes('เสร็จ') || stageName.includes('พร้อมรับรถ') || stageName.includes('ready') || stageNumber === 5;
           const stageText = isDone
-            ? `✨ [Autoboutique Phuket] รถของคุณล้างเสร็จเรียบร้อยแล้วครับ!\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nสามารถติดต่อรับรถที่สตูดิโอได้ทันทีครับ 🚗💨`
-            : `🚗 [Autoboutique Phuket] กำลังดำเนินการล้างรถของคุณครับ!\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nเจ้าหน้าที่กำลังทำความสะอาดและดูแลอย่างประณีตครับ ✨`;
+            ? `✨ [Autoboutique Phuket] สถานะ: พร้อมรับรถ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nสามารถติดต่อรับรถที่สตูดิโอได้ทันทีครับ 🚗💨`
+            : `🚗 [Autoboutique Phuket] สถานะ: กำลังดำเนินการ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nเจ้าหน้าที่กำลังทำความสะอาดและดูแลอย่างประณีตครับ ✨`;
           customerSent = await sendPush(customerUserId, customerFlexMessage, stageText);
         }
 
