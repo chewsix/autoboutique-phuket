@@ -118,6 +118,7 @@ import {
   fetchRemoteBookings,
   upsertRemoteBooking,
   updateRemoteBookingStatus,
+  deleteRemoteBooking,
   fetchRemotePackages,
   upsertRemotePackage,
 } from '@/utils/supabaseClient';
@@ -3150,14 +3151,27 @@ export default function AutoboutiqueApp() {
                               </select>
                             </td>
                             <td className="py-3 px-3.5 text-right whitespace-nowrap">
-                              <button
-                                type="button"
-                                onClick={() => setCancelModalBooking(b)}
-                                className="p-1 rounded text-slate-500 hover:text-red-400 transition"
-                                title="Cancel Booking"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                              <div className="inline-flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => setCancelModalBooking(b)}
+                                  className="px-2 py-1 rounded text-[10px] font-semibold text-amber-400 hover:bg-amber-500/10 transition"
+                                  title={isTh ? 'ยกเลิกคิว' : 'Cancel Booking'}
+                                >
+                                  {isTh ? 'ยกเลิก' : 'Cancel'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    setBookings((prev) => prev.filter((item) => item.id !== b.id));
+                                    await deleteRemoteBooking(b.id);
+                                  }}
+                                  className="p-1 rounded text-slate-500 hover:text-red-400 transition"
+                                  title={isTh ? 'ลบถาวรออกจากฐานข้อมูล' : 'Delete Permanently'}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
