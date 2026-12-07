@@ -3137,11 +3137,17 @@ export default function AutoboutiqueApp() {
                                 <span className="text-[10px] text-slate-500">-</span>
                               )}
                             </td>
-                            <td className="py-3 px-3.5 whitespace-nowrap">
+                            <td className="py-3 px-2.5 whitespace-nowrap">
                               <select
-                                value={normalizeWorkStatus(b.status) === 'completed' ? 'completed' : 'in_progress'}
+                                value={
+                                  normalizeWorkStatus(b.status) === 'cancelled'
+                                    ? 'cancelled'
+                                    : normalizeWorkStatus(b.status) === 'completed'
+                                    ? 'completed'
+                                    : 'in_progress'
+                                }
                                 onChange={(e) => handleUpdateBookingStage(b.id, e.target.value as any)}
-                                className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-white outline-none focus:border-blue-500 font-semibold cursor-pointer"
+                                className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-white outline-none focus:border-blue-500 font-semibold cursor-pointer"
                               >
                                 <option value="in_progress">{isTh ? '🚗 กำลังดำเนินการ' : 'In Progress'}</option>
                                 <option value="completed">{isTh ? '✨ รถเสร็จแล้ว' : 'Ready / Finished'}</option>
@@ -3150,23 +3156,25 @@ export default function AutoboutiqueApp() {
                                 )}
                               </select>
                             </td>
-                            <td className="py-3 px-3.5 text-right whitespace-nowrap">
+                            <td className="py-3 px-2.5 text-right whitespace-nowrap">
                               <div className="inline-flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  onClick={() => setCancelModalBooking(b)}
-                                  className="px-2 py-1 rounded text-[10px] font-semibold text-amber-400 hover:bg-amber-500/10 transition"
-                                  title={isTh ? 'ยกเลิกคิว' : 'Cancel Booking'}
-                                >
-                                  {isTh ? 'ยกเลิก' : 'Cancel'}
-                                </button>
+                                {normalizeWorkStatus(b.status) !== 'cancelled' && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setCancelModalBooking(b)}
+                                    className="px-2 py-1 rounded text-[10px] font-semibold text-amber-400 hover:bg-amber-500/10 transition"
+                                    title={isTh ? 'ยกเลิกคิว' : 'Cancel Booking'}
+                                  >
+                                    {isTh ? 'ยกเลิก' : 'Cancel'}
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   onClick={async () => {
                                     setBookings((prev) => prev.filter((item) => item.id !== b.id));
                                     await deleteRemoteBooking(b.id);
                                   }}
-                                  className="p-1 rounded text-slate-500 hover:text-red-400 transition"
+                                  className="p-1 rounded text-slate-400 hover:text-red-400 transition"
                                   title={isTh ? 'ลบถาวรออกจากฐานข้อมูล' : 'Delete Permanently'}
                                 >
                                   <Trash2 className="w-4 h-4" />
