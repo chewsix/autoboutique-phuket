@@ -161,7 +161,7 @@ export default function AutoboutiqueApp() {
   const [selectedCarSize, setSelectedCarSize] = useState<CarSize>('M');
   const [isTestPriceMode, setIsTestPriceMode] = useState<boolean>(false);
   const [selectedSubOption, setSelectedSubOption] = useState<string>('standard');
-  const [selectedDate, setSelectedDate] = useState<string>('2026-11-25');
+  const [selectedDate, setSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
   const [bookingTimeSlot, setBookingTimeSlot] = useState<string>('09:30');
   const [selectedWeekIdx, setSelectedWeekIdx] = useState<number>(0);
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(0);
@@ -207,7 +207,7 @@ export default function AutoboutiqueApp() {
   const [pinError, setPinError] = useState<boolean>(false);
   const [adminActiveTab, setAdminActiveTab] = useState<'queue' | 'customers' | 'reports'>('queue');
   const [adminDateScope, setAdminDateScope] = useState<'all' | 'today' | 'custom'>('all');
-  const [adminSelectedDate, setAdminSelectedDate] = useState<string>('2026-11-25');
+  const [adminSelectedDate, setAdminSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
   const [adminBookingFilter, setAdminBookingFilter] = useState<'all' | 'pending' | 'inprogress' | 'ready' | 'cancelled'>('all');
   const [adminSizeFilter, setAdminSizeFilter] = useState<'all' | CarSize>('all');
   const [adminSearchTerm, setAdminSearchTerm] = useState<string>('');

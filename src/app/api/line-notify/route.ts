@@ -131,8 +131,7 @@ export async function POST(req: NextRequest) {
 
     const customerUserId =
       directUserId ||
-      resolveCustomerLineUserId(bookingId, phone) ||
-      (type === 'stage_update' ? getLastActiveLineUserId() : undefined);
+      resolveCustomerLineUserId(bookingId, phone);
 
     const lineNotifyToken =
       process.env.LINE_NOTIFY_TOKEN ||
