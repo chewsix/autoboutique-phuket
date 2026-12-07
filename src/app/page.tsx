@@ -217,7 +217,7 @@ export default function AutoboutiqueApp() {
 
   // Studio Reporting State (Daily, Monthly, Yearly)
   const [reportType, setReportType] = useState<'daily' | 'monthly' | 'yearly'>('daily');
-  const [reportSelectedDate, setReportSelectedDate] = useState<string>('2026-11-25');
+  const [reportSelectedDate, setReportSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
   const [reportSelectedMonth, setReportSelectedMonth] = useState<string>('2026-11');
   const [reportSelectedYear, setReportSelectedYear] = useState<string>('2026');
   const [crmSearchTerm, setCrmSearchTerm] = useState<string>('');
@@ -3328,7 +3328,7 @@ export default function AutoboutiqueApp() {
                     <button
                       type="button"
                       onClick={() => setReportType('daily')}
-                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                         reportType === 'daily' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -3339,7 +3339,7 @@ export default function AutoboutiqueApp() {
                     <button
                       type="button"
                       onClick={() => setReportType('monthly')}
-                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                         reportType === 'monthly' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -3350,7 +3350,7 @@ export default function AutoboutiqueApp() {
                     <button
                       type="button"
                       onClick={() => setReportType('yearly')}
-                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                         reportType === 'yearly' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
                       }`}
                     >
