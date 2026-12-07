@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+import { Prompt } from 'next/font/google';
 import './globals.css';
+
+const prompt = Prompt({
+  subsets: ['thai', 'latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-prompt',
+});
 
 export const metadata: Metadata = {
   title: 'Autoboutique Phuket | Luxury Automotive Detailing Studio (C-Cube Automotive)',
@@ -23,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className="w-full max-w-full overflow-x-hidden">
-      <body className="w-full max-w-full min-h-screen antialiased font-sans selection:bg-blue-600 selection:text-white overflow-x-hidden">
+    <html lang="th" className={`${prompt.variable} w-full max-w-full overflow-x-hidden scroll-smooth`}>
+      <body className={`${prompt.className} w-full max-w-full min-h-screen antialiased font-sans selection:bg-[#1dc8cd] selection:text-slate-950 overflow-x-hidden`}>
         {children}
       </body>
     </html>

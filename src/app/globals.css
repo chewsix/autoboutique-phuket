@@ -5,6 +5,7 @@
 @tailwind utilities;
 
 :root {
+  --autoboutique-cyan: #1dc8cd;
   --autoboutique-blue: #2563EB;
   --autoboutique-sapphire: #1D4ED8;
   --autoboutique-cobalt: #3B82F6;
@@ -21,9 +22,11 @@
 body {
   color: #F8FAFC;
   background-color: #080C14;
-  font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-prompt), 'Prompt', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
