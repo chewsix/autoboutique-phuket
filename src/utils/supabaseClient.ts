@@ -64,7 +64,7 @@ export async function upsertRemoteBooking(booking: any): Promise<boolean> {
 }
 
 export async function updateRemoteBookingStatus(id: string, status: string): Promise<boolean> {
-  if (!isSupabaseConfigured()) return false;
+  if (!isSupabaseConfigured() || !id) return false;
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${encodeURIComponent(id)}`, {
       method: 'PATCH',
@@ -74,6 +74,20 @@ export async function updateRemoteBookingStatus(id: string, status: string): Pro
     return res.ok;
   } catch (err) {
     console.warn('Supabase update status error:', err);
+    return false;
+  }
+}
+
+export async function deleteRemoteBooking(id: string): Promise<boolean> {
+  if (!isSupabaseConfigured() || !id) return false;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: getHeaders('return=minimal')
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('Supabase delete booking error:', err);
     return false;
   }
 }

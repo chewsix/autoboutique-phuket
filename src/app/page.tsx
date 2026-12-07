@@ -526,7 +526,7 @@ export default function AutoboutiqueApp() {
         // Live Supabase Cloud Sync (if configured)
         if (isSupabaseConfigured()) {
           fetchRemoteBookings().then((remoteData) => {
-            if (remoteData && remoteData.length > 0) {
+            if (Array.isArray(remoteData)) {
               const mapped: BookingRecord[] = remoteData.map((b: any) => ({
                 id: b.id,
                 timeSlot: b.time_slot,
