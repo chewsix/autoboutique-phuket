@@ -2738,6 +2738,16 @@ export default function AutoboutiqueApp() {
                         </button>
 
                         <a
+                          href={`https://line.me/R/oaMessage/@699qpdba/?${encodeURIComponent(`#${activeCarRecord.id}`)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>{isTh ? 'แอดไลน์รับแจ้งเตือนคิวนี้' : 'Link LINE Alerts'}</span>
+                        </a>
+
+                        <a
                           href={generateGoogleCalendarUrl({
                             service: activeCarRecord.service,
                             carInfo: activeCarRecord.carInfo,
