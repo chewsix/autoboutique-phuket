@@ -4143,7 +4143,7 @@ export default function AutoboutiqueApp() {
                     </span>
                   </div>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 animate-pulse">
-                    โหมดทดสอบ ฿{promptPayModal.amount.toFixed(2)}
+                    {isTestPriceMode ? 'โหมดทดสอบ' : (isTh ? 'ยอดชำระ' : 'Amount')} ฿{promptPayModal.amount.toFixed(2)}
                   </span>
                 </div>
 
