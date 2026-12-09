@@ -90,10 +90,12 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `เชื่อมโยง LINE ${targetUserId.slice(0, 6)}... สำเร็จ`,
+      message: `Ã Â¹â‚¬Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Â¡Ã Â¹â€šÃ Â¸Â¢Ã Â¸â€¡ LINE ${targetUserId.slice(0, 6)}... Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†`,
       entry: recorded,
     });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
 }
+
+

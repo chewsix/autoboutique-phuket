@@ -33,12 +33,12 @@ export const PhotoLightboxModal: React.FC = () => {
           {photo.type && (
             <span className="absolute top-3 left-3 rounded-full bg-gradient-to-r from-royal-600 to-cyan-500 text-white font-bold px-2.5 py-1 text-[10px] uppercase shadow-cyan-glow">
               {photo.type === 'before'
-                ? isTh ? 'ภาพสภาพเดิมก่อนทำ' : 'Pre-work Photo'
+                ? isTh ? 'Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â´Ã Â¸Â¡Ã Â¸ÂÃ Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â³' : 'Pre-work Photo'
                 : photo.type === 'after'
-                ? isTh ? 'ภาพเสร็จสมบูรณ์' : 'Finished Result'
+                ? isTh ? 'Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â¹Ã Â¸Â£Ã Â¸â€œÃ Â¹Å’' : 'Finished Result'
                 : photo.type === 'qc'
-                ? isTh ? 'ภาพตรวจสอบ QC' : 'QC Inspection'
-                : isTh ? 'ภาพขั้นตอนการติดตั้ง' : 'Work in Progress'}
+                ? isTh ? 'Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡ QC' : 'QC Inspection'
+                : isTh ? 'Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡' : 'Work in Progress'}
             </span>
           )}
         </div>
@@ -67,7 +67,7 @@ export const PhotoLightboxModal: React.FC = () => {
               onClick={() => setActiveLightboxPhoto(null)}
               className="px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-xs font-semibold text-gray-200 transition-colors"
             >
-              {isTh ? 'ปิดหน้าต่าง' : 'Close'}
+              {isTh ? 'Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡' : 'Close'}
             </button>
           </div>
         </div>
@@ -75,3 +75,5 @@ export const PhotoLightboxModal: React.FC = () => {
     </div>
   );
 };
+
+

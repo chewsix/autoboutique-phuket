@@ -52,14 +52,14 @@ export const EWarrantyVaultTab: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300 mb-2">
               <Award className="h-3.5 w-3.5 text-cyan-400" />
-              <span>{isTh ? 'ระบบใบรับประกันดิจิทัล E-Warranty Vault' : 'Official Digital E-Warranty Vault'}</span>
+              <span>{isTh ? 'Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸â€Ã Â¸Â´Ã Â¸Ë†Ã Â¸Â´Ã Â¸â€”Ã Â¸Â±Ã Â¸Â¥ E-Warranty Vault' : 'Official Digital E-Warranty Vault'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white">
-              {isTh ? 'ใบรับประกันดิจิทัล & นัดตรวจระยะ' : 'Digital Warranty & Maintenance'}
+              {isTh ? 'Ã Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸â€Ã Â¸Â´Ã Â¸Ë†Ã Â¸Â´Ã Â¸â€”Ã Â¸Â±Ã Â¸Â¥ & Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â°' : 'Digital Warranty & Maintenance'}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
               {isTh
-                ? 'ออกโดย Autoboutique Phuket (C-Cube Automotive) ร่วมกับ Magnus Pro & IGL Coatings'
+                ? 'Ã Â¸Â­Ã Â¸Â­Ã Â¸ÂÃ Â¹â€šÃ Â¸â€Ã Â¸Â¢ Autoboutique Phuket (C-Cube Automotive) Ã Â¸Â£Ã Â¹Ë†Ã Â¸Â§Ã Â¸Â¡Ã Â¸ÂÃ Â¸Â±Ã Â¸Å¡ Magnus Pro & IGL Coatings'
                 : 'Authenticated warranties backed by C-Cube Automotive, Magnus Pro & IGL.'}
             </p>
           </div>
@@ -70,14 +70,14 @@ export const EWarrantyVaultTab: React.FC = () => {
               className="inline-flex items-center gap-1 rounded-xl bg-royal-700/20 border border-cyan-500/30 px-3 py-2 text-xs font-bold text-cyan-300 hover:bg-royal-600/30 hover:text-white transition-all"
             >
               <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
-              <span>{isTh ? 'คู่มือดูแล PPF' : 'PPF Guide'}</span>
+              <span>{isTh ? 'Ã Â¸â€žÃ Â¸Â¹Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â·Ã Â¸Â­Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥ PPF' : 'PPF Guide'}</span>
             </button>
             <button
               onClick={() => setActiveModal('aftercare_ceramic')}
               className="inline-flex items-center gap-1 rounded-xl bg-cyan-700/20 border border-cyan-500/30 px-3 py-2 text-xs font-bold text-cyan-300 hover:bg-cyan-600/30 hover:text-white transition-all"
             >
               <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
-              <span>{isTh ? 'คู่มือเคลือบแก้ว' : 'Ceramic Guide'}</span>
+              <span>{isTh ? 'Ã Â¸â€žÃ Â¸Â¹Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â·Ã Â¸Â­Ã Â¹â‚¬Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¹ÂÃ Â¸ÂÃ Â¹â€°Ã Â¸Â§' : 'Ceramic Guide'}</span>
             </button>
           </div>
         </div>
@@ -117,12 +117,12 @@ export const EWarrantyVaultTab: React.FC = () => {
                     {card.isDueSoon && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyan-200 border border-cyan-400/50 animate-pulse">
                         <AlertTriangle className="h-3 w-3 text-cyan-300" />
-                        {isTh ? 'ถึงกำหนดเช็กระยะ 6 เดือน!' : '6-Month Due Soon!'}
+                        {isTh ? 'Ã Â¸â€“Ã Â¸Â¶Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â³Ã Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â° 6 Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢!' : '6-Month Due Soon!'}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400 border border-emerald-500/30">
                       <CheckCircle2 className="h-3 w-3" />
-                      {isTh ? `รับประกัน ${card.coverageYears} ปี (ACTIVE)` : `${card.coverageYears} Yrs (ACTIVE)`}
+                      {isTh ? `Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢ ${card.coverageYears} Ã Â¸â€ºÃ Â¸Âµ (ACTIVE)` : `${card.coverageYears} Yrs (ACTIVE)`}
                     </span>
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export const EWarrantyVaultTab: React.FC = () => {
                       <QrCode className="h-8 w-8 text-black" />
                     </div>
                     <div className="text-[10px]">
-                      <span className="text-gray-400 block">{isTh ? 'สแกนตรวจสอบ' : 'Official Verification'}</span>
+                      <span className="text-gray-400 block">{isTh ? 'Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡' : 'Official Verification'}</span>
                       <span className="text-cyan-400 font-mono font-bold">VERIFIED #C-CUBE</span>
                     </div>
                   </div>
@@ -153,19 +153,19 @@ export const EWarrantyVaultTab: React.FC = () => {
                 {/* Detailed Information Grid (Crisp White typography) */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
                   <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                    <span className="text-[10px] text-gray-400 block">{isTh ? 'ป้ายทะเบียน' : 'License Plate'}</span>
+                    <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸â€ºÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€”Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸â„¢' : 'License Plate'}</span>
                     <span className="font-mono font-bold text-white block mt-0.5">{card.licensePlate}</span>
                   </div>
                   <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                    <span className="text-[10px] text-gray-400 block">{isTh ? 'วันที่เริ่มรับประกัน' : 'Install Date'}</span>
+                    <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹â‚¬Ã Â¸Â£Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢' : 'Install Date'}</span>
                     <span className="font-mono text-gray-200 block mt-0.5">{card.installDate}</span>
                   </div>
                   <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                    <span className="text-[10px] text-gray-400 block">{isTh ? 'วันหมดอายุการรับประกัน' : 'Expiry Date'}</span>
+                    <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â¡Ã Â¸â€Ã Â¸Â­Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢' : 'Expiry Date'}</span>
                     <span className="font-mono text-cyan-300 font-bold block mt-0.5">{card.expiryDate}</span>
                   </div>
                   <div className={`p-2.5 rounded-xl border ${card.isDueSoon ? 'bg-cyan-950/40 border-cyan-500/50' : 'bg-dark-900/60 border-dark-750'}`}>
-                    <span className="text-[10px] text-gray-400 block">{isTh ? 'กำหนดตรวจระยะถัดไป' : 'Next Checkup'}</span>
+                    <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸ÂÃ Â¸Â³Ã Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â°Ã Â¸â€“Ã Â¸Â±Ã Â¸â€Ã Â¹â€žÃ Â¸â€º' : 'Next Checkup'}</span>
                     <span className={`font-mono font-bold block mt-0.5 ${card.isDueSoon ? 'text-cyan-300' : 'text-gray-200'}`}>
                       {card.nextInspectionDate}
                     </span>
@@ -181,7 +181,7 @@ export const EWarrantyVaultTab: React.FC = () => {
                     <History className="h-3.5 w-3.5 text-cyan-400" />
                     <span>
                       {isTh
-                        ? `ดูประวัติตรวจเช็กสภาพ (${card.maintenanceHistory.length} ครั้ง)`
+                        ? `Ã Â¸â€Ã Â¸Â¹Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸Â§Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾ (${card.maintenanceHistory.length} Ã Â¸â€žÃ Â¸Â£Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡)`
                         : `Maintenance Log (${card.maintenanceHistory.length} records)`}
                     </span>
                     {isExpanded ? (
@@ -195,7 +195,7 @@ export const EWarrantyVaultTab: React.FC = () => {
                     onClick={() => handleBookMaintenance(card)}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 via-royal-500 to-cyan-500 hover:from-royal-500 hover:to-cyan-400 px-5 py-2.5 text-xs font-black text-white shadow-cyan-glow transition-all transform active:scale-95"
                   >
-                    <span>{isTh ? 'นัดหมายตรวจเช็กระยะ 6 เดือนฟรี' : 'Book Free 6-Month Checkup'}</span>
+                    <span>{isTh ? 'Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â° 6 Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â£Ã Â¸Âµ' : 'Book Free 6-Month Checkup'}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
@@ -204,7 +204,7 @@ export const EWarrantyVaultTab: React.FC = () => {
                 {isExpanded && (
                   <div className="mt-3 pt-3 border-t border-dark-750 space-y-2.5 animate-fade-in">
                     <span className="text-xs font-bold text-gray-200 block">
-                      {isTh ? 'บันทึกประวัติการบำรุงรักษาและการตรวจสภาพ:' : 'Service Maintenance History Log:'}
+                      {isTh ? 'Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸Â§Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â³Ã Â¸Â£Ã Â¸Â¸Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸ÂÃ Â¸Â©Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾:' : 'Service Maintenance History Log:'}
                     </span>
 
                     <div className="space-y-2">
@@ -220,7 +220,7 @@ export const EWarrantyVaultTab: React.FC = () => {
                             <span className="font-mono text-gray-400 text-[11px]">{rec.date}</span>
                           </div>
                           <div className="text-[11px] text-gray-400">
-                            {isTh ? `ช่างผู้บันทึก: ${rec.technician}` : `Applicator: ${rec.technician}`}
+                            {isTh ? `Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸Â: ${rec.technician}` : `Applicator: ${rec.technician}`}
                           </div>
                           <p className="text-gray-300 text-[11px] mt-1 bg-dark-900/80 p-2 rounded border border-dark-800">
                             {isTh ? rec.remarksTh : rec.remarksEn}
@@ -238,3 +238,5 @@ export const EWarrantyVaultTab: React.FC = () => {
     </div>
   );
 };
+
+

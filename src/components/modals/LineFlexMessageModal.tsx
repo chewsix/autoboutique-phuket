@@ -49,7 +49,7 @@ export const LineFlexMessageModal: React.FC = () => {
         <button
           onClick={closeLineToast}
           className="absolute top-3.5 right-3.5 p-1.5 rounded-full bg-dark-800 text-gray-400 hover:text-white transition-colors"
-          title={isTh ? 'ปิดการแจ้งเตือน' : 'Close Notification'}
+          title={isTh ? 'Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢' : 'Close Notification'}
         >
           <X className="h-4 w-4" />
         </button>
@@ -71,7 +71,7 @@ export const LineFlexMessageModal: React.FC = () => {
               </span>
             </div>
             <p className="text-[10px] text-gray-400">
-              {isTh ? 'แจ้งเตือนสถานะรถของคุณอัตโนมัติ' : 'Automated Car Progress Notification'}
+              {isTh ? 'Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´' : 'Automated Car Progress Notification'}
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export const LineFlexMessageModal: React.FC = () => {
           <div className="space-y-1">
             <div className="flex justify-between text-[10px]">
               <span className="text-gray-400">
-                {isTh ? `ขั้นตอนที่ ${payload.stageNumber}/5` : `Stage ${payload.stageNumber} of 5`}
+                {isTh ? `Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${payload.stageNumber}/5` : `Stage ${payload.stageNumber} of 5`}
               </span>
               <span className="text-cyan-300 font-bold font-mono">
                 {payload.progressPercent}%
@@ -119,7 +119,7 @@ export const LineFlexMessageModal: React.FC = () => {
           <div className="rounded-xl border border-dark-750 bg-dark-950 p-2.5 space-y-1">
             <div className="flex items-center gap-1.5 text-cyan-400 text-[10px] font-bold uppercase tracking-wider">
               <Sparkles className="h-3 w-3" />
-              <span>{isTh ? 'สถานะปัจจุบันล่าสุด' : 'Latest Milestone'}</span>
+              <span>{isTh ? 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸â€ºÃ Â¸Â±Ã Â¸Ë†Ã Â¸Ë†Ã Â¸Â¸Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸Â¥Ã Â¹Ë†Ã Â¸Â²Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€' : 'Latest Milestone'}</span>
             </div>
             <div className="text-xs font-bold text-white">
               {payload.stageTitle}
@@ -150,7 +150,7 @@ export const LineFlexMessageModal: React.FC = () => {
             onClick={handleOpenCustomerTracker}
             className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 to-cyan-500 hover:from-royal-500 hover:to-cyan-400 px-4 py-2.5 text-xs font-extrabold text-white shadow-cyan-glow/40 transition-all transform active:scale-95"
           >
-            <span>{isTh ? 'แตะเพื่อเปิดดูสถานะสดใน LINE LIFF' : 'Open Live Tracker in LIFF'}</span>
+            <span>{isTh ? 'Ã Â¹ÂÃ Â¸â€¢Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸â€Ã Â¸Â¹Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸ÂªÃ Â¸â€Ã Â¹Æ’Ã Â¸â„¢ LINE LIFF' : 'Open Live Tracker in LIFF'}</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </button>
 
@@ -158,10 +158,12 @@ export const LineFlexMessageModal: React.FC = () => {
             onClick={closeLineToast}
             className="w-full text-center text-[11px] font-medium text-gray-400 hover:text-gray-200 py-1"
           >
-            {isTh ? 'ปิดหน้าต่างตัวอย่าง' : 'Dismiss Preview'}
+            {isTh ? 'Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡' : 'Dismiss Preview'}
           </button>
         </div>
       </div>
     </div>
   );
 };
+
+

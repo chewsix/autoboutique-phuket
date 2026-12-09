@@ -107,14 +107,14 @@ export const CatalogEstimatorTab: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300 mb-2">
               <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-              <span>{isTh ? 'สตูดิโอระดับเวิลด์คลาสในภูเก็ต' : 'World-Class Studio in Phuket'}</span>
+              <span>{isTh ? 'Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸Â§Ã Â¸Â´Ã Â¸Â¥Ã Â¸â€Ã Â¹Å’Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â²Ã Â¸ÂªÃ Â¹Æ’Ã Â¸â„¢Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢' : 'World-Class Studio in Phuket'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide">
-              {isTh ? 'ประเมินราคาตามขนาดรถของคุณ' : 'Smart Price & Bay Estimator'}
+              {isTh ? 'Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â²Ã Â¸â€žÃ Â¸Â²Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¡Ã Â¸â€šÃ Â¸â„¢Ã Â¸Â²Ã Â¸â€Ã Â¸Â£Ã Â¸â€“Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œ' : 'Smart Price & Bay Estimator'}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-1">
               {isTh
-                ? 'เลือกขนาดรถเพื่อดูราคา ระยะเวลา และจองคิวช่องบริการสตูดิโอปลอดฝุ่น C-Cube'
+                ? 'Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸â€šÃ Â¸â„¢Ã Â¸Â²Ã Â¸â€Ã Â¸Â£Ã Â¸â€“Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€Ã Â¸Â¹Ã Â¸Â£Ã Â¸Â²Ã Â¸â€žÃ Â¸Â² Ã Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â§Ã Â¸Â¥Ã Â¸Â² Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¸â€ºÃ Â¸Â¥Ã Â¸Â­Ã Â¸â€Ã Â¸ÂÃ Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢ C-Cube'
                 : 'Select your vehicle size to calculate bespoke pricing and turn-around time.'}
             </p>
           </div>
@@ -126,14 +126,14 @@ export const CatalogEstimatorTab: React.FC = () => {
               className="w-full sm:w-auto text-xs font-semibold text-cyan-300 hover:text-white bg-royal-700/20 hover:bg-royal-600/30 border border-cyan-500/30 px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Info className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-              <span>{isTh ? 'คู่มือดูแล PPF' : 'PPF Care'}</span>
+              <span>{isTh ? 'Ã Â¸â€žÃ Â¸Â¹Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â·Ã Â¸Â­Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥ PPF' : 'PPF Care'}</span>
             </button>
             <button
               onClick={() => setActiveModal('aftercare_ceramic')}
               className="w-full sm:w-auto text-xs font-semibold text-cyan-300 hover:text-white bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/30 px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Info className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-              <span>{isTh ? 'คู่มือเคลือบแก้ว' : 'Ceramic Care'}</span>
+              <span>{isTh ? 'Ã Â¸â€žÃ Â¸Â¹Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â·Ã Â¸Â­Ã Â¹â‚¬Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¹ÂÃ Â¸ÂÃ Â¹â€°Ã Â¸Â§' : 'Ceramic Care'}</span>
             </button>
           </div>
         </div>
@@ -144,10 +144,10 @@ export const CatalogEstimatorTab: React.FC = () => {
         <div className="flex items-center justify-between">
           <label className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-200 flex items-center gap-1.5">
             <Search className="h-4 w-4 text-cyan-400" />
-            <span>{isTh ? 'ค้นหารุ่นรถของคุณ (เทียบไซส์อัตโนมัติ)' : 'Quick Model Finder & Size Matcher'}</span>
+            <span>{isTh ? 'Ã Â¸â€žÃ Â¹â€°Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â£Ã Â¸â€“Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œ (Ã Â¹â‚¬Ã Â¸â€”Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¹â€žÃ Â¸â€¹Ã Â¸ÂªÃ Â¹Å’Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´)' : 'Quick Model Finder & Size Matcher'}</span>
           </label>
           <span className="text-[10px] text-gray-400">
-            {isTh ? 'คลิกเพื่อเลือกไซส์ทันที' : 'Auto-selects vehicle size'}
+            {isTh ? 'Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â´Ã Â¸ÂÃ Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¹â€žÃ Â¸â€¹Ã Â¸ÂªÃ Â¹Å’Ã Â¸â€”Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Âµ' : 'Auto-selects vehicle size'}
           </span>
         </div>
 
@@ -159,7 +159,7 @@ export const CatalogEstimatorTab: React.FC = () => {
             onChange={(e) => setCarSearchQuery(e.target.value)}
             placeholder={
               isTh
-                ? 'พิมพ์ค้นหา เช่น Porsche 911, M2, Alphard, BYD Seal, Model Y...'
+                ? 'Ã Â¸Å¾Ã Â¸Â´Ã Â¸Â¡Ã Â¸Å¾Ã Â¹Å’Ã Â¸â€žÃ Â¹â€°Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â² Ã Â¹â‚¬Ã Â¸Å Ã Â¹Ë†Ã Â¸â„¢ Porsche 911, M2, Alphard, BYD Seal, Model Y...'
                 : 'Search your car model (e.g. Porsche 911, Alphard, Model Y)...'
             }
             className="w-full rounded-xl border border-dark-700 bg-dark-900 py-2.5 pl-9 pr-8 text-xs text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none"
@@ -200,7 +200,7 @@ export const CatalogEstimatorTab: React.FC = () => {
               ))
             ) : (
               <div className="text-center py-2 text-xs text-gray-500">
-                {isTh ? 'ไม่พบรุ่นที่ตรงกัน กรุณาเลือกจากแถบไซส์ด้านล่าง' : 'No exact model found. Please select by size below.'}
+                {isTh ? 'Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å¾Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸â€¢Ã Â¸Â£Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Ë†Ã Â¸Â²Ã Â¸ÂÃ Â¹ÂÃ Â¸â€“Ã Â¸Å¡Ã Â¹â€žÃ Â¸â€¹Ã Â¸ÂªÃ Â¹Å’Ã Â¸â€Ã Â¹â€°Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â¥Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡' : 'No exact model found. Please select by size below.'}
               </div>
             )}
           </div>
@@ -209,7 +209,7 @@ export const CatalogEstimatorTab: React.FC = () => {
         {/* Popular Quick Select Pills */}
         <div className="space-y-1.5">
           <span className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider block">
-            {isTh ? 'รุ่นยอดนิยมในภูเก็ต (คลิกเพื่อเลือกไซส์):' : 'Popular in Phuket (1-Click Match):'}
+            {isTh ? 'Ã Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸â„¢Ã Â¸Â´Ã Â¸Â¢Ã Â¸Â¡Ã Â¹Æ’Ã Â¸â„¢Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢ (Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â´Ã Â¸ÂÃ Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¹â€žÃ Â¸â€¹Ã Â¸ÂªÃ Â¹Å’):' : 'Popular in Phuket (1-Click Match):'}
           </span>
           <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
             {POPULAR_CAR_MODELS.slice(0, 10).map((car, idx) => {
@@ -244,7 +244,7 @@ export const CatalogEstimatorTab: React.FC = () => {
                   {activeSelectedCar.brand} {activeSelectedCar.model}
                 </span>
                 <span className="text-cyan-300 ml-1.5">
-                  {isTh ? `➔ กำหนดเป็น Size ${activeSelectedCar.size} อัตโนมัติ` : `➔ Auto-matched to Size ${activeSelectedCar.size}`}
+                  {isTh ? `Ã¢Å¾â€ Ã Â¸ÂÃ Â¸Â³Ã Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¹â‚¬Ã Â¸â€ºÃ Â¹â€¡Ã Â¸â„¢ Size ${activeSelectedCar.size} Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´` : `Ã¢Å¾â€ Auto-matched to Size ${activeSelectedCar.size}`}
                 </span>
               </div>
             </div>
@@ -252,7 +252,7 @@ export const CatalogEstimatorTab: React.FC = () => {
               onClick={handleClearSelectedCar}
               className="text-[10px] text-gray-400 hover:text-white"
             >
-              {isTh ? 'รีเซ็ต' : 'Reset'}
+              {isTh ? 'Ã Â¸Â£Ã Â¸ÂµÃ Â¹â‚¬Ã Â¸â€¹Ã Â¹â€¡Ã Â¸â€¢' : 'Reset'}
             </button>
           </div>
         )}
@@ -265,7 +265,7 @@ export const CatalogEstimatorTab: React.FC = () => {
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-royal-600 to-cyan-500 text-[10px] font-extrabold text-white">
               1
             </span>
-            {isTh ? 'เลือกรุ่น / ขนาดตัวถังรถ (Vehicle Size)' : 'Select Vehicle Class & Size'}
+            {isTh ? 'Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢ / Ã Â¸â€šÃ Â¸â„¢Ã Â¸Â²Ã Â¸â€Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸â€“Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“ (Vehicle Size)' : 'Select Vehicle Class & Size'}
           </label>
           <span className="text-[11px] font-bold text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/40">
             {isTh ? currentSizeObj.nameTh : currentSizeObj.nameEn}
@@ -335,7 +335,7 @@ export const CatalogEstimatorTab: React.FC = () => {
           <Info className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-gray-200">
-              {isTh ? 'ตัวอย่างรถยนต์ในกลุ่มนี้: ' : 'Typical Models: '}
+              {isTh ? 'Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°: ' : 'Typical Models: '}
             </span>
             <span className="text-gray-400">
               {isTh ? currentSizeObj.examplesTh : currentSizeObj.examplesEn}
@@ -350,7 +350,7 @@ export const CatalogEstimatorTab: React.FC = () => {
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-royal-600 to-cyan-500 text-[10px] font-extrabold text-white">
             2
           </span>
-          {isTh ? 'เลือกหมวดหมู่บริการ (Service Category)' : 'Select Service Category'}
+          {isTh ? 'Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â«Ã Â¸Â¡Ã Â¸Â§Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â¹Ã Â¹Ë†Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ (Service Category)' : 'Select Service Category'}
         </label>
 
         {/* Category Horizontal Scrolling / Grid */}
@@ -391,7 +391,7 @@ export const CatalogEstimatorTab: React.FC = () => {
             <div className="flex items-center gap-2">
               <Eye className="h-4 w-4 text-cyan-400" />
               <h3 className="text-xs sm:text-sm font-bold text-white">
-                {isTh ? 'จำลองระดับความเข้มฟิล์มกรองแสง (Tint Simulator)' : 'Avery Dennison Tint Preview'}
+                {isTh ? 'Ã Â¸Ë†Ã Â¸Â³Ã Â¸Â¥Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â¡Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â¥Ã Â¹Å’Ã Â¸Â¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸â€¡Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€¡ (Tint Simulator)' : 'Avery Dennison Tint Preview'}
               </h3>
             </div>
             <span className="text-xs font-mono font-bold text-cyan-300">
@@ -410,12 +410,12 @@ export const CatalogEstimatorTab: React.FC = () => {
 
             <div className="relative z-10 text-center space-y-1">
               <div className="text-xs font-bold text-white drop-shadow">
-                {activeTintLevel === 40 && (isTh ? '40% - สว่างหรูหรา ขับขี่กลางคืนสบายตา' : '40% - Light Luxury & Crystal Night Drive')}
-                {activeTintLevel === 60 && (isTh ? '60% - มาตรฐานยอดนิยม กันร้อนสูง มีความเป็นส่วนตัว' : '60% - Executive Balanced Privacy & High IR Rejection')}
-                {activeTintLevel === 80 && (isTh ? '80% - มืดสนิทภายนอก เพิ่มความปลอดภัยระดับ VIP' : '80% - VIP Maximum Darkness & Total Exterior Privacy')}
+                {activeTintLevel === 40 && (isTh ? '40% - Ã Â¸ÂªÃ Â¸Â§Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â«Ã Â¸Â£Ã Â¸Â¹Ã Â¸Â«Ã Â¸Â£Ã Â¸Â² Ã Â¸â€šÃ Â¸Â±Ã Â¸Å¡Ã Â¸â€šÃ Â¸ÂµÃ Â¹Ë†Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â·Ã Â¸â„¢Ã Â¸ÂªÃ Â¸Å¡Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€¢Ã Â¸Â²' : '40% - Light Luxury & Crystal Night Drive')}
+                {activeTintLevel === 60 && (isTh ? '60% - Ã Â¸Â¡Ã Â¸Â²Ã Â¸â€¢Ã Â¸Â£Ã Â¸ÂÃ Â¸Â²Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸â„¢Ã Â¸Â´Ã Â¸Â¢Ã Â¸Â¡ Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡ Ã Â¸Â¡Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸â€ºÃ Â¹â€¡Ã Â¸â„¢Ã Â¸ÂªÃ Â¹Ë†Ã Â¸Â§Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§' : '60% - Executive Balanced Privacy & High IR Rejection')}
+                {activeTintLevel === 80 && (isTh ? '80% - Ã Â¸Â¡Ã Â¸Â·Ã Â¸â€Ã Â¸ÂªÃ Â¸â„¢Ã Â¸Â´Ã Â¸â€”Ã Â¸Â Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¸Â­Ã Â¸Â Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸â€ºÃ Â¸Â¥Ã Â¸Â­Ã Â¸â€Ã Â¸Â Ã Â¸Â±Ã Â¸Â¢Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡ VIP' : '80% - VIP Maximum Darkness & Total Exterior Privacy')}
               </div>
               <p className="text-[10px] text-gray-300">
-                {isTh ? 'ป้องกันรังสีอินฟราเรด (IR) 96% | ป้องกันรังสี UV 99.9%' : '96% Infrared Heat Rejection | 99.9% UV Block'}
+                {isTh ? 'Ã Â¸â€ºÃ Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â±Ã Â¸â€¡Ã Â¸ÂªÃ Â¸ÂµÃ Â¸Â­Ã Â¸Â´Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â£Ã Â¸Â²Ã Â¹â‚¬Ã Â¸Â£Ã Â¸â€ (IR) 96% | Ã Â¸â€ºÃ Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â±Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Âµ UV 99.9%' : '96% Infrared Heat Rejection | 99.9% UV Block'}
               </p>
             </div>
           </div>
@@ -432,7 +432,7 @@ export const CatalogEstimatorTab: React.FC = () => {
                     : 'border-dark-750 bg-dark-900 text-gray-400 hover:text-gray-200'
                 }`}
               >
-                {level}% {isTh ? (level === 40 ? 'บานหน้า' : level === 60 ? 'รอบคัน' : 'มืดพิเศษ') : `Tint ${level}%`}
+                {level}% {isTh ? (level === 40 ? 'Ã Â¸Å¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²' : level === 60 ? 'Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â±Ã Â¸â„¢' : 'Ã Â¸Â¡Ã Â¸Â·Ã Â¸â€Ã Â¸Å¾Ã Â¸Â´Ã Â¹â‚¬Ã Â¸Â¨Ã Â¸Â©') : `Tint ${level}%`}
               </button>
             ))}
           </div>
@@ -444,19 +444,19 @@ export const CatalogEstimatorTab: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="text-xs text-gray-400">
             {isTh
-              ? `พบ ${filteredServices.length} แพ็กเกจสำหรับ ${currentSizeObj.nameTh}`
+              ? `Ã Â¸Å¾Ã Â¸Å¡ ${filteredServices.length} Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸ÂÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë†Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡ ${currentSizeObj.nameTh}`
               : `Found ${filteredServices.length} packages for ${currentSizeObj.nameEn}`}
           </div>
           <div className="text-[11px] text-cyan-400 flex items-center gap-1 font-medium">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            {isTh ? 'พร้อมรับจองคิวออนไลน์' : 'Online Booking Open'}
+            {isTh ? 'Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Â­Ã Â¸Â­Ã Â¸â„¢Ã Â¹â€žÃ Â¸Â¥Ã Â¸â„¢Ã Â¹Å’' : 'Online Booking Open'}
           </div>
         </div>
 
         <div className="space-y-4">
           {filteredServices.map((service) => {
             const price = service.pricing[selectedVehicleSize] || 0;
-            const duration = service.duration[selectedVehicleSize] || '1 วัน';
+            const duration = service.duration[selectedVehicleSize] || '1 Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢';
 
             return (
               <div
@@ -475,18 +475,18 @@ export const CatalogEstimatorTab: React.FC = () => {
                       {service.popular && (
                         <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 text-[10px] font-extrabold text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
                           <Sparkles className="h-2.5 w-2.5 text-cyan-400" />
-                          {isTh ? 'ยอดนิยม' : 'Best Seller'}
+                          {isTh ? 'Ã Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸â„¢Ã Â¸Â´Ã Â¸Â¢Ã Â¸Â¡' : 'Best Seller'}
                         </span>
                       )}
                       {service.warrantyYears && (
                         <span className="rounded-md bg-royal-600/20 px-2 py-0.5 text-[10px] font-bold text-royal-300 border border-royal-500/40">
-                          {isTh ? `รับประกัน ${service.warrantyYears} ปี` : `${service.warrantyYears}-Year Warranty`}
+                          {isTh ? `Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢ ${service.warrantyYears} Ã Â¸â€ºÃ Â¸Âµ` : `${service.warrantyYears}-Year Warranty`}
                         </span>
                       )}
                       <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 border border-emerald-500/20">
                         {service.bayType === 'detailing'
-                          ? isTh ? 'ช่อง Detailing Bay' : 'Detailing Bay'
-                          : isTh ? 'ห้องสตูดิโอ Cleanroom' : 'Studio Cleanroom'}
+                          ? isTh ? 'Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡ Detailing Bay' : 'Detailing Bay'
+                          : isTh ? 'Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ Cleanroom' : 'Studio Cleanroom'}
                       </span>
                     </div>
 
@@ -503,17 +503,17 @@ export const CatalogEstimatorTab: React.FC = () => {
                   <div className="flex sm:flex-col items-end justify-between sm:justify-start gap-1 sm:text-right shrink-0 bg-dark-950/80 p-3 rounded-xl border border-dark-800 min-w-[140px]">
                     <div>
                       <div className="text-[10px] text-gray-400 uppercase tracking-wider">
-                        {isTh ? 'ราคาประเมิน (ไซส์ ' + selectedVehicleSize + ')' : `Est. Price (${selectedVehicleSize})`}
+                        {isTh ? 'Ã Â¸Â£Ã Â¸Â²Ã Â¸â€žÃ Â¸Â²Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â´Ã Â¸â„¢ (Ã Â¹â€žÃ Â¸â€¹Ã Â¸ÂªÃ Â¹Å’ ' + selectedVehicleSize + ')' : `Est. Price (${selectedVehicleSize})`}
                       </div>
                       <div className="text-xl sm:text-2xl font-black text-white font-mono flex items-baseline justify-end gap-1">
-                        <span className="text-sm font-sans text-cyan-400 font-bold">฿</span>
+                        <span className="text-sm font-sans text-cyan-400 font-bold">Ã Â¸Â¿</span>
                         <span>{price.toLocaleString()}</span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1 text-[11px] text-gray-300 font-medium">
                       <Clock className="h-3.5 w-3.5 text-cyan-400" />
-                      <span>{isTh ? `ระยะเวลา ~ ${duration}` : `Est. ~ ${duration}`}</span>
+                      <span>{isTh ? `Ã Â¸Â£Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â§Ã Â¸Â¥Ã Â¸Â² ~ ${duration}` : `Est. ~ ${duration}`}</span>
                     </div>
                   </div>
                 </div>
@@ -534,7 +534,7 @@ export const CatalogEstimatorTab: React.FC = () => {
                     onClick={() => handleBookService(service)}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 via-royal-500 to-cyan-500 hover:from-royal-500 hover:to-cyan-400 px-5 py-2.5 text-xs font-extrabold text-white shadow-cyan-glow/30 transition-all transform active:scale-95"
                   >
-                    <span>{isTh ? 'จองคิวบริการนี้' : 'Book This Service'}</span>
+                    <span>{isTh ? 'Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°' : 'Book This Service'}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -546,3 +546,5 @@ export const CatalogEstimatorTab: React.FC = () => {
     </div>
   );
 };
+
+

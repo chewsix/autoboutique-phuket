@@ -38,10 +38,10 @@ export async function upsertRemoteBooking(booking: any): Promise<boolean> {
   try {
     const payload = {
       id: booking.id,
-      customer_name: booking.customerName || booking.customer_name || 'ลูกค้าทั่วไป',
+      customer_name: booking.customerName || booking.customer_name || 'Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¸â€”Ã Â¸Â±Ã Â¹Ë†Ã Â¸Â§Ã Â¹â€žÃ Â¸â€º',
       phone: booking.phone || '',
-      license_plate: booking.licensePlate || booking.license_plate || booking.carInfo || 'ไม่ระบุทะเบียน',
-      service_name: booking.serviceName || booking.service_name || booking.service || 'ล้างรถพรีเมียม',
+      license_plate: booking.licensePlate || booking.license_plate || booking.carInfo || 'Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Â¸Ã Â¸â€”Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸â„¢',
+      service_name: booking.serviceName || booking.service_name || booking.service || 'Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸Å¾Ã Â¸Â£Ã Â¸ÂµÃ Â¹â‚¬Ã Â¸Â¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¡',
       sub_option: booking.subOption || booking.sub_option || null,
       booking_date: booking.bookingDate || booking.booking_date || booking.date || new Date().toISOString().split('T')[0],
       time_slot: booking.timeSlot || booking.time_slot || '08:30',
@@ -132,3 +132,5 @@ export async function upsertRemotePackage(pkg: any): Promise<boolean> {
     return false;
   }
 }
+
+

@@ -177,3 +177,5 @@ export interface LineFlexMessagePayload {
   bayName: string;
   photoUrl?: string;
 }
+
+

@@ -75,7 +75,7 @@ export const AftercareModal: React.FC = () => {
             </span>
             <p className="text-[11px] text-cyan-200/90 mt-0.5">
               {isTh
-                ? 'ความชื้นใต้ฟิล์มและพันธะโมเลกุลเซรามิกกำลังเชื่อมต่อกับชั้นเคลือบสีแท้ ห้ามล้างด้วยน้ำแรงดันสูง'
+                ? 'Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Å Ã Â¸Â·Ã Â¹â€°Ã Â¸â„¢Ã Â¹Æ’Ã Â¸â€¢Ã Â¹â€°Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â¥Ã Â¹Å’Ã Â¸Â¡Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Å¾Ã Â¸Â±Ã Â¸â„¢Ã Â¸ËœÃ Â¸Â°Ã Â¹â€šÃ Â¸Â¡Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸ÂÃ Â¸Â¸Ã Â¸Â¥Ã Â¹â‚¬Ã Â¸â€¹Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â´Ã Â¸ÂÃ Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Â¡Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸ÂÃ Â¸Â±Ã Â¸Å¡Ã Â¸Å Ã Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¹â‚¬Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸ÂµÃ Â¹ÂÃ Â¸â€”Ã Â¹â€° Ã Â¸Â«Ã Â¹â€°Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¹ÂÃ Â¸Â£Ã Â¸â€¡Ã Â¸â€Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡'
                 : 'Moisture is actively evaporating and ceramic nanoparticles are fully cross-linking.'}
             </p>
           </div>
@@ -102,16 +102,18 @@ export const AftercareModal: React.FC = () => {
         {/* Studio Disclaimer Footer */}
         <div className="mt-5 pt-3.5 border-t border-dark-750 flex items-center justify-between text-xs">
           <span className="text-[10px] text-gray-400">
-            {isTh ? 'สงวนลิขสิทธิ์คู่มือโดย C-Cube Automotive ภูเก็ต' : 'Autoboutique Phuket Official Care Guide'}
+            {isTh ? 'Ã Â¸ÂªÃ Â¸â€¡Ã Â¸Â§Ã Â¸â„¢Ã Â¸Â¥Ã Â¸Â´Ã Â¸â€šÃ Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¸â€žÃ Â¸Â¹Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â·Ã Â¸Â­Ã Â¹â€šÃ Â¸â€Ã Â¸Â¢ C-Cube Automotive Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢' : 'Autoboutique Phuket Official Care Guide'}
           </span>
           <button
             onClick={() => setActiveModal(null)}
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-royal-600 to-cyan-500 text-white font-bold hover:opacity-95 text-xs shadow-cyan-glow/20"
           >
-            {isTh ? 'รับทราบและปิด' : 'Understood'}
+            {isTh ? 'Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€”Ã Â¸Â£Ã Â¸Â²Ã Â¸Å¡Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€' : 'Understood'}
           </button>
         </div>
       </div>
     </div>
   );
 };
+
+

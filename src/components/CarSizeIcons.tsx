@@ -16,3 +16,5 @@ export const CarSizeIcons: React.FC<{ size: string; className?: string }> = ({ s
 );
 
 export default CarSizeIcons;
+
+

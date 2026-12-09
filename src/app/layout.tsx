@@ -12,7 +12,7 @@ const prompt = Prompt({
 export const metadata: Metadata = {
   title: 'Autoboutique Phuket | Luxury Automotive Detailing Studio (C-Cube Automotive)',
   description:
-    'Autoboutique Phuket — ศูนย์บริการดูแลและตกแต่งรถยนต์ระดับพรีเมียมในจังหวัดภูเก็ต โดย C-Cube Automotive (ก่อตั้งปี 2008) Crafted for Perfection, Driven by Passion. ระบบจองคิวล้างรถพรีเมียมออนไลน์',
+    'Autoboutique Phuket Ã¢â‚¬â€ Ã Â¸Â¨Ã Â¸Â¹Ã Â¸â„¢Ã Â¸Â¢Ã Â¹Å’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€¢Ã Â¸ÂÃ Â¹ÂÃ Â¸â€¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸Å¾Ã Â¸Â£Ã Â¸ÂµÃ Â¹â‚¬Ã Â¸Â¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¡Ã Â¹Æ’Ã Â¸â„¢Ã Â¸Ë†Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â«Ã Â¸Â§Ã Â¸Â±Ã Â¸â€Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢ Ã Â¹â€šÃ Â¸â€Ã Â¸Â¢ C-Cube Automotive (Ã Â¸ÂÃ Â¹Ë†Ã Â¸Â­Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸â€ºÃ Â¸Âµ 2008) Crafted for Perfection, Driven by Passion. Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸Å¾Ã Â¸Â£Ã Â¸ÂµÃ Â¹â‚¬Ã Â¸Â¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¡Ã Â¸Â­Ã Â¸Â­Ã Â¸â„¢Ã Â¹â€žÃ Â¸Â¥Ã Â¸â„¢Ã Â¹Å’',
   icons: {
     icon: '/logo.png',
   },
@@ -22,7 +22,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  themeColor: '#080C14',
+  themeColor: '#080808',
 };
 
 export default function RootLayout({
@@ -38,3 +38,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+

@@ -126,14 +126,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       carModel: bookingData.carModel,
       carColor: 'Metallic Black',
       licensePlate: bookingData.licensePlate,
-      province: bookingData.province || 'ภูเก็ต',
+      province: bookingData.province || 'Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢',
       vehicleSize: bookingData.vehicleSize,
       serviceNameTh: bookingData.serviceNameTh,
       serviceNameEn: bookingData.serviceNameEn,
       brandPartner: matchedService?.brandPartner || 'Autoboutique',
-      bayNameTh: bookingData.bayType === 'detailing' ? 'ช่องบริการ Detailing Bay 2' : 'ห้องสตูดิโอ คลีนรูม Bay 1',
+      bayNameTh: bookingData.bayType === 'detailing' ? 'Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ Detailing Bay 2' : 'Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ Ã Â¸â€žÃ Â¸Â¥Ã Â¸ÂµÃ Â¸â„¢Ã Â¸Â£Ã Â¸Â¹Ã Â¸Â¡ Bay 1',
       bayNameEn: bookingData.bayType === 'detailing' ? 'Detailing Bay 2' : 'Studio Cleanroom Bay 1',
-      leadTechnician: 'ช่างเอก (Master Certified)',
+      leadTechnician: 'Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸Â­Ã Â¸Â (Master Certified)',
       startDate: `${bookingData.bookingDate} ${bookingData.timeSlot || '09:00'}`,
       estimatedFinish: `${bookingData.bookingDate} 17:00`,
       currentStage: 1,
@@ -141,73 +141,73 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       stages: [
         {
           stage: 1,
-          titleTh: '1. ตรวจรับรถและบันทึกรอยเดิมรอบคัน (Vehicle Inspection)',
-          titleEn: '1. Vehicle Reception & 360° Inspection',
-          subtitleTh: 'ตรวจวัดสภาพสีและจุดตำหนิเดิม 360°',
+          titleTh: '1. Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸Â¢Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â´Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â±Ã Â¸â„¢ (Vehicle Inspection)',
+          titleEn: '1. Vehicle Reception & 360Ã‚Â° Inspection',
+          subtitleTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â§Ã Â¸Â±Ã Â¸â€Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸ÂªÃ Â¸ÂµÃ Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Ë†Ã Â¸Â¸Ã Â¸â€Ã Â¸â€¢Ã Â¸Â³Ã Â¸Â«Ã Â¸â„¢Ã Â¸Â´Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â´Ã Â¸Â¡ 360Ã‚Â°',
           subtitleEn: 'Paint condition and pre-existing defect mapping',
-          timestamp: 'เพิ่งรับรถ (Just Checked-in)',
-          technician: 'ช่างบอย & ช่างเอก',
-          notesTh: 'เปิดใบรับงานใหม่เรียบร้อย รอคิวขึ้นฮ้อยท์ตรวจความเรียบร้อยรอบคัน',
+          timestamp: 'Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“ (Just Checked-in)',
+          technician: 'Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â­Ã Â¸Â¢ & Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸Â­Ã Â¸Â',
+          notesTh: 'Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¹Æ’Ã Â¸Â«Ã Â¸Â¡Ã Â¹Ë†Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢ Ã Â¸Â£Ã Â¸Â­Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸â€šÃ Â¸Â¶Ã Â¹â€°Ã Â¸â„¢Ã Â¸Â®Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢Ã Â¸â€”Ã Â¹Å’Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â±Ã Â¸â„¢',
           notesEn: 'New service order initiated. Staged for initial inspection checklist.',
           checklist: [
-            { labelTh: 'ตรวจเช็กรอยขีดข่วนเดิมรอบคันและถ่ายภาพบันทึก', labelEn: '360 photographic inspection', done: true },
-            { labelTh: 'ตรวจวัดความหนาชั้นสีด้วยเครื่อง Digital Gauge', labelEn: 'Paint gauge depth scanning', done: false },
-            { labelTh: 'ตรวจสอบสัมภาระและระบบไฟฟ้าภายในรถ', labelEn: 'Cockpit & electrical systems check', done: true },
+            { labelTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸Â¢Ã Â¸â€šÃ Â¸ÂµÃ Â¸â€Ã Â¸â€šÃ Â¹Ë†Ã Â¸Â§Ã Â¸â„¢Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â´Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â±Ã Â¸â„¢Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€“Ã Â¹Ë†Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸Â', labelEn: '360 photographic inspection', done: true },
+            { labelTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â§Ã Â¸Â±Ã Â¸â€Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â«Ã Â¸â„¢Ã Â¸Â²Ã Â¸Å Ã Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸ÂªÃ Â¸ÂµÃ Â¸â€Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¢Ã Â¹â‚¬Ã Â¸â€žÃ Â¸Â£Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡ Digital Gauge', labelEn: 'Paint gauge depth scanning', done: false },
+            { labelTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â±Ã Â¸Â¡Ã Â¸Â Ã Â¸Â²Ã Â¸Â£Ã Â¸Â°Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸Å¸Ã Â¸Å¸Ã Â¹â€°Ã Â¸Â²Ã Â¸Â Ã Â¸Â²Ã Â¸Â¢Ã Â¹Æ’Ã Â¸â„¢Ã Â¸Â£Ã Â¸â€“', labelEn: 'Cockpit & electrical systems check', done: true },
           ],
           photos: [
             {
               id: 'ph-new-1',
               url: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80',
-              captionTh: 'ตรวจรับรถและบันทึกจุดตำหนิเดิม',
+              captionTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸Ë†Ã Â¸Â¸Ã Â¸â€Ã Â¸â€¢Ã Â¸Â³Ã Â¸Â«Ã Â¸â„¢Ã Â¸Â´Ã Â¹â‚¬Ã Â¸â€Ã Â¸Â´Ã Â¸Â¡',
               captionEn: 'Vehicle check-in condition documentation',
-              timestamp: 'เพิ่งรับรถ',
+              timestamp: 'Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“',
               type: 'before',
             },
           ],
         },
         {
           stage: 2,
-          titleTh: '2. ล้างเตรียมผิวและขัดปรับสภาพสี (Surface Prep)',
+          titleTh: '2. Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¡Ã Â¸Å“Ã Â¸Â´Ã Â¸Â§Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€šÃ Â¸Â±Ã Â¸â€Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸ÂªÃ Â¸Âµ (Surface Prep)',
           titleEn: '2. Surface Prep & Decontamination',
-          subtitleTh: 'ล้างทำความสะอาด 12 ขั้นตอน ลูบดินน้ำมัน ขัดลบรอย',
+          subtitleTh: 'Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€”Ã Â¸Â³Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â°Ã Â¸Â­Ã Â¸Â²Ã Â¸â€ 12 Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢ Ã Â¸Â¥Ã Â¸Â¹Ã Â¸Å¡Ã Â¸â€Ã Â¸Â´Ã Â¸â„¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¸Â¡Ã Â¸Â±Ã Â¸â„¢ Ã Â¸â€šÃ Â¸Â±Ã Â¸â€Ã Â¸Â¥Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â­Ã Â¸Â¢',
           subtitleEn: 'Intensive decontamination and paint correction',
           checklist: [
-            { labelTh: 'สลายคราบยางมะตอยและผงเหล็กผ้าเบรก', labelEn: 'Iron & tar decontamination', done: false },
-            { labelTh: 'ลูบดินน้ำมันขจัดละอองไอเกลือทะเลภูเก็ต', labelEn: 'Coastal sea-salt clay therapy', done: false },
-            { labelTh: 'ขัดปรับสภาพผิวสี Stage 1-2', labelEn: 'Paint correction polishing', done: false },
+            { labelTh: 'Ã Â¸ÂªÃ Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€žÃ Â¸Â£Ã Â¸Â²Ã Â¸Å¡Ã Â¸Â¢Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â°Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â¢Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Å“Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸Â«Ã Â¸Â¥Ã Â¹â€¡Ã Â¸ÂÃ Â¸Å“Ã Â¹â€°Ã Â¸Â²Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â', labelEn: 'Iron & tar decontamination', done: false },
+            { labelTh: 'Ã Â¸Â¥Ã Â¸Â¹Ã Â¸Å¡Ã Â¸â€Ã Â¸Â´Ã Â¸â„¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¸Â¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€šÃ Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸Â¥Ã Â¸Â°Ã Â¸Â­Ã Â¸Â­Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â­Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸â€”Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢', labelEn: 'Coastal sea-salt clay therapy', done: false },
+            { labelTh: 'Ã Â¸â€šÃ Â¸Â±Ã Â¸â€Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸Å“Ã Â¸Â´Ã Â¸Â§Ã Â¸ÂªÃ Â¸Âµ Stage 1-2', labelEn: 'Paint correction polishing', done: false },
           ],
         },
         {
           stage: 3,
-          titleTh: '3. ติดตั้งในห้องสตูดิโอปลอดฝุ่น (Cleanroom Studio)',
+          titleTh: '3. Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¹Æ’Ã Â¸â„¢Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¸â€ºÃ Â¸Â¥Ã Â¸Â­Ã Â¸â€Ã Â¸ÂÃ Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢ (Cleanroom Studio)',
           titleEn: '3. Cleanroom Installation / Application',
-          subtitleTh: 'ลงน้ำยาเคลือบเซรามิก หรือ ติดตั้งฟิล์ม PPF ในห้องแอร์ควบคุมความชื้น',
+          subtitleTh: 'Ã Â¸Â¥Ã Â¸â€¡Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¸Â¢Ã Â¸Â²Ã Â¹â‚¬Ã Â¸â€žÃ Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸â€¹Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â´Ã Â¸Â Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­ Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â¥Ã Â¹Å’Ã Â¸Â¡ PPF Ã Â¹Æ’Ã Â¸â„¢Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¹ÂÃ Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¸â€žÃ Â¸Â§Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸Â¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Å Ã Â¸Â·Ã Â¹â€°Ã Â¸â„¢',
           subtitleEn: 'Application under strict dust-free temperature control',
           checklist: [
-            { labelTh: 'ทำความสะอาดพื้นผิวด้วยสารขจัดคราบน้ำมัน IPA', labelEn: 'IPA surface sterilisation', done: false },
-            { labelTh: 'ติดตั้งงานมาตรฐานสตูดิโอ C-Cube', labelEn: 'C-Cube studio installation standard', done: false },
+            { labelTh: 'Ã Â¸â€”Ã Â¸Â³Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â°Ã Â¸Â­Ã Â¸Â²Ã Â¸â€Ã Â¸Å¾Ã Â¸Â·Ã Â¹â€°Ã Â¸â„¢Ã Â¸Å“Ã Â¸Â´Ã Â¸Â§Ã Â¸â€Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¢Ã Â¸ÂªÃ Â¸Â²Ã Â¸Â£Ã Â¸â€šÃ Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸â€žÃ Â¸Â£Ã Â¸Â²Ã Â¸Å¡Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¸Â¡Ã Â¸Â±Ã Â¸â„¢ IPA', labelEn: 'IPA surface sterilisation', done: false },
+            { labelTh: 'Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â¡Ã Â¸Â²Ã Â¸â€¢Ã Â¸Â£Ã Â¸ÂÃ Â¸Â²Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ C-Cube', labelEn: 'C-Cube studio installation standard', done: false },
           ],
         },
         {
           stage: 4,
-          titleTh: '4. ตรวจสอบคุณภาพด้วยระบบไฟเฉพาะ (Studio Light QC)',
+          titleTh: '4. Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¢Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸Å¸Ã Â¹â‚¬Ã Â¸â€°Ã Â¸Å¾Ã Â¸Â²Ã Â¸Â° (Studio Light QC)',
           titleEn: '4. Studio Light Quality Control',
-          subtitleTh: 'ตรวจสอบด้วยระบบไฟ Hexagon และตรวจเช็กความเรียบร้อย 100%',
+          subtitleTh: 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸â€Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¢Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸Å¸ Hexagon Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢ 100%',
           subtitleEn: 'Hexagon lighting defect detection and edge verification',
           checklist: [
-            { labelTh: 'ส่องไฟ SunMatch ตรวจสอบความสม่ำเสมอของผิวงาน', labelEn: 'SunMatch uniformity check', done: false },
-            { labelTh: 'ทดสอบการคืนตัวและการยึดเกาะ', labelEn: 'Adhesion & hydrophobicity test', done: false },
+            { labelTh: 'Ã Â¸ÂªÃ Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¹â€žÃ Â¸Å¸ SunMatch Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â³Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Â­Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸Å“Ã Â¸Â´Ã Â¸Â§Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢', labelEn: 'SunMatch uniformity check', done: false },
+            { labelTh: 'Ã Â¸â€”Ã Â¸â€Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€žÃ Â¸Â·Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Â¢Ã Â¸Â¶Ã Â¸â€Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â²Ã Â¸Â°', labelEn: 'Adhesion & hydrophobicity test', done: false },
           ],
         },
         {
           stage: 5,
-          titleTh: '5. พร้อมส่งมอบรถ (Ready for Pickup)',
+          titleTh: '5. Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“ (Ready for Pickup)',
           titleEn: '5. Ready for Customer Pickup',
-          subtitleTh: 'รถจอดรอส่งมอบ ณ ช่องส่งมอบ VIP พร้อมใบรับประกัน E-Warranty',
+          subtitleTh: 'Ã Â¸Â£Ã Â¸â€“Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡ Ã Â¸â€œ Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡ VIP Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢ E-Warranty',
           subtitleEn: 'Staged at VIP Lounge with digital warranty registered',
           checklist: [
-            { labelTh: 'ทำความสะอาดห้องโดยสารรอบสุดท้าย', labelEn: 'Final interior detailing wipe', done: false },
-            { labelTh: 'ออกใบรับประกันดิจิทัล E-Warranty', labelEn: 'Issuance of Digital E-Warranty Card', done: false },
+            { labelTh: 'Ã Â¸â€”Ã Â¸Â³Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â°Ã Â¸Â­Ã Â¸Â²Ã Â¸â€Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¹â€šÃ Â¸â€Ã Â¸Â¢Ã Â¸ÂªÃ Â¸Â²Ã Â¸Â£Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€Ã Â¸â€”Ã Â¹â€°Ã Â¸Â²Ã Â¸Â¢', labelEn: 'Final interior detailing wipe', done: false },
+            { labelTh: 'Ã Â¸Â­Ã Â¸Â­Ã Â¸ÂÃ Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢Ã Â¸â€Ã Â¸Â´Ã Â¸Ë†Ã Â¸Â´Ã Â¸â€”Ã Â¸Â±Ã Â¸Â¥ E-Warranty', labelEn: 'Issuance of Digital E-Warranty Card', done: false },
           ],
         },
       ],
@@ -262,7 +262,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (job.id !== jobId) return job;
         const nextStage = Math.min(5, job.currentStage + 1) as 1 | 2 | 3 | 4 | 5;
         const now = new Date();
-        const timeStr = `${now.getDate()} พ.ย. ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const timeStr = `${now.getDate()} Ã Â¸Å¾.Ã Â¸Â¢. ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
         const updatedStages = job.stages.map((st) => {
           if (st.stage === job.currentStage) {
@@ -276,7 +276,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (st.stage === nextStage) {
             return {
               ...st,
-              timestamp: nextStage === 5 ? timeStr : 'กำลังดำเนินการ (In Progress)',
+              timestamp: nextStage === 5 ? timeStr : 'Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ (In Progress)',
             };
           }
           return st;
@@ -285,7 +285,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const targetStageObj = updatedStages.find((st) => st.stage === nextStage);
         const stageTitle = targetStageObj
           ? targetStageObj.titleTh
-          : `ขั้นตอนที่ ${nextStage}`;
+          : `Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${nextStage}`;
 
         // Trigger realistic LINE Official Account Flex Message notification toast
         setLineToastPayload({
@@ -399,3 +399,5 @@ export const useApp = () => {
   }
   return context;
 };
+
+

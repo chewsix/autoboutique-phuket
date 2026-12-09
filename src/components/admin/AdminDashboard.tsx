@@ -53,7 +53,7 @@ export const AdminDashboard: React.FC = () => {
   // Upload photo modal states
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [photoTargetStage, setPhotoTargetStage] = useState<number>(3);
-  const [photoCaption, setPhotoCaption] = useState<string>('QC ตรวจสอบการพับขอบฟิล์มและอบอินฟราเรด');
+  const [photoCaption, setPhotoCaption] = useState<string>('QC Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¾Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸Å¡Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â¥Ã Â¹Å’Ã Â¸Â¡Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â­Ã Â¸Â´Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â£Ã Â¸Â²Ã Â¹â‚¬Ã Â¸Â£Ã Â¸â€');
   const [photoUrl, setPhotoUrl] = useState<string>(
     'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80'
   );
@@ -88,7 +88,7 @@ export const AdminDashboard: React.FC = () => {
 
   const handleTriggerLinePreview = (job: CarTrackerJob) => {
     const stageObj = job.stages.find((st) => st.stage === job.currentStage);
-    const timeStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    const timeStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' Ã Â¸â„¢.';
 
     showLineToast({
       isOpen: true,
@@ -99,8 +99,8 @@ export const AdminDashboard: React.FC = () => {
       customerName: job.customerName,
       serviceName: job.serviceNameTh,
       stageNumber: job.currentStage,
-      stageTitle: stageObj ? stageObj.titleTh : `ขั้นตอนที่ ${job.currentStage}`,
-      timestamp: `วันนี้ ${timeStr}`,
+      stageTitle: stageObj ? stageObj.titleTh : `Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${job.currentStage}`,
+      timestamp: `Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€° ${timeStr}`,
       progressPercent: job.currentStage * 20,
       bayName: job.bayNameTh,
       photoUrl: stageObj?.photos?.[0]?.url || 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80',
@@ -121,7 +121,7 @@ export const AdminDashboard: React.FC = () => {
       url: photoUrl,
       captionTh: photoCaption,
       captionEn: photoCaption,
-      timestamp: 'เพิ่งอัปโหลด (Just Uploaded)',
+      timestamp: 'Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â€šÃ Â¸Â«Ã Â¸Â¥Ã Â¸â€ (Just Uploaded)',
       type: photoType,
     });
 
@@ -135,7 +135,7 @@ export const AdminDashboard: React.FC = () => {
       url: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80',
     },
     {
-      title: 'Infrared Baking 60°C',
+      title: 'Infrared Baking 60Ã‚Â°C',
       url: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=600&q=80',
     },
     {
@@ -160,14 +160,14 @@ export const AdminDashboard: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300 mb-2">
               <SlidersHorizontal className="h-3.5 w-3.5 text-cyan-400" />
-              <span>{isTh ? 'ระบบจัดการหลังบ้านสตูดิโอ (Shop Admin Console)' : 'Studio Admin Console'}</span>
+              <span>{isTh ? 'Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Â«Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸Å¡Ã Â¹â€°Ã Â¸Â²Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ (Shop Admin Console)' : 'Studio Admin Console'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white">
-              {isTh ? 'แผงควบคุมสตูดิโอ C-Cube ภูเก็ต' : 'Studio Management Dashboard'}
+              {isTh ? 'Ã Â¹ÂÃ Â¸Å“Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸Â¡Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ C-Cube Ã Â¸Â Ã Â¸Â¹Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸â€¢' : 'Studio Management Dashboard'}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
               {isTh
-                ? 'ควบคุมคิวงานช่องบริการ จัดการสถานะรถสดในสตูดิโอ และยิงแจ้งเตือน LINE อัตโนมัติ'
+                ? 'Ã Â¸â€žÃ Â¸Â§Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â¸Ã Â¸Â¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ Ã Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸â€Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â¢Ã Â¸Â´Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢ LINE Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´'
                 : 'Live queue monitoring, bay allocations & automated LINE status notifications.'}
             </p>
           </div>
@@ -181,7 +181,7 @@ export const AdminDashboard: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-royal-600 to-cyan-500 hover:from-royal-500 hover:to-cyan-400 px-3.5 py-2 text-xs font-bold text-white shadow-cyan-glow/30 transition-all"
             >
               <Car className="h-4 w-4" />
-              <span>{isTh ? 'เปิดดูมุมมองลูกค้า' : 'View as Customer'}</span>
+              <span>{isTh ? 'Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸â€Ã Â¸Â¹Ã Â¸Â¡Ã Â¸Â¸Ã Â¸Â¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²' : 'View as Customer'}</span>
             </button>
           </div>
         </div>
@@ -191,48 +191,48 @@ export const AdminDashboard: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="rounded-2xl border border-dark-800 bg-dark-850 p-4 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-gray-400">{isTh ? 'การจองวันนี้' : 'Today Bookings'}</span>
+            <span className="text-[11px] text-gray-400">{isTh ? 'Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°' : 'Today Bookings'}</span>
             <CalendarCheck className="h-4 w-4 text-cyan-400" />
           </div>
           <div className="text-2xl font-black text-white font-mono">{totalBookingsToday}</div>
           <span className="text-[10px] text-emerald-400 font-medium">
-            {isTh ? 'คิวเต็ม 85% ของช่อง' : '85% Bay Occupancy'}
+            {isTh ? 'Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¹â‚¬Ã Â¸â€¢Ã Â¹â€¡Ã Â¸Â¡ 85% Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡' : '85% Bay Occupancy'}
           </span>
         </div>
 
         <div className="rounded-2xl border border-dark-800 bg-dark-850 p-4 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-gray-400">{isTh ? 'รถในสตูดิโอ (Active)' : 'Active in Studio'}</span>
+            <span className="text-[11px] text-gray-400">{isTh ? 'Ã Â¸Â£Ã Â¸â€“Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ (Active)' : 'Active in Studio'}</span>
             <Clock className="h-4 w-4 text-cyan-400" />
           </div>
           <div className="text-2xl font-black text-cyan-300 font-mono">{inProgressCars}</div>
           <span className="text-[10px] text-gray-400">
-            {isTh ? 'อยู่ในขั้นตอน 1-4' : 'Stages 1 through 4'}
+            {isTh ? 'Ã Â¸Â­Ã Â¸Â¢Ã Â¸Â¹Ã Â¹Ë†Ã Â¹Æ’Ã Â¸â„¢Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢ 1-4' : 'Stages 1 through 4'}
           </span>
         </div>
 
         <div className="rounded-2xl border border-dark-800 bg-dark-850 p-4 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-gray-400">{isTh ? 'เสร็จพร้อมส่งมอบ' : 'Ready for Handover'}</span>
+            <span className="text-[11px] text-gray-400">{isTh ? 'Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡' : 'Ready for Handover'}</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-emerald-400 font-mono">{completedToday}</div>
           <span className="text-[10px] text-emerald-300">
-            {isTh ? 'รอส่งมอบที่ VIP Lounge' : 'Staged in VIP Bay'}
+            {isTh ? 'Ã Â¸Â£Ã Â¸Â­Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† VIP Lounge' : 'Staged in VIP Bay'}
           </span>
         </div>
 
         <div className="rounded-2xl border border-dark-800 bg-dark-850 p-4 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-gray-400">{isTh ? 'มูลค่างานรวมในคิว' : 'Pipeline Volume'}</span>
+            <span className="text-[11px] text-gray-400">{isTh ? 'Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¸â€žÃ Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Â¡Ã Â¹Æ’Ã Â¸â„¢Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§' : 'Pipeline Volume'}</span>
             <DollarSign className="h-4 w-4 text-cyan-400" />
           </div>
           <div className="text-2xl font-black text-white font-mono flex items-baseline gap-1">
-            <span className="text-cyan-400 text-sm">฿</span>
+            <span className="text-cyan-400 text-sm">Ã Â¸Â¿</span>
             <span>{(estimatedRevenue / 1000).toFixed(0)}k</span>
           </div>
           <span className="text-[10px] text-gray-400 font-medium">
-            {isTh ? 'คำนวณจากงานที่ยืนยัน' : 'Confirmed bookings'}
+            {isTh ? 'Ã Â¸â€žÃ Â¸Â³Ã Â¸â„¢Ã Â¸Â§Ã Â¸â€œÃ Â¸Ë†Ã Â¸Â²Ã Â¸ÂÃ Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢' : 'Confirmed bookings'}
           </span>
         </div>
       </div>
@@ -246,12 +246,12 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-white">
-                {isTh ? 'อัปเดตสถานะรถแบบเรียลไทม์ (Live Tracker Updater)' : 'Live Job Stage Updater'}
+                {isTh ? 'Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¥Ã Â¹â€žÃ Â¸â€”Ã Â¸Â¡Ã Â¹Å’ (Live Tracker Updater)' : 'Live Job Stage Updater'}
               </h2>
               <p className="text-[11px] text-gray-400">
                 {isTh
-                  ? 'กดเลื่อนขั้นตอนที่นี่ ระบบจะซิงก์ไปยังหน้าจอของลูกค้าและส่งแจ้งเตือน LINE ทันที'
-                  : 'Advancing stage here instantly pushes updates to the customer’s Live Tracker and fires a LINE notification.'}
+                  ? 'Ã Â¸ÂÃ Â¸â€Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸â„¢Ã Â¸ÂµÃ Â¹Ë† Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Ë†Ã Â¸Â°Ã Â¸â€¹Ã Â¸Â´Ã Â¸â€¡Ã Â¸ÂÃ Â¹Å’Ã Â¹â€žÃ Â¸â€ºÃ Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢ LINE Ã Â¸â€”Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Âµ'
+                  : 'Advancing stage here instantly pushes updates to the customerÃ¢â‚¬â„¢s Live Tracker and fires a LINE notification.'}
               </p>
             </div>
           </div>
@@ -265,7 +265,7 @@ export const AdminDashboard: React.FC = () => {
             >
               {activeJobs.map((j) => (
                 <option key={j.id} value={j.id}>
-                  {j.licensePlate} {j.province} — {j.carBrand} {j.carModel} (Stage {j.currentStage}/5)
+                  {j.licensePlate} {j.province} Ã¢â‚¬â€ {j.carBrand} {j.carModel} (Stage {j.currentStage}/5)
                 </option>
               ))}
             </select>
@@ -289,7 +289,7 @@ export const AdminDashboard: React.FC = () => {
                   {isTh ? selectedAdminJob.serviceNameTh : selectedAdminJob.serviceNameEn}
                 </div>
                 <div className="text-[11px] text-gray-400">
-                  {isTh ? `ลูกค้า: ${selectedAdminJob.customerName} (${selectedAdminJob.phone})` : `Owner: ${selectedAdminJob.customerName}`}
+                  {isTh ? `Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${selectedAdminJob.customerName} (${selectedAdminJob.phone})` : `Owner: ${selectedAdminJob.customerName}`}
                 </div>
               </div>
 
@@ -301,14 +301,14 @@ export const AdminDashboard: React.FC = () => {
                   className="px-3 py-2 rounded-xl border border-cyan-500/40 bg-cyan-950/40 text-xs font-semibold text-cyan-300 hover:text-white hover:bg-cyan-900/50 flex items-center gap-1.5 transition-colors"
                 >
                   <Camera className="h-3.5 w-3.5 text-cyan-400" />
-                  <span>{isTh ? 'เพิ่มรูปภาพขั้นตอน' : 'Upload Stage Photo'}</span>
+                  <span>{isTh ? 'Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢' : 'Upload Stage Photo'}</span>
                 </button>
 
                 {/* LINE Preview Trigger Button */}
                 <button
                   onClick={() => handleTriggerLinePreview(selectedAdminJob)}
                   className="px-3 py-2 rounded-xl bg-[#06C755]/15 hover:bg-[#06C755]/25 border border-[#06C755]/40 text-[#06C755] text-xs font-bold flex items-center gap-1.5 transition-all"
-                  title={isTh ? 'ทดสอบดูตัวอย่าง LINE Flex Message' : 'Preview LINE Flex Message'}
+                  title={isTh ? 'Ã Â¸â€”Ã Â¸â€Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸â€Ã Â¸Â¹Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡ LINE Flex Message' : 'Preview LINE Flex Message'}
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>LINE Flex Toast</span>
@@ -321,7 +321,7 @@ export const AdminDashboard: React.FC = () => {
                   className="px-3 py-2 rounded-xl border border-dark-700 bg-dark-800 text-xs font-semibold text-gray-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>{isTh ? 'ย้อน 1 ขั้น' : 'Back'}</span>
+                  <span>{isTh ? 'Ã Â¸Â¢Ã Â¹â€°Ã Â¸Â­Ã Â¸â„¢ 1 Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢' : 'Back'}</span>
                 </button>
 
                 {/* Advance */}
@@ -337,14 +337,14 @@ export const AdminDashboard: React.FC = () => {
                   {selectedAdminJob.currentStage >= 5 ? (
                     <>
                       <CheckCircle2 className="h-4 w-4" />
-                      <span>{isTh ? 'เสร็จสมบูรณ์แล้ว (Stage 5/5)' : 'Completed (5/5)'}</span>
+                      <span>{isTh ? 'Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â¹Ã Â¸Â£Ã Â¸â€œÃ Â¹Å’Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§ (Stage 5/5)' : 'Completed (5/5)'}</span>
                     </>
                   ) : (
                     <>
                       <span>
                         {isTh
-                          ? `เลื่อนเป็นขั้นตอนที่ ${selectedAdminJob.currentStage + 1} ➔`
-                          : `Advance to Stage ${selectedAdminJob.currentStage + 1} ➔`}
+                          ? `Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¹â‚¬Ã Â¸â€ºÃ Â¹â€¡Ã Â¸â„¢Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${selectedAdminJob.currentStage + 1} Ã¢Å¾â€`
+                          : `Advance to Stage ${selectedAdminJob.currentStage + 1} Ã¢Å¾â€`}
                       </span>
                     </>
                   )}
@@ -354,7 +354,7 @@ export const AdminDashboard: React.FC = () => {
                 <button
                   onClick={() => handleViewCustomerPerspective(selectedAdminJob.id)}
                   className="p-2 rounded-xl bg-dark-800 border border-dark-700 text-gray-300 hover:text-cyan-400"
-                  title={isTh ? 'ดูมุมมองลูกค้า' : 'View in Customer Tracker'}
+                  title={isTh ? 'Ã Â¸â€Ã Â¸Â¹Ã Â¸Â¡Ã Â¸Â¸Ã Â¸Â¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²' : 'View in Customer Tracker'}
                 >
                   <Car className="h-4 w-4" />
                 </button>
@@ -417,7 +417,7 @@ export const AdminDashboard: React.FC = () => {
                     {st.photos && st.photos.length > 0 && (
                       <div className="mt-2.5 pt-2 border-t border-dark-750">
                         <span className="text-[9px] font-bold text-cyan-300 block mb-1">
-                          {st.photos.length} รูปถ่ายขั้นตอน:
+                          {st.photos.length} Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¸â€“Ã Â¹Ë†Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢:
                         </span>
                         <div className="grid grid-cols-2 gap-1">
                           {st.photos.map((ph) => (
@@ -457,10 +457,10 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-white">
-                {isTh ? 'รายการคิวจองช่องบริการ (Bay Bookings Queue)' : 'Bay Bookings Queue'}
+                {isTh ? 'Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ (Bay Bookings Queue)' : 'Bay Bookings Queue'}
               </h2>
               <p className="text-[11px] text-gray-400">
-                {isTh ? 'ตรวจสอบและจัดการคิวจองช่อง Detailing และ Cleanroom' : 'Manage Detailing Bay & Studio Cleanroom reservations'}
+                {isTh ? 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡ Detailing Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â° Cleanroom' : 'Manage Detailing Bay & Studio Cleanroom reservations'}
               </p>
             </div>
           </div>
@@ -473,7 +473,7 @@ export const AdminDashboard: React.FC = () => {
                 bayFilter === 'all' ? 'bg-gradient-to-r from-royal-600 to-cyan-600 text-white' : 'text-gray-400'
               }`}
             >
-              {isTh ? 'ทั้งหมด' : 'All'}
+              {isTh ? 'Ã Â¸â€”Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸Â«Ã Â¸Â¡Ã Â¸â€' : 'All'}
             </button>
             <button
               onClick={() => setBayFilter('detailing')}
@@ -534,11 +534,11 @@ export const AdminDashboard: React.FC = () => {
                 </div>
 
                 <div className="text-white font-bold text-xs mt-1">
-                  {b.carBrand} {b.carModel} • {b.customerName} ({b.customerPhone})
+                  {b.carBrand} {b.carModel} Ã¢â‚¬Â¢ {b.customerName} ({b.customerPhone})
                 </div>
 
                 <div className="text-gray-400 text-[11px]">
-                  {isTh ? b.serviceNameTh : b.serviceNameEn} • {b.bookingDate} ({b.timeSlot}) • ฿
+                  {isTh ? b.serviceNameTh : b.serviceNameEn} Ã¢â‚¬Â¢ {b.bookingDate} ({b.timeSlot}) Ã¢â‚¬Â¢ Ã Â¸Â¿
                   {b.priceEstimate?.toLocaleString()}
                 </div>
 
@@ -556,7 +556,7 @@ export const AdminDashboard: React.FC = () => {
                     onClick={() => updateBookingStatus(b.id, 'in_progress')}
                     className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-royal-600 to-cyan-600 hover:from-royal-500 hover:to-cyan-500 text-white font-semibold text-[11px]"
                   >
-                    {isTh ? 'เช็กอินรับรถ' : 'Check-In'}
+                    {isTh ? 'Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸Â­Ã Â¸Â´Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“' : 'Check-In'}
                   </button>
                 )}
 
@@ -565,7 +565,7 @@ export const AdminDashboard: React.FC = () => {
                     onClick={() => updateBookingStatus(b.id, 'completed')}
                     className="px-2.5 py-1.5 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white font-semibold text-[11px]"
                   >
-                    {isTh ? 'ส่งมอบแล้ว' : 'Complete'}
+                    {isTh ? 'Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Complete'}
                   </button>
                 )}
 
@@ -574,7 +574,7 @@ export const AdminDashboard: React.FC = () => {
                     onClick={() => updateBookingStatus(b.id, 'cancelled')}
                     className="px-2.5 py-1.5 rounded-lg bg-red-950/60 border border-red-900/50 text-red-400 hover:bg-red-900/60 font-medium text-[11px]"
                   >
-                    {isTh ? 'ยกเลิก' : 'Cancel'}
+                    {isTh ? 'Ã Â¸Â¢Ã Â¸ÂÃ Â¹â‚¬Ã Â¸Â¥Ã Â¸Â´Ã Â¸Â' : 'Cancel'}
                   </button>
                 )}
               </div>
@@ -597,7 +597,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="space-y-1 mb-4">
               <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
                 <Camera className="h-4 w-4" />
-                <span>{isTh ? 'อัปโหลดภาพถ่ายขั้นตอนการทำงาน' : 'Upload Studio Stage Photo'}</span>
+                <span>{isTh ? 'Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â€šÃ Â¸Â«Ã Â¸Â¥Ã Â¸â€Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€“Ã Â¹Ë†Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€”Ã Â¸Â³Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢' : 'Upload Studio Stage Photo'}</span>
               </div>
               <h3 className="text-sm font-black text-white">
                 {selectedAdminJob.carBrand} {selectedAdminJob.carModel} ({selectedAdminJob.licensePlate})
@@ -607,7 +607,7 @@ export const AdminDashboard: React.FC = () => {
             <form onSubmit={handleSavePhoto} className="space-y-3.5 text-xs">
               {/* Select Stage */}
               <div className="space-y-1">
-                <label className="text-gray-300 font-medium">{isTh ? 'เลือกลำดับขั้นตอน:' : 'Select Target Stage:'}</label>
+                <label className="text-gray-300 font-medium">{isTh ? 'Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â¥Ã Â¸Â³Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢:' : 'Select Target Stage:'}</label>
                 <select
                   value={photoTargetStage}
                   onChange={(e) => setPhotoTargetStage(parseInt(e.target.value))}
@@ -623,7 +623,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* Caption */}
               <div className="space-y-1">
-                <label className="text-gray-300 font-medium">{isTh ? 'คำอธิบายภาพ:' : 'Photo Caption:'}</label>
+                <label className="text-gray-300 font-medium">{isTh ? 'Ã Â¸â€žÃ Â¸Â³Ã Â¸Â­Ã Â¸ËœÃ Â¸Â´Ã Â¸Å¡Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾:' : 'Photo Caption:'}</label>
                 <input
                   type="text"
                   value={photoCaption}
@@ -635,7 +635,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* Image URL */}
               <div className="space-y-1">
-                <label className="text-gray-300 font-medium">{isTh ? 'URL รูปภาพ:' : 'Image URL:'}</label>
+                <label className="text-gray-300 font-medium">{isTh ? 'URL Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾:' : 'Image URL:'}</label>
                 <input
                   type="url"
                   value={photoUrl}
@@ -648,7 +648,7 @@ export const AdminDashboard: React.FC = () => {
               {/* Quick Sample Selector */}
               <div className="space-y-1 pt-1">
                 <label className="text-[10px] text-gray-400 uppercase font-semibold block">
-                  {isTh ? 'หรือเลือกภาพตัวอย่างจากสตูดิโอ:' : 'Or choose sample studio shot:'}
+                  {isTh ? 'Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Ë†Ã Â¸Â²Ã Â¸ÂÃ Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­:' : 'Or choose sample studio shot:'}
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {sampleStudioPhotos.slice(0, 3).map((sample, idx) => (
@@ -674,13 +674,13 @@ export const AdminDashboard: React.FC = () => {
                   onClick={() => setIsPhotoModalOpen(false)}
                   className="px-3 py-2 rounded-xl border border-dark-700 text-gray-300 hover:bg-dark-800"
                 >
-                  {isTh ? 'ยกเลิก' : 'Cancel'}
+                  {isTh ? 'Ã Â¸Â¢Ã Â¸ÂÃ Â¹â‚¬Ã Â¸Â¥Ã Â¸Â´Ã Â¸Â' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-royal-600 to-cyan-500 hover:from-royal-500 hover:to-cyan-400 text-white font-bold shadow-cyan-glow"
                 >
-                  {isTh ? 'บันทึกรูปลง Tracker' : 'Save Photo'}
+                  {isTh ? 'Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¸Â¥Ã Â¸â€¡ Tracker' : 'Save Photo'}
                 </button>
               </div>
             </form>
@@ -690,3 +690,5 @@ export const AdminDashboard: React.FC = () => {
     </div>
   );
 };
+
+

@@ -30,19 +30,19 @@ export const BottomNav: React.FC = () => {
   }[] = [
     {
       id: 'catalog',
-      labelTh: 'ราคา & บริการ',
+      labelTh: 'Ã Â¸Â£Ã Â¸Â²Ã Â¸â€žÃ Â¸Â² & Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£',
       labelEn: 'Estimator',
       icon: Layers,
     },
     {
       id: 'booking',
-      labelTh: 'จองคิวช่องบริการ',
+      labelTh: 'Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£',
       labelEn: 'Book Bay',
       icon: CalendarCheck,
     },
     {
       id: 'tracker',
-      labelTh: 'สถานะสด',
+      labelTh: 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸ÂªÃ Â¸â€',
       labelEn: 'Live Status',
       icon: Activity,
       badge: inProgressJobsCount > 0 ? inProgressJobsCount : undefined,
@@ -50,7 +50,7 @@ export const BottomNav: React.FC = () => {
     },
     {
       id: 'warranty',
-      labelTh: 'ใบรับประกัน',
+      labelTh: 'Ã Â¹Æ’Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸ÂÃ Â¸Â±Ã Â¸â„¢',
       labelEn: 'E-Warranty',
       icon: Award,
       badge: dueWarrantyCount > 0 ? dueWarrantyCount : undefined,
@@ -108,3 +108,5 @@ export const BottomNav: React.FC = () => {
     </nav>
   );
 };
+
+

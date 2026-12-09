@@ -56,14 +56,14 @@ export const LiveTrackerTab: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300 mb-2">
               <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping"></span>
-              <span>{isTh ? 'ระบบติดตามสถานะรถแบบเรียลไทม์' : 'Live Studio Progress Tracker'}</span>
+              <span>{isTh ? 'Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¥Ã Â¹â€žÃ Â¸â€”Ã Â¸Â¡Ã Â¹Å’' : 'Live Studio Progress Tracker'}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white">
-              {isTh ? 'สถานะรถในสตูดิโอ C-Cube' : 'Real-time Vehicle Status'}
+              {isTh ? 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ C-Cube' : 'Real-time Vehicle Status'}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
               {isTh
-                ? 'ตรวจสอบ 5 ขั้นตอนความประณีต อัปเดตสดโดยทีมช่าง Master Applicator พร้อมภาพถ่ายจริง'
+                ? 'Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡ 5 Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸â€œÃ Â¸ÂµÃ Â¸â€¢ Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€Ã Â¹â€šÃ Â¸â€Ã Â¸Â¢Ã Â¸â€”Ã Â¸ÂµÃ Â¸Â¡Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡ Master Applicator Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€“Ã Â¹Ë†Ã Â¸Â²Ã Â¸Â¢Ã Â¸Ë†Ã Â¸Â£Ã Â¸Â´Ã Â¸â€¡'
                 : 'Live 5-stage updates directly from our cleanroom master technicians with stage photos.'}
             </p>
           </div>
@@ -76,7 +76,7 @@ export const LiveTrackerTab: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] px-3.5 py-2 text-xs font-bold text-white shadow-md transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>{isTh ? 'ติดต่อช่างผ่าน LINE' : 'LINE Master'}</span>
+              <span>{isTh ? 'Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Å“Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢ LINE' : 'LINE Master'}</span>
             </a>
             <a
               href="tel:0661098306"
@@ -93,14 +93,14 @@ export const LiveTrackerTab: React.FC = () => {
       <section className="space-y-2">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <label className="text-xs font-bold uppercase tracking-wider text-gray-200">
-            {isTh ? 'เลือกรถที่ต้องการติดตาม (Cars in Studio):' : 'Select Vehicle to Track:'}
+            {isTh ? 'Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â£Ã Â¸â€“Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸â€¢Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¡ (Cars in Studio):' : 'Select Vehicle to Track:'}
           </label>
           <div className="w-full sm:w-60">
             <input
               type="text"
               value={plateSearch}
               onChange={(e) => setPlateSearch(e.target.value)}
-              placeholder={isTh ? 'ค้นหาป้ายทะเบียน เช่น 8888...' : 'Search plate or model...'}
+              placeholder={isTh ? 'Ã Â¸â€žÃ Â¹â€°Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â²Ã Â¸â€ºÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¸â€”Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸â„¢ Ã Â¹â‚¬Ã Â¸Å Ã Â¹Ë†Ã Â¸â„¢ 8888...' : 'Search plate or model...'}
               className="w-full rounded-lg border border-dark-700 bg-dark-900 px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none"
             />
           </div>
@@ -136,12 +136,12 @@ export const LiveTrackerTab: React.FC = () => {
                     className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                       isComplete
                         ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-blue-600/20 text-cyan-300 border border-cyan-500/30'
+                        : 'bg-[#C5A059]/20 text-cyan-300 border border-cyan-500/30'
                     }`}
                   >
                     {isComplete
-                      ? isTh ? 'เสร็จแล้ว' : 'Ready'
-                      : isTh ? `ขั้นตอนที่ ${job.currentStage}/5` : `Stage ${job.currentStage}/5`}
+                      ? isTh ? 'Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ready'
+                      : isTh ? `Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${job.currentStage}/5` : `Stage ${job.currentStage}/5`}
                   </span>
                 </div>
 
@@ -197,11 +197,11 @@ export const LiveTrackerTab: React.FC = () => {
                     }`}
                   ></span>
                   {currentJob.currentStage === 5
-                    ? isTh ? 'พร้อมส่งมอบรถแล้ว' : 'Ready for Pickup'
-                    : isTh ? `กำลังดำเนินการ (ขั้นตอนที่ ${currentJob.currentStage}/5)` : `In Progress (Stage ${currentJob.currentStage}/5)`}
+                    ? isTh ? 'Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ready for Pickup'
+                    : isTh ? `Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£ (Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${currentJob.currentStage}/5)` : `In Progress (Stage ${currentJob.currentStage}/5)`}
                 </span>
                 <div className="text-[10px] text-gray-400 mt-1">
-                  {isTh ? 'คาดว่าจะเสร็จสิ้น: ' : 'Est. Completion: '}
+                  {isTh ? 'Ã Â¸â€žÃ Â¸Â²Ã Â¸â€Ã Â¸Â§Ã Â¹Ë†Ã Â¸Â²Ã Â¸Ë†Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â´Ã Â¹â€°Ã Â¸â„¢: ' : 'Est. Completion: '}
                   <span className="text-gray-200 font-mono">{currentJob.estimatedFinish}</span>
                 </div>
               </div>
@@ -210,30 +210,30 @@ export const LiveTrackerTab: React.FC = () => {
             {/* Quick metadata grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 text-xs">
               <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                <span className="text-[10px] text-gray-400 block">{isTh ? 'ช่องบริการ' : 'Assigned Bay'}</span>
+                <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸Å Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£' : 'Assigned Bay'}</span>
                 <span className="font-semibold text-gray-200 truncate block">
                   {isTh ? currentJob.bayNameTh : currentJob.bayNameEn}
                 </span>
               </div>
               <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                <span className="text-[10px] text-gray-400 block">{isTh ? 'หัวหน้าช่างผู้ดูแล' : 'Lead Master'}</span>
+                <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸Â«Ã Â¸Â±Ã Â¸Â§Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸Å Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥' : 'Lead Master'}</span>
                 <span className="font-semibold text-gray-200 truncate block">
                   {currentJob.leadTechnician}
                 </span>
               </div>
               <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                <span className="text-[10px] text-gray-400 block">{isTh ? 'เจ้าของรถ' : 'Owner'}</span>
+                <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¹â‚¬Ã Â¸Ë†Ã Â¹â€°Ã Â¸Â²Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“' : 'Owner'}</span>
                 <span className="font-semibold text-gray-200 truncate block">
                   {currentJob.customerName}
                 </span>
               </div>
               <div className="bg-dark-900/60 p-2.5 rounded-xl border border-dark-750">
-                <span className="text-[10px] text-gray-400 block">{isTh ? 'บันทึกภาพตรวจสภาพ' : 'Inspection Photos'}</span>
+                <span className="text-[10px] text-gray-400 block">{isTh ? 'Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾' : 'Inspection Photos'}</span>
                 <button
                   onClick={() => setSelectedInspectionJob(currentJob)}
                   className="font-bold text-cyan-400 hover:text-cyan-300 underline text-left block"
                 >
-                  {isTh ? `${currentJob.inspectionPhotoCount} ภาพบันทึก (ดู)` : `${currentJob.inspectionPhotoCount} Photos (View)`}
+                  {isTh ? `${currentJob.inspectionPhotoCount} Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸Â (Ã Â¸â€Ã Â¸Â¹)` : `${currentJob.inspectionPhotoCount} Photos (View)`}
                 </button>
               </div>
             </div>
@@ -244,10 +244,10 @@ export const LiveTrackerTab: React.FC = () => {
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-200 flex items-center gap-2">
                 <Activity className="h-4 w-4 text-cyan-400" />
-                <span>{isTh ? 'ขั้นตอนการปฏิบัติงาน 5 ลำดับขั้น' : '5-Stage Precision Process'}</span>
+                <span>{isTh ? 'Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€ºÃ Â¸ÂÃ Â¸Â´Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢ 5 Ã Â¸Â¥Ã Â¸Â³Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢' : '5-Stage Precision Process'}</span>
               </h3>
               <span className="text-[11px] text-gray-400">
-                {isTh ? 'อัปเดตแบบเรียลไทม์' : 'Live Sync'}
+                {isTh ? 'Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Â¥Ã Â¹â€žÃ Â¸â€”Ã Â¸Â¡Ã Â¹Å’' : 'Live Sync'}
               </span>
             </div>
 
@@ -296,7 +296,7 @@ export const LiveTrackerTab: React.FC = () => {
                             </h4>
                             {isCurrent && (
                               <span className="rounded bg-cyan-500/20 px-1.5 py-0.2 text-[9px] font-extrabold text-cyan-300 border border-cyan-500/40 uppercase">
-                                {isTh ? 'กำลังทำ' : 'Active'}
+                                {isTh ? 'Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€”Ã Â¸Â³' : 'Active'}
                               </span>
                             )}
                           </div>
@@ -328,7 +328,7 @@ export const LiveTrackerTab: React.FC = () => {
                         {st.technician && (
                           <div className="flex items-center gap-1.5 text-cyan-400 font-semibold text-[10px]">
                             <UserCheck className="h-3 w-3" />
-                            <span>{isTh ? `ผู้รับผิดชอบ: ${st.technician}` : `Applicator: ${st.technician}`}</span>
+                            <span>{isTh ? `Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å Ã Â¸Â­Ã Â¸Å¡: ${st.technician}` : `Applicator: ${st.technician}`}</span>
                           </div>
                         )}
                         {st.notesTh && (
@@ -343,7 +343,7 @@ export const LiveTrackerTab: React.FC = () => {
                     {st.checklist && st.checklist.length > 0 && (
                       <div className="mt-2.5 pt-2 border-t border-dark-750 space-y-1.5">
                         <span className="text-[10px] uppercase tracking-wider text-gray-400 block font-semibold">
-                          {isTh ? 'รายการตรวจเช็กมาตรฐาน (QC Checklist):' : 'Stage QC Checklist:'}
+                          {isTh ? 'Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸Â¡Ã Â¸Â²Ã Â¸â€¢Ã Â¸Â£Ã Â¸ÂÃ Â¸Â²Ã Â¸â„¢ (QC Checklist):' : 'Stage QC Checklist:'}
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {st.checklist.map((item, idx) => (
@@ -373,10 +373,10 @@ export const LiveTrackerTab: React.FC = () => {
                         <div className="flex items-center justify-between text-[10px] text-gray-400 font-semibold uppercase tracking-wider">
                           <span className="flex items-center gap-1 text-cyan-400 font-bold">
                             <Camera className="h-3 w-3" />
-                            <span>{isTh ? `ภาพบันทึกขั้นตอน (${st.photos.length} ภาพ)` : `Studio QC Photos (${st.photos.length})`}</span>
+                            <span>{isTh ? `Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢ (${st.photos.length} Ã Â¸Â Ã Â¸Â²Ã Â¸Å¾)` : `Studio QC Photos (${st.photos.length})`}</span>
                           </span>
                           <span className="text-[9px] text-gray-500 font-normal">
-                            {isTh ? 'แตะรูปเพื่อขยายใหญ่' : 'Tap to enlarge'}
+                            {isTh ? 'Ã Â¹ÂÃ Â¸â€¢Ã Â¸Â°Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€šÃ Â¸Â¢Ã Â¸Â²Ã Â¸Â¢Ã Â¹Æ’Ã Â¸Â«Ã Â¸ÂÃ Â¹Ë†' : 'Tap to enlarge'}
                           </span>
                         </div>
 
@@ -415,3 +415,5 @@ export const LiveTrackerTab: React.FC = () => {
     </div>
   );
 };
+
+

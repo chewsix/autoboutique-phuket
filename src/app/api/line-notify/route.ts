@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
       date = '',
       paidAmount = 0,
       paymentMethod = 'promptpay',
-      stageName = 'รับรถ & ตรวจสภาพก่อนล้าง',
+      stageName = 'Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“ & Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â Ã Â¸Â²Ã Â¸Å¾Ã Â¸ÂÃ Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡',
       stageNumber = 1,
       lineUserId,
     } = body;
@@ -178,23 +178,23 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    const isDone = stageName.includes('เสร็จ') || stageName.includes('พร้อมรับรถ') || stageName.includes('ready') || stageNumber === 5;
-    const isWashing = stageName.includes('ดำเนิน') || stageName.includes('progress') || stageNumber < 5;
+    const isDone = stageName.includes('Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†') || stageName.includes('Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“') || stageName.includes('ready') || stageNumber === 5;
+    const isWashing = stageName.includes('Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢') || stageName.includes('progress') || stageNumber < 5;
 
     // Build Customer Flex Message Payload (Bubble format - Clean executive card)
     const customerFlexMessage = {
       type: 'flex',
       altText: isBookingConfirmed
-        ? `✅ ยืนยันการจองคิวล้างรถสำเร็จ: ${carDisplay} (${date} เวลา ${timeSlot} น.)`
+        ? `Ã¢Å“â€¦ Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†: ${carDisplay} (${date} Ã Â¹â‚¬Ã Â¸Â§Ã Â¸Â¥Ã Â¸Â² ${timeSlot} Ã Â¸â„¢.)`
         : isDone
-        ? `✨ [Autoboutique Phuket] พร้อมรับรถ: ${carDisplay}`
-        : `🚗 [Autoboutique Phuket] กำลังดำเนินการ: ${carDisplay}`,
+        ? `Ã¢Å“Â¨ [Autoboutique Phuket] Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“: ${carDisplay}`
+        : `Ã°Å¸Å¡â€” [Autoboutique Phuket] Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£: ${carDisplay}`,
       contents: {
         type: 'bubble',
         header: {
           type: 'box',
           layout: 'vertical',
-          backgroundColor: '#0F172A',
+          backgroundColor: '#121212',
           paddingAll: '16px',
           contents: [
             {
@@ -207,10 +207,10 @@ export async function POST(req: NextRequest) {
             {
               type: 'text',
               text: isBookingConfirmed
-                ? '✅ ยืนยันการจองคิวล้างรถสำเร็จ!'
+                ? 'Ã¢Å“â€¦ Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†!'
                 : isDone
-                ? '✨ พร้อมรับรถ'
-                : '🚗 กำลังดำเนินการ',
+                ? 'Ã¢Å“Â¨ Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“'
+                : 'Ã°Å¸Å¡â€” Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£',
               weight: 'bold',
               color: '#FFFFFF',
               size: 'md',
@@ -227,11 +227,11 @@ export async function POST(req: NextRequest) {
               text: carDisplay,
               weight: 'bold',
               size: 'md',
-              color: '#0F172A',
+              color: '#121212',
             },
             {
               type: 'text',
-              text: isDone ? 'สถานะ: พร้อมรับรถ' : 'สถานะ: กำลังดำเนินการ',
+              text: isDone ? 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°: Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“' : 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°: Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£',
               size: 'xs',
               color: isDone ? '#059669' : '#1D4ED8',
               weight: 'bold',
@@ -252,8 +252,8 @@ export async function POST(req: NextRequest) {
                       type: 'box',
                       layout: 'horizontal',
                       contents: [
-                        { type: 'text', text: 'รหัสการจอง:', size: 'xs', color: '#64748B', flex: 4 },
-                        { type: 'text', text: bookingId, size: 'xs', color: '#0F172A', weight: 'bold', align: 'end', flex: 5 },
+                        { type: 'text', text: 'Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡:', size: 'xs', color: '#64748B', flex: 4 },
+                        { type: 'text', text: bookingId, size: 'xs', color: '#121212', weight: 'bold', align: 'end', flex: 5 },
                       ],
                     },
                     {
@@ -261,8 +261,8 @@ export async function POST(req: NextRequest) {
                       layout: 'horizontal',
                       margin: 'sm',
                       contents: [
-                        { type: 'text', text: 'วันนัดหมาย:', size: 'xs', color: '#64748B', flex: 4 },
-                        { type: 'text', text: `${date} (${timeSlot} น.)`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
+                        { type: 'text', text: 'Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢:', size: 'xs', color: '#64748B', flex: 4 },
+                        { type: 'text', text: `${date} (${timeSlot} Ã Â¸â„¢.)`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
                       ],
                     },
                     {
@@ -270,8 +270,8 @@ export async function POST(req: NextRequest) {
                       layout: 'horizontal',
                       margin: 'sm',
                       contents: [
-                        { type: 'text', text: 'ลูกค้า:', size: 'xs', color: '#64748B', flex: 4 },
-                        { type: 'text', text: customerName, size: 'xs', color: '#0F172A', align: 'end', flex: 5 },
+                        { type: 'text', text: 'Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²:', size: 'xs', color: '#64748B', flex: 4 },
+                        { type: 'text', text: customerName, size: 'xs', color: '#121212', align: 'end', flex: 5 },
                       ],
                     },
                     {
@@ -279,10 +279,10 @@ export async function POST(req: NextRequest) {
                       layout: 'horizontal',
                       margin: 'sm',
                       contents: [
-                        { type: 'text', text: 'สถานะชำระเงิน:', size: 'xs', color: '#64748B', flex: 4 },
+                        { type: 'text', text: 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°Ã Â¹â‚¬Ã Â¸â€¡Ã Â¸Â´Ã Â¸â„¢:', size: 'xs', color: '#64748B', flex: 4 },
                         {
                           type: 'text',
-                          text: paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `ชำระแล้ว ฿${paidAmount.toLocaleString()}`,
+                          text: paymentMethod === 'package' ? 'Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸â€žÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë† (Ã Â¸Â¿0)' : `Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§ Ã Â¸Â¿${paidAmount.toLocaleString()}`,
                           size: 'xs',
                           color: '#059669',
                           weight: 'bold',
@@ -297,10 +297,10 @@ export async function POST(req: NextRequest) {
                       type: 'box',
                       layout: 'horizontal',
                       contents: [
-                        { type: 'text', text: 'สถานะงาน:', size: 'xs', color: '#64748B', flex: 4 },
+                        { type: 'text', text: 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢:', size: 'xs', color: '#64748B', flex: 4 },
                         {
                           type: 'text',
-                          text: isDone ? '✨ พร้อมรับรถ' : '🚗 กำลังดำเนินการ',
+                          text: isDone ? 'Ã¢Å“Â¨ Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“' : 'Ã°Å¸Å¡â€” Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£',
                           size: 'xs',
                           color: isDone ? '#059669' : '#0284C7',
                           weight: 'bold',
@@ -312,15 +312,15 @@ export async function POST(req: NextRequest) {
                     {
                       type: 'text',
                       text: isDone
-                        ? 'รถของท่านผ่านการตรวจ QC เรียบร้อย พร้อมให้ท่านมารับรถได้ทันทีครับ 🚗💨'
-                        : 'รถของท่านกำลังอยู่ระหว่างการล้าง ดูดฝุ่น และทำความสะอาดอย่างประณีต ✨',
+                        ? 'Ã Â¸Â£Ã Â¸â€“Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€”Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸Å“Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë† QC Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢ Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¹Æ’Ã Â¸Â«Ã Â¹â€°Ã Â¸â€”Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“Ã Â¹â€žÃ Â¸â€Ã Â¹â€°Ã Â¸â€”Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â£Ã Â¸Â±Ã Â¸Å¡ Ã°Å¸Å¡â€”Ã°Å¸â€™Â¨'
+                        : 'Ã Â¸Â£Ã Â¸â€“Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€”Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â­Ã Â¸Â¢Ã Â¸Â¹Ã Â¹Ë†Ã Â¸Â£Ã Â¸Â°Ã Â¸Â«Ã Â¸Â§Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Â¥Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¡ Ã Â¸â€Ã Â¸Â¹Ã Â¸â€Ã Â¸ÂÃ Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢ Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€”Ã Â¸Â³Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â°Ã Â¸Â­Ã Â¸Â²Ã Â¸â€Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸â€œÃ Â¸ÂµÃ Â¸â€¢ Ã¢Å“Â¨',
                       size: 'xs',
                       color: '#334155',
                       margin: 'xs',
                     },
                     {
                       type: 'text',
-                      text: `รหัสจอง: #${bookingId} • วันนี้ (${timeSlot} น.)`,
+                      text: `Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Ë†Ã Â¸Â­Ã Â¸â€¡: #${bookingId} Ã¢â‚¬Â¢ Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€° (${timeSlot} Ã Â¸â„¢.)`,
                       size: 'xxs',
                       color: '#94A3B8',
                       margin: 'xs',
@@ -341,7 +341,7 @@ export async function POST(req: NextRequest) {
               height: 'sm',
               action: {
                 type: 'uri',
-                label: '🔍 ตรวจสอบสถานะรถสด',
+                label: 'Ã°Å¸â€Â Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸â€',
                 uri: 'https://autoboutique-phuket.vercel.app/',
               },
             },
@@ -351,7 +351,7 @@ export async function POST(req: NextRequest) {
               height: 'sm',
               action: {
                 type: 'uri',
-                label: '📞 ติดต่อสตูดิโอ 066 109 8306',
+                label: 'Ã°Å¸â€œÅ¾ Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ 066 109 8306',
                 uri: 'tel:0661098306',
               },
             },
@@ -363,25 +363,25 @@ export async function POST(req: NextRequest) {
     // Build Studio Admin Dispatch Flex Message (Clear distinction for studio owner)
     const adminFlexMessage = {
       type: 'flex',
-      altText: `🔔 [ผู้ดูแลสตูดิโอ] มีคิวจองใหม่: #${bookingId} (${carDisplay})`,
+      altText: `Ã°Å¸â€â€ [Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­] Ã Â¸Â¡Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¹Æ’Ã Â¸Â«Ã Â¸Â¡Ã Â¹Ë†: #${bookingId} (${carDisplay})`,
       contents: {
         type: 'bubble',
         header: {
           type: 'box',
           layout: 'vertical',
-          backgroundColor: '#0F172A',
+          backgroundColor: '#121212',
           paddingAll: '16px',
           contents: [
             {
               type: 'text',
-              text: 'AUTOBOUTIQUE • STUDIO ADMIN ALERT',
+              text: 'AUTOBOUTIQUE Ã¢â‚¬Â¢ STUDIO ADMIN ALERT',
               weight: 'bold',
               color: '#F59E0B',
               size: 'xs',
             },
             {
               type: 'text',
-              text: '🔔 มีคิวจองใหม่เข้ามา!',
+              text: 'Ã°Å¸â€â€ Ã Â¸Â¡Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¹Æ’Ã Â¸Â«Ã Â¸Â¡Ã Â¹Ë†Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â²!',
               weight: 'bold',
               color: '#FFFFFF',
               size: 'md',
@@ -398,11 +398,11 @@ export async function POST(req: NextRequest) {
               text: carDisplay,
               weight: 'bold',
               size: 'md',
-              color: '#0F172A',
+              color: '#121212',
             },
             {
               type: 'text',
-              text: `บริการ: ${service}`,
+              text: `Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£: ${service}`,
               size: 'xs',
               color: '#1D4ED8',
               weight: 'bold',
@@ -422,8 +422,8 @@ export async function POST(req: NextRequest) {
                   type: 'box',
                   layout: 'horizontal',
                   contents: [
-                    { type: 'text', text: 'รหัสการจอง:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: bookingId, size: 'xs', color: '#0F172A', weight: 'bold', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: bookingId, size: 'xs', color: '#121212', weight: 'bold', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -431,8 +431,8 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'วันนัดหมาย:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: `${date} (${timeSlot} น.)`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: `${date} (${timeSlot} Ã Â¸â„¢.)`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -440,8 +440,8 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'ลูกค้า:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: `${customerName} (${phone})`, size: 'xs', color: '#0F172A', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: `${customerName} (${phone})`, size: 'xs', color: '#121212', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -449,10 +449,10 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'ยอดชำระ:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: 'Ã Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°:', size: 'xs', color: '#64748B', flex: 4 },
                     {
                       type: 'text',
-                      text: paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `ชำระแล้ว ฿${paidAmount.toLocaleString()}`,
+                      text: paymentMethod === 'package' ? 'Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸â€žÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë† (Ã Â¸Â¿0)' : `Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§ Ã Â¸Â¿${paidAmount.toLocaleString()}`,
                       size: 'xs',
                       color: '#059669',
                       weight: 'bold',
@@ -466,10 +466,10 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'สถานะ LINE ลูกค้า:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â° LINE Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²:', size: 'xs', color: '#64748B', flex: 4 },
                     {
                       type: 'text',
-                      text: customerUserId ? '🟢 ส่งเข้า LINE ลูกค้าแล้ว' : '⚪ ยังไม่ผูก LINE (แจ้งเฉพาะร้าน)',
+                      text: customerUserId ? 'Ã°Å¸Å¸Â¢ Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â² LINE Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ã¢Å¡Âª Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å“Ã Â¸Â¹Ã Â¸Â LINE (Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€°Ã Â¸Å¾Ã Â¸Â²Ã Â¸Â°Ã Â¸Â£Ã Â¹â€°Ã Â¸Â²Ã Â¸â„¢)',
                       size: 'xs',
                       color: customerUserId ? '#059669' : '#D97706',
                       weight: 'bold',
@@ -490,11 +490,11 @@ export async function POST(req: NextRequest) {
             {
               type: 'button',
               style: 'primary',
-              color: '#0F172A',
+              color: '#121212',
               height: 'sm',
               action: {
                 type: 'uri',
-                label: '📋 เปิดระบบบริหารสตูดิโอ',
+                label: 'Ã°Å¸â€œâ€¹ Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­',
                 uri: 'https://autoboutique-phuket.vercel.app/',
               },
             },
@@ -506,25 +506,25 @@ export async function POST(req: NextRequest) {
     // Build Studio Admin Stage Update Flex Message
     const adminStageFlexMessage = {
       type: 'flex',
-      altText: `🚗 อัปเดตสถานะรถ: ${carDisplay} (${stageName})`,
+      altText: `Ã°Å¸Å¡â€” Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“: ${carDisplay} (${stageName})`,
       contents: {
         type: 'bubble',
         header: {
           type: 'box',
           layout: 'vertical',
-          backgroundColor: '#0F172A',
+          backgroundColor: '#121212',
           paddingAll: '16px',
           contents: [
             {
               type: 'text',
-              text: 'AUTOBOUTIQUE • สตูดิโออัปเดตสถานะงาน',
+              text: 'AUTOBOUTIQUE Ã¢â‚¬Â¢ Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢',
               weight: 'bold',
               color: '#38BDF8',
               size: 'xs',
             },
             {
               type: 'text',
-              text: `🚗 ขั้นตอนที่ ${stageNumber}/5: ${stageName}`,
+              text: `Ã°Å¸Å¡â€” Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${stageNumber}/5: ${stageName}`,
               weight: 'bold',
               color: '#FFFFFF',
               size: 'md',
@@ -541,11 +541,11 @@ export async function POST(req: NextRequest) {
               text: carDisplay,
               weight: 'bold',
               size: 'md',
-              color: '#0F172A',
+              color: '#121212',
             },
             {
               type: 'text',
-              text: `ลูกค้า: ${customerName} (${phone})`,
+              text: `Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName} (${phone})`,
               size: 'xs',
               color: '#64748B',
               margin: 'xs',
@@ -564,8 +564,8 @@ export async function POST(req: NextRequest) {
                   type: 'box',
                   layout: 'horizontal',
                   contents: [
-                    { type: 'text', text: 'รหัสการจอง:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: bookingId, size: 'xs', color: '#0F172A', weight: 'bold', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: bookingId, size: 'xs', color: '#121212', weight: 'bold', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -573,8 +573,8 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'ขั้นตอนงาน:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: `ขั้นที่ ${stageNumber}/5`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: `Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${stageNumber}/5`, size: 'xs', color: '#0284C7', weight: 'bold', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -582,7 +582,7 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'ชื่อขั้นตอน:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: 'Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢:', size: 'xs', color: '#64748B', flex: 4 },
                     { type: 'text', text: stageName, size: 'xs', color: '#059669', weight: 'bold', align: 'end', flex: 5 },
                   ],
                 },
@@ -591,8 +591,8 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'วันนัดหมาย:', size: 'xs', color: '#64748B', flex: 4 },
-                    { type: 'text', text: `${date} (${timeSlot} น.)`, size: 'xs', color: '#0F172A', align: 'end', flex: 5 },
+                    { type: 'text', text: 'Ã Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: `${date} (${timeSlot} Ã Â¸â„¢.)`, size: 'xs', color: '#121212', align: 'end', flex: 5 },
                   ],
                 },
                 {
@@ -600,10 +600,10 @@ export async function POST(req: NextRequest) {
                   layout: 'horizontal',
                   margin: 'sm',
                   contents: [
-                    { type: 'text', text: 'สถานะการส่ง:', size: 'xs', color: '#64748B', flex: 4 },
+                    { type: 'text', text: 'Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡:', size: 'xs', color: '#64748B', flex: 4 },
                     {
                       type: 'text',
-                      text: customerUserId ? '🟢 ส่งเข้า LINE ลูกค้าแล้ว' : '📢 แจ้งเตือนสตูดิโอ (ลูกค้ายังไม่ผูก LINE)',
+                      text: customerUserId ? 'Ã°Å¸Å¸Â¢ Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â² LINE Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ã°Å¸â€œÂ¢ Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­ (Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å“Ã Â¸Â¹Ã Â¸Â LINE)',
                       size: 'xs',
                       color: customerUserId ? '#059669' : '#D97706',
                       weight: 'bold',
@@ -628,7 +628,7 @@ export async function POST(req: NextRequest) {
               height: 'sm',
               action: {
                 type: 'uri',
-                label: '🔍 ตรวจสอบสถานะรถสด',
+                label: 'Ã°Å¸â€Â Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸â€',
                 uri: 'https://autoboutique-phuket.vercel.app/',
               },
             },
@@ -645,13 +645,13 @@ export async function POST(req: NextRequest) {
       if (isBookingConfirmed) {
         // 1. If customer provided LINE User ID, push directly to customer!
         if (customerUserId) {
-          const custText = `✅ [Autoboutique Phuket] ยืนยันการจองคิวสำเร็จ!\n🚗 รถยนต์: ${carInfo}\n👤 ลูกค้า: ${customerName}\n📅 นัดหมาย: ${date} (${timeSlot} น.)\n💰 ยอดชำระ: ${paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `฿${paidAmount.toLocaleString()}`}\n🔖 รหัสจอง: #${bookingId}`;
+          const custText = `Ã¢Å“â€¦ [Autoboutique Phuket] Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†!\nÃ°Å¸Å¡â€” Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’: ${carInfo}\nÃ°Å¸â€˜Â¤ Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName}\nÃ°Å¸â€œâ€¦ Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢: ${date} (${timeSlot} Ã Â¸â„¢.)\nÃ°Å¸â€™Â° Ã Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°: ${paymentMethod === 'package' ? 'Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸â€žÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë† (Ã Â¸Â¿0)' : `Ã Â¸Â¿${paidAmount.toLocaleString()}`}\nÃ°Å¸â€â€“ Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Ë†Ã Â¸Â­Ã Â¸â€¡: #${bookingId}`;
           customerSent = await sendPush(customerUserId, customerFlexMessage, custText);
         }
 
         // 2. Always notify studio admin of incoming bookings
         if (adminUserIds.length > 0) {
-          const adminText = `🔔 [แจ้งเตือนสตูดิโอ] มีคิวจองใหม่ #${bookingId}\n🚗 รถยนต์: ${carInfo}\n👤 ลูกค้า: ${customerName} (${phone})\n📅 นัดหมาย: ${date} (${timeSlot} น.)\n💰 ชำระ: ${paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `฿${paidAmount.toLocaleString()}`}\n📱 LINE ลูกค้า: ${customerUserId ? 'ส่งแจ้งเตือนลูกค้าแล้ว' : 'ยังไม่ผูก LINE'}`;
+          const adminText = `Ã°Å¸â€â€ [Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­] Ã Â¸Â¡Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¹Æ’Ã Â¸Â«Ã Â¸Â¡Ã Â¹Ë† #${bookingId}\nÃ°Å¸Å¡â€” Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’: ${carInfo}\nÃ°Å¸â€˜Â¤ Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName} (${phone})\nÃ°Å¸â€œâ€¦ Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢: ${date} (${timeSlot} Ã Â¸â„¢.)\nÃ°Å¸â€™Â° Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°: ${paymentMethod === 'package' ? 'Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸â€žÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë† (Ã Â¸Â¿0)' : `Ã Â¸Â¿${paidAmount.toLocaleString()}`}\nÃ°Å¸â€œÂ± LINE Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerUserId ? 'Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å“Ã Â¸Â¹Ã Â¸Â LINE'}`;
           const results = await Promise.all(adminUserIds.map((id) => sendPush(id, adminFlexMessage, adminText)));
           adminSent = results.some(Boolean);
         }
@@ -659,16 +659,16 @@ export async function POST(req: NextRequest) {
         // Stage update:
         // 1. If customer has a LINE User ID, push to customer
         if (customerUserId) {
-          const isDone = stageName.includes('เสร็จ') || stageName.includes('พร้อมรับรถ') || stageName.includes('ready') || stageNumber === 5;
+          const isDone = stageName.includes('Ã Â¹â‚¬Ã Â¸ÂªÃ Â¸Â£Ã Â¹â€¡Ã Â¸Ë†') || stageName.includes('Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“') || stageName.includes('ready') || stageNumber === 5;
           const stageText = isDone
-            ? `✨ [Autoboutique Phuket] สถานะ: พร้อมรับรถ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nสามารถติดต่อรับรถที่สตูดิโอได้ทันทีครับ 🚗💨`
-            : `🚗 [Autoboutique Phuket] สถานะ: กำลังดำเนินการ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nเจ้าหน้าที่กำลังทำความสะอาดและดูแลอย่างประณีตครับ ✨`;
+            ? `Ã¢Å“Â¨ [Autoboutique Phuket] Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°: Ã Â¸Å¾Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“\nÃ°Å¸Å¡â€” Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’: ${carInfo}\nÃ°Å¸â€˜Â¤ Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œ: ${customerName}\nÃ°Å¸â€â€“ Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Ë†Ã Â¸Â­Ã Â¸â€¡: #${bookingId}\nÃ Â¸ÂªÃ Â¸Â²Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â£Ã Â¸â€“Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸â€“Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¹â€žÃ Â¸â€Ã Â¹â€°Ã Â¸â€”Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¸â€žÃ Â¸Â£Ã Â¸Â±Ã Â¸Å¡ Ã°Å¸Å¡â€”Ã°Å¸â€™Â¨`
+            : `Ã°Å¸Å¡â€” [Autoboutique Phuket] Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°: Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€Ã Â¸Â³Ã Â¹â‚¬Ã Â¸â„¢Ã Â¸Â´Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£\nÃ°Å¸Å¡â€” Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸â„¢Ã Â¸â€¢Ã Â¹Å’: ${carInfo}\nÃ°Å¸â€˜Â¤ Ã Â¸â€žÃ Â¸Â¸Ã Â¸â€œ: ${customerName}\nÃ°Å¸â€â€“ Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Ë†Ã Â¸Â­Ã Â¸â€¡: #${bookingId}\nÃ Â¹â‚¬Ã Â¸Ë†Ã Â¹â€°Ã Â¸Â²Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€”Ã Â¸Â³Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â°Ã Â¸Â­Ã Â¸Â²Ã Â¸â€Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â­Ã Â¸Â¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸â€œÃ Â¸ÂµÃ Â¸â€¢Ã Â¸â€žÃ Â¸Â£Ã Â¸Â±Ã Â¸Å¡ Ã¢Å“Â¨`;
           customerSent = await sendPush(customerUserId, customerFlexMessage, stageText);
         }
 
         // 2. ALWAYS notify studio admin / developer of stage updates so operations & tests are immediately visible
         if (adminUserIds.length > 0) {
-          const adminStageText = `🚗 [Autoboutique Phuket] อัปเดตสถานะรถสด!\nทะเบียน/รถ: ${carInfo} (#${bookingId})\n👤 ลูกค้า: ${customerName} (${phone})\n📍 ขั้นตอนที่ ${stageNumber}/5: ${stageName}\n📱 ลูกค้า: ${customerUserId ? 'ส่งแจ้งเตือนลูกค้าแล้ว' : 'ยังไม่ผูก LINE'}\n🌐 เช็กสถานะสด: https://autoboutique-phuket.vercel.app/`;
+          const adminStageText = `Ã°Å¸Å¡â€” [Autoboutique Phuket] Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸â€!\nÃ Â¸â€”Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸ÂµÃ Â¸Â¢Ã Â¸â„¢/Ã Â¸Â£Ã Â¸â€“: ${carInfo} (#${bookingId})\nÃ°Å¸â€˜Â¤ Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName} (${phone})\nÃ°Å¸â€œÂ Ã Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${stageNumber}/5: ${stageName}\nÃ°Å¸â€œÂ± Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerUserId ? 'Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§' : 'Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å“Ã Â¸Â¹Ã Â¸Â LINE'}\nÃ°Å¸Å’Â Ã Â¹â‚¬Ã Â¸Å Ã Â¹â€¡Ã Â¸ÂÃ Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸ÂªÃ Â¸â€: https://autoboutique-phuket.vercel.app/`;
           const results = await Promise.all(adminUserIds.map((id) => sendPush(id, adminStageFlexMessage, adminStageText)));
           adminSent = results.some(Boolean);
         }
@@ -679,8 +679,8 @@ export async function POST(req: NextRequest) {
     if (lineNotifyToken) {
       try {
         const notifyMsg = isBookingConfirmed
-          ? `\n✅ ยืนยันการจองคิวสำเร็จ!\nลูกค้า: ${customerName} (${phone})\nรถ: ${carInfo}\nบริการ: ${service}\nวันนัดหมาย: ${date} (${timeSlot} น.)\nยอดชำระ: ${paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : `฿${paidAmount.toLocaleString()}`}\nรหัสจอง: ${bookingId}`
-          : `\n🚗 อัปเดตสถานะรถสด!\nรถ: ${carInfo} (#${bookingId})\nลูกค้า: ${customerName} (${phone})\nขั้นตอนที่ ${stageNumber}/5: ${stageName}\nวันนัดหมาย: ${date} (${timeSlot} น.)`;
+          ? `\nÃ¢Å“â€¦ Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸â€žÃ Â¸Â´Ã Â¸Â§Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†!\nÃ Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName} (${phone})\nÃ Â¸Â£Ã Â¸â€“: ${carInfo}\nÃ Â¸Å¡Ã Â¸Â£Ã Â¸Â´Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£: ${service}\nÃ Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢: ${date} (${timeSlot} Ã Â¸â„¢.)\nÃ Â¸Â¢Ã Â¸Â­Ã Â¸â€Ã Â¸Å Ã Â¸Â³Ã Â¸Â£Ã Â¸Â°: ${paymentMethod === 'package' ? 'Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Å¾Ã Â¹â€¡Ã Â¸â€žÃ Â¹â‚¬Ã Â¸ÂÃ Â¸Ë† (Ã Â¸Â¿0)' : `Ã Â¸Â¿${paidAmount.toLocaleString()}`}\nÃ Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Ë†Ã Â¸Â­Ã Â¸â€¡: ${bookingId}`
+          : `\nÃ°Å¸Å¡â€” Ã Â¸Â­Ã Â¸Â±Ã Â¸â€ºÃ Â¹â‚¬Ã Â¸â€Ã Â¸â€¢Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â°Ã Â¸Â£Ã Â¸â€“Ã Â¸ÂªÃ Â¸â€!\nÃ Â¸Â£Ã Â¸â€“: ${carInfo} (#${bookingId})\nÃ Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²: ${customerName} (${phone})\nÃ Â¸â€šÃ Â¸Â±Ã Â¹â€°Ã Â¸â„¢Ã Â¸â€¢Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë† ${stageNumber}/5: ${stageName}\nÃ Â¸Â§Ã Â¸Â±Ã Â¸â„¢Ã Â¸â„¢Ã Â¸Â±Ã Â¸â€Ã Â¸Â«Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â¢: ${date} (${timeSlot} Ã Â¸â„¢.)`;
         await fetch('https://notify-api.line.me/api/notify', {
           method: 'POST',
           headers: {
@@ -702,10 +702,10 @@ export async function POST(req: NextRequest) {
       customerUserId: customerUserId ? `${customerUserId.slice(0, 4)}...${customerUserId.slice(-4)}` : null,
       adminUserId: adminUserId ? `${adminUserId.slice(0, 4)}...${adminUserId.slice(-4)}` : null,
       message: customerSent
-        ? `ส่งแจ้งเตือนถึง LINE ลูกค้าและสตูดิโอเรียบร้อย`
+        ? `Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¸â€“Ã Â¸Â¶Ã Â¸â€¡ LINE Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢`
         : adminSent
-        ? `ส่งแจ้งเตือนเข้าผู้ดูแลสตูดิโอเรียบร้อย (ลูกค้ายังไม่ได้ผูก LINE)`
-        : `บันทึกข้อมูลเรียบร้อย`,
+        ? `Ã Â¸ÂªÃ Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â¹Ã Â¸â€Ã Â¸Â´Ã Â¹â€šÃ Â¸Â­Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢ (Ã Â¸Â¥Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€žÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â€žÃ Â¸â€Ã Â¹â€°Ã Â¸Å“Ã Â¸Â¹Ã Â¸Â LINE)`
+        : `Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¹â‚¬Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¢Ã Â¸Å¡Ã Â¸Â£Ã Â¹â€°Ã Â¸Â­Ã Â¸Â¢`,
       timestamp: new Date().toISOString(),
     });
   } catch (error: any) {
@@ -719,3 +719,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+

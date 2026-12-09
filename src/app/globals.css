@@ -10,8 +10,8 @@
   --autoboutique-sapphire: #1D4ED8;
   --autoboutique-cobalt: #3B82F6;
   --autoboutique-ice: #60A5FA;
-  --autoboutique-dark: #080C14;
-  --autoboutique-card: #0F172A;
+  --autoboutique-dark: #080808;
+  --autoboutique-card: #121212;
   --autoboutique-card-border: rgba(59, 130, 246, 0.22);
   --autoboutique-heading: #1E3A8A;
 }
@@ -21,7 +21,7 @@
    ============================================================================= */
 body {
   color: #F8FAFC;
-  background-color: #080C14;
+  background-color: #080808;
   font-family: var(--font-prompt), 'Prompt', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -31,7 +31,7 @@ body {
 }
 
 body.theme-light {
-  color: #0F172A;
+  color: #121212;
   background-color: #F8FAFC;
 }
 
@@ -41,7 +41,7 @@ body.theme-light {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #080C14;
+  background: #080808;
 }
 body.theme-light ::-webkit-scrollbar-track {
   background: #F1F5F9;
@@ -145,7 +145,7 @@ body.theme-light .ambient-cobalt-glow,
 .theme-light strong.text-white,
 .theme-light label.text-white,
 .theme-light div.text-white {
-  color: #0F172A !important;
+  color: #121212 !important;
 }
 
 /* Background cards and containers in light mode */
@@ -211,10 +211,10 @@ body.theme-light .ambient-cobalt-glow,
 
 /* Text adjustments for light mode */
 .theme-light .text-slate-100 {
-  color: #0F172A !important;
+  color: #121212 !important;
 }
 .theme-light .text-slate-200 {
-  color: #1E293B !important;
+  color: #121212 !important;
 }
 .theme-light .text-slate-300 {
   color: #334155 !important;
@@ -227,10 +227,6 @@ body.theme-light .ambient-cobalt-glow,
 }
 
 /* Preserve bright white text in primary action buttons, solid badges, bank buttons, and active pills */
-.theme-light button.bg-blue-600,
-.theme-light button.bg-blue-600 *,
-.theme-light button.bg-blue-700,
-.theme-light button.bg-blue-700 *,
 .theme-light button.bg-emerald-600,
 .theme-light button.bg-emerald-600 *,
 .theme-light button.bg-red-600,
@@ -241,14 +237,6 @@ body.theme-light .ambient-cobalt-glow,
 .theme-light button.bg-gradient-to-b *,
 .theme-light a.bg-gradient-to-r,
 .theme-light a.bg-gradient-to-r *,
-.theme-light .bg-blue-600,
-.theme-light .bg-blue-600 *,
-.theme-light span.bg-blue-600,
-.theme-light span.bg-blue-600.text-white,
-.theme-light .bg-blue-600 span,
-.theme-light .bg-blue-600 span.text-white,
-.theme-light .bg-blue-700,
-.theme-light .bg-blue-700 *,
 .theme-light .bg-emerald-600,
 .theme-light .bg-emerald-600 *,
 .theme-light span.bg-emerald-600,
@@ -274,7 +262,7 @@ body.theme-light .ambient-cobalt-glow,
 .theme-light button.bg-slate-50 *,
 .theme-light a.bg-slate-100,
 .theme-light a.bg-slate-100 * {
-  color: #1E293B !important;
+  color: #121212 !important;
 }
 
 /* Light Mode Form Inputs & Selects (Including Password and Date) */
@@ -285,7 +273,7 @@ body.theme-light .ambient-cobalt-glow,
 .theme-light select,
 .theme-light textarea {
   background-color: #FFFFFF !important;
-  color: #0F172A !important;
+  color: #121212 !important;
   border-color: #CBD5E1 !important;
 }
 
@@ -315,7 +303,7 @@ body.theme-light .ambient-cobalt-glow,
 @media print {
   body {
     background-color: #FFFFFF !important;
-    color: #0F172A !important;
+    color: #121212 !important;
   }
   header, nav, .autoboutique-bottom-nav, button, input, select, .no-print {
     display: none !important;
@@ -326,11 +314,13 @@ body.theme-light .ambient-cobalt-glow,
   #printable-daily-report {
     display: block !important;
     background: #FFFFFF !important;
-    color: #0F172A !important;
+    color: #121212 !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 }
+
+
 
