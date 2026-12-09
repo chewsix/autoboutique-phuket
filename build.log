@@ -4,35 +4,28 @@
 
 ▲ Next.js 16.4.6 (Turbopack)
 - Environments: .env.local
-✓ Running next.config.mjs took 29ms
+✓ Running next.config.mjs took 40ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 543ms
+✓ Compiled successfully in 2.9s
   Running TypeScript ...
-src/components/tabs/CatalogEstimatorTab.tsx(93,12): error TS2678: Type '"SUPER"' is not comparable to type 'VehicleSize'.
-src/components/tabs/CatalogEstimatorTab.tsx(279,32): error TS2367: This comparison appears to be unintentional because the types 'VehicleSize' and '"SUPER"' have no overlap.
-src/components/tabs/CatalogEstimatorTab.tsx(321,20): error TS2367: This comparison appears to be unintentional because the types 'VehicleSize' and '"SUPER"' have no overlap.
-src/data/mockData.ts(151,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(152,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(175,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(176,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(199,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(200,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(225,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(226,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(251,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(252,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(281,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(282,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(308,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(309,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(333,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(334,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(360,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(361,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(385,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(386,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-src/data/mockData.ts(412,5): error TS2741: Property 'XXL' is missing in type '{ S: number; M: number; L: number; XL: number; Special: number; }' but required in type 'Record<VehicleSize, number>'.
-src/data/mockData.ts(413,5): error TS2741: Property 'XXL' is missing in type '{ S: string; M: string; L: string; XL: string; Special: string; }' but required in type 'Record<VehicleSize, string>'.
-Failed to type check.
+  Finished TypeScript in 3.3s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/6) ...
+  Generating static pages using 5 workers (1/6) 
+  Generating static pages using 5 workers (2/6) 
+  Generating static pages using 5 workers (4/6) 
+✓ Generating static pages using 5 workers (6/6) in 562ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ƒ /api/line-bindings
+├ ƒ /api/line-notify
+├ ƒ /api/line-webhook
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
 

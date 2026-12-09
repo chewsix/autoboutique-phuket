@@ -49,8 +49,8 @@ export interface ServiceItem {
   badgeEn?: string;
   popular?: boolean;
   brandPartner?: 'IGL Coatings' | 'Magnus Pro' | 'Avery Dennison' | 'C-Cube Signature';
-  pricing: Record<VehicleSize, number>;
-  duration: Record<VehicleSize, string>;
+  pricing: Partial<Record<VehicleSize, number>>;
+  duration: Partial<Record<VehicleSize, string>>;
   bayType: 'detailing' | 'cleanroom';
   warrantyYears?: number;
   featuresTh: string[];

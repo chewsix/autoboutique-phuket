@@ -90,7 +90,7 @@ export const CatalogEstimatorTab: React.FC = () => {
         return <Shield className="h-4 w-4" />;
       case 'XL':
         return <Truck className="h-4 w-4" />;
-      case 'SUPER':
+      case 'Special':
         return <Flame className="h-4 w-4" />;
       default:
         return <Car className="h-4 w-4" />;
@@ -276,7 +276,7 @@ export const CatalogEstimatorTab: React.FC = () => {
         <div className={liffFrameMode ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-2 sm:grid-cols-5 gap-2'}>
           {VEHICLE_SIZES.map((size) => {
             const isSelected = selectedVehicleSize === size.id;
-            const isSupercar = size.id === 'SUPER';
+            const isSupercar = size.id === 'Special';
 
             return (
               <button
@@ -318,7 +318,7 @@ export const CatalogEstimatorTab: React.FC = () => {
                     isSelected ? 'text-white' : 'text-gray-200'
                   }`}
                 >
-                  {size.id === 'SUPER'
+                  {size.id === 'Special'
                     ? 'Supercar (Exotic)'
                     : `Size ${size.id}`}
                 </div>
