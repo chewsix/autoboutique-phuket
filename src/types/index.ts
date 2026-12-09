@@ -4,7 +4,7 @@ export type AppView = 'customer' | 'admin';
 
 export type CustomerTab = 'catalog' | 'booking' | 'tracker' | 'warranty';
 
-export type VehicleSize = 'S' | 'M' | 'L' | 'XL' | 'SUPER';
+export type VehicleSize = 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'Special';
 
 export interface VehicleSizeInfo {
   id: VehicleSize;

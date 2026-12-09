@@ -1420,17 +1420,6 @@ export default function AutoboutiqueApp() {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
-  if (!isHydrated) {
-    return (
-      <div className="min-h-screen bg-[#080C14] flex items-center justify-center text-white font-sans">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs tracking-widest text-blue-400 uppercase font-semibold">Autoboutique Phuket • Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div
       className={`min-h-screen w-full max-w-full overflow-x-hidden ${
