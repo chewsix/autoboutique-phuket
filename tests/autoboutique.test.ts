@@ -9,7 +9,6 @@ import {
   getServiceName,
   generateGoogleCalendarUrl,
   generateIcsCalendarContent,
-  verifyAdminPin,
   WEEKS_SCHEDULE,
   ADVANCE_MONTHS,
   getCalendarDaysForMonth,
@@ -32,6 +31,7 @@ import {
   CustomerPackage,
   ServiceType,
 } from '../src/utils/bookingLogic';
+import { verifyAdminPin, createSessionToken, verifySessionToken } from '../src/server/adminAuth';
 
 describe('Autoboutique Phuket - Luxury Detailing & Wash Studio Test Suite', () => {
   // =========================================================================
@@ -290,6 +290,17 @@ describe('Autoboutique Phuket - Luxury Detailing & Wash Studio Test Suite', () =
       assert.strictEqual(verifyAdminPin('8888'), true);
       assert.strictEqual(verifyAdminPin('0000'), false);
       assert.strictEqual(verifyAdminPin('9999'), false);
+      assert.strictEqual(verifyAdminPin(''), false);
+      assert.strictEqual(verifyAdminPin(undefined as any), false);
+      assert.strictEqual(verifyAdminPin('2468', '2468'), true);
+      assert.strictEqual(verifyAdminPin('8888', '2468'), false);
+
+      const secret = 'test-session-secret-at-least-16-chars';
+      const token = createSessionToken(secret, 1000000);
+      assert.strictEqual(verifySessionToken(token, secret, 1000000), true);
+      assert.strictEqual(verifySessionToken(token, 'wrong-secret-wrong-secret-16', 1000000), false);
+      assert.strictEqual(verifySessionToken('tampered.value', secret, 1000000), false);
+      assert.strictEqual(verifySessionToken(token, secret, 1000000 + 9 * 60 * 60 * 1000), false);
     });
   });
 

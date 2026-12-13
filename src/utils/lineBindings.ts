@@ -158,5 +158,3 @@ export function getLastActiveLineUserId(): string | undefined {
   const store = loadLineBindings();
   return store.lastActiveUserId;
 }
-
-

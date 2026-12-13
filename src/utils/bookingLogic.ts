@@ -1,5 +1,5 @@
-// --- Autoboutique Phuket Core Business Logic & Pricing Engine ---
-// Streamlined Luxury Car Wash Studio (No Car Size Matrix - Flat ?500 Standard Wash)
+﻿// --- Autoboutique Phuket Core Business Logic & Pricing Engine ---
+// Streamlined Luxury Car Wash Studio (No Car Size Matrix - Flat ฿500 Standard Wash)
 
 export type Language = 'th' | 'en' | 'ru';
 
@@ -26,35 +26,35 @@ export interface CarSizeOption {
 export const CAR_SIZE_PRICING: Record<string, CarSizeOption> = {
   S: {
     size: 'S',
-    labelTh: 'Size S (?????? / Compact)',
+    labelTh: 'Size S (รถเล็ก / Compact)',
     labelEn: 'Size S (Compact)',
     exampleCars: 'Yaris, Swift, Brio, City Hatchback, Mazda 2',
     price: 250,
   },
   M: {
     size: 'M',
-    labelTh: 'Size M (?????????? / Sedan)',
+    labelTh: 'Size M (รถเก๋งกลาง / Sedan)',
     labelEn: 'Size M (Mid Sedan)',
     exampleCars: 'Civic, Altis, Mazda 3, Sylphy, Kicks',
     price: 300,
   },
   L: {
     size: 'L',
-    labelTh: 'Size L (?????????? / CUV)',
+    labelTh: 'Size L (รถเก๋งใหญ่ / CUV)',
     labelEn: 'Size L (Large Sedan / CUV)',
     exampleCars: 'Camry, Accord, CR-V, CX-5, Forester, HR-V',
     price: 350,
   },
   XL: {
     size: 'XL',
-    labelTh: 'Size XL (SUV ???? / ????? 4 ?????)',
+    labelTh: 'Size XL (SUV ใหญ่ / กระบะ 4 ประตู)',
     labelEn: 'Size XL (Large SUV / Pickup)',
     exampleCars: 'Fortuner, Pajero Sport, Everest, D-Max, Hilux Revo',
     price: 450,
   },
   XXL: {
     size: 'XXL',
-    labelTh: 'Size XXL (????? VIP / Van)',
+    labelTh: 'Size XXL (รถตู้ VIP / Van)',
     labelEn: 'Size XXL (VIP Van)',
     exampleCars: 'Alphard, Vellfire, Carnival, Hyundai H1, Staria, Commuter',
     price: 550,
@@ -175,12 +175,12 @@ export interface MonthOption {
   month: number; // 1-12
   monthIndex: number; // 0-11
   key: string; // e.g. "2026-11"
-  labelTh: string; // "????????? 2569"
+  labelTh: string; // "พฤศจิกายน 2569"
   labelEn: string; // "November 2026"
-  labelRu: string; // "?????? 2026"
-  shortTh: string; // "?.?. 69"
+  labelRu: string; // "Ноябрь 2026"
+  shortTh: string; // "พ.ย. 69"
   shortEn: string; // "Nov 26"
-  shortRu: string; // "??? 26"
+  shortRu: string; // "Ноя 26"
 }
 
 export interface CalendarDay {
@@ -203,86 +203,86 @@ export interface SubOption {
   addPrice: number;
 }
 
-// Flat-rate Car Wash Sub-Options (Test Mode: Flat ?1 for Live PromptPay Verification)
+// Flat-rate Car Wash Sub-Options (Test Mode: Flat ฿1 for Live PromptPay Verification)
 export const SERVICE_SUB_OPTIONS: Record<ServiceType, SubOption[]> = {
   wash: [
-    { id: 'standard', labelTh: '???????????? + ?????????????? (?1)', labelEn: 'Standard Wash & Vacuum (?1)', labelRu: '??????????? ????? ? ????? (?1)', addPrice: 0 },
-    { id: 'engine', labelTh: '+ ????????????????????????????? (????????? ?0)', labelEn: '+ Engine Bay Degreasing (Test ?0)', labelRu: '+ ????? ???????????? (???? ?0)', addPrice: 0 },
-    { id: 'wax', labelTh: '+ ???????????? Hydrophobic Deep Gloss (????????? ?0)', labelEn: '+ Hydrophobic Deep Gloss Wax (Test ?0)', labelRu: '+ ??????????? ???? (???? ?0)', addPrice: 0 },
-    { id: 'glass', labelTh: '+ ?????????????????????? (????????? ?0)', labelEn: '+ Rain Repellent Glass Coat (Test ?0)', labelRu: '+ ????????? ?????? (???? ?0)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียม + ดูดฝุ่นมาตรฐาน (฿1)', labelEn: 'Standard Wash & Vacuum (฿1)', labelRu: 'Стандартная мойка и салон (฿1)', addPrice: 0 },
+    { id: 'engine', labelTh: '+ ล้างห้องเครื่องขจัดคราบน้ำมัน (ช่วงทดสอบ ฿0)', labelEn: '+ Engine Bay Degreasing (Test ฿0)', labelRu: '+ Мойка подкапотного (Тест ฿0)', addPrice: 0 },
+    { id: 'wax', labelTh: '+ เคลือบสีสูตร Hydrophobic Deep Gloss (ช่วงทดสอบ ฿0)', labelEn: '+ Hydrophobic Deep Gloss Wax (Test ฿0)', labelRu: '+ Гидрофобный воск (Тест ฿0)', addPrice: 0 },
+    { id: 'glass', labelTh: '+ ขัดเคลือบกระจกไล่น้ำฝน (ช่วงทดสอบ ฿0)', labelEn: '+ Rain Repellent Glass Coat (Test ฿0)', labelRu: '+ Антидождь стекла (Тест ฿0)', addPrice: 0 },
   ],
   interior: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   ceramic: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   ppf: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   wrap: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   film: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   accessories: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
   maintenance: [
-    { id: 'standard', labelTh: '??????????????????? (?1)', labelEn: 'Standard Wash (?1)', labelRu: '??????????? ????? (?1)', addPrice: 0 },
+    { id: 'standard', labelTh: 'ล้างพรีเมียมมาตรฐาน (฿1)', labelEn: 'Standard Wash (฿1)', labelRu: 'Стандартная мойка (฿1)', addPrice: 0 },
   ],
 };
 
-// --- Official Studio Car Wash Packages & Vouchers (Test Rate ?1) ---
+// --- Official Studio Car Wash Packages & Vouchers (Test Rate ฿1) ---
 export const OFFICIAL_PACKAGES: PackageDeal[] = [
   {
     id: 'PKG-WASH-12',
     serviceKey: 'wash',
-    nameTh: '????????????????????? 12 ????? (Super Wash Pass 12)',
+    nameTh: 'แพ็คเกจล้างรถพรีเมียม 12 ครั้ง (Super Wash Pass 12)',
     nameEn: 'Super Wash Pass (12 Sessions)',
-    nameRu: '????? ??????? ????? 12 ???',
+    nameRu: 'Пакет премиум мойки 12 раз',
     totalUses: 12,
     price: 1,
     singlePrice: 1,
     savings: 0,
     validityDays: 365,
-    descriptionTh: '?????????????? 12 ????? (?????????????: ?1 ????????)',
-    descriptionEn: '12 detailing washes (System Test Rate: ?1 only)',
+    descriptionTh: 'ล้างรถพรีเมียม 12 ครั้ง (ช่วงทดสอบระบบ: ฿1 เท่านั้น)',
+    descriptionEn: '12 detailing washes (System Test Rate: ฿1 only)',
     popular: true,
-    badgeTh: '?? ????????????? ?1',
+    badgeTh: '🧪 โหมดทดสอบระบบ ฿1',
   },
   {
     id: 'PKG-WASH-6',
     serviceKey: 'wash',
-    nameTh: '????????????????????? 6 ????? (Mini Wash Pass 6)',
+    nameTh: 'แพ็คเกจล้างรถพรีเมียม 6 ครั้ง (Mini Wash Pass 6)',
     nameEn: 'Mini Wash Pass (6 Sessions)',
-    nameRu: '????? ????? 6 ???',
+    nameRu: 'Пакет мойки 6 раз',
     totalUses: 6,
     price: 1,
     singlePrice: 1,
     savings: 0,
     validityDays: 180,
-    descriptionTh: '?????????????? 6 ????? (?????????????: ?1 ????????)',
-    descriptionEn: '6 detailing washes (System Test Rate: ?1 only)',
+    descriptionTh: 'ล้างรถพรีเมียม 6 ครั้ง (ช่วงทดสอบระบบ: ฿1 เท่านั้น)',
+    descriptionEn: '6 detailing washes (System Test Rate: ฿1 only)',
     popular: false,
-    badgeTh: '?? ????????? ?1',
+    badgeTh: '🧪 โหมดทดสอบ ฿1',
   },
   {
     id: 'PKG-WASH-WAX-8',
     serviceKey: 'wash',
-    nameTh: '????????????? + ?????????????? 8 ????? (VIP Gloss Pass 8)',
+    nameTh: 'แพ็คเกจล้างรถ + เคลือบสีแว็กซ์ 8 ครั้ง (VIP Gloss Pass 8)',
     nameEn: 'VIP Gloss Pass (8 Sessions)',
-    nameRu: '????? ????? + ??????????? ???? 8 ???',
+    nameRu: 'Пакет мойка + гидрофобный воск 8 раз',
     totalUses: 8,
     price: 1,
     singlePrice: 1,
     savings: 0,
     validityDays: 365,
-    descriptionTh: '?????? 8 ????? + ???????????? Hydrophobic (?????????????: ?1 ????????)',
-    descriptionEn: '8 washes + Hydrophobic wax (System Test Rate: ?1 only)',
+    descriptionTh: 'ล้างรถ 8 ครั้ง + ลงแว็กซ์สูตร Hydrophobic (ช่วงทดสอบระบบ: ฿1 เท่านั้น)',
+    descriptionEn: '8 washes + Hydrophobic wax (System Test Rate: ฿1 only)',
     popular: true,
-    badgeTh: '?? ????????? ?1',
+    badgeTh: '🧪 โหมดทดสอบ ฿1',
   },
 ];
 
@@ -291,11 +291,11 @@ export const INITIAL_CUSTOMER_PACKAGES: CustomerPackage[] = [
     id: 'CPKG-001',
     packageId: 'PKG-WASH-12',
     serviceKey: 'wash',
-    packageNameTh: '????????????????????? 12 ?????',
+    packageNameTh: 'แพ็คเกจล้างรถพรีเมียม 12 ครั้ง',
     packageNameEn: 'Super Wash Pass (12 Sessions)',
-    customerName: '???????????? ???????????',
+    customerName: 'คุณอัครวัฒน์ ชัยกิตติคุณ',
     phone: '089-999-8877',
-    carInfo: 'BMW M2 Coupe (?? 8888 ??????)',
+    carInfo: 'BMW M2 Coupe (กข 8888 ภูเก็ต)',
     totalQuota: 12,
     remainingQuota: 11,
     purchaseDate: '2026-11-01',
@@ -307,11 +307,11 @@ export const INITIAL_CUSTOMER_PACKAGES: CustomerPackage[] = [
     id: 'CPKG-002',
     packageId: 'PKG-WASH-6',
     serviceKey: 'wash',
-    packageNameTh: '????????????????????? 6 ?????',
+    packageNameTh: 'แพ็คเกจล้างรถพรีเมียม 6 ครั้ง',
     packageNameEn: 'Mini Wash Pass (6 Sessions)',
-    customerName: '???????? ?????????',
+    customerName: 'คุณวิชัย รัตนการุณ',
     phone: '081-345-6789',
-    carInfo: 'Porsche 911 GT3 (7?? 7777 ??????)',
+    carInfo: 'Porsche 911 GT3 (7กง 7777 ภูเก็ต)',
     totalQuota: 6,
     remainingQuota: 5,
     purchaseDate: '2026-11-15',
@@ -356,14 +356,14 @@ export function validatePackageRedemption(params: {
   if (!params.customerName || !params.customerName.trim()) {
     return {
       isValid: false,
-      errorTh: '??????????????????????????????????????????????',
+      errorTh: 'กรุณากรอกชื่อผู้ติดต่อสำหรับยืนยันการใช้สิทธิ์',
       errorEn: 'Please provide customer name to redeem package',
     };
   }
   if (!params.phone || !params.phone.trim()) {
     return {
       isValid: false,
-      errorTh: '???????????????????????????????? (????????? 9-10 ????)',
+      errorTh: 'กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (อย่างน้อย 9-10 หลัก)',
       errorEn: 'Please provide a valid phone number (at least 9-10 digits)',
     };
   }
@@ -371,28 +371,28 @@ export function validatePackageRedemption(params: {
   if (phoneDigits.length < 9) {
     return {
       isValid: false,
-      errorTh: '???????????????????????????????? (????????? 9-10 ????)',
+      errorTh: 'กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (อย่างน้อย 9-10 หลัก)',
       errorEn: 'Please provide a valid phone number (at least 9-10 digits)',
     };
   }
   if (!params.carInfo || !params.carInfo.trim()) {
     return {
       isValid: false,
-      errorTh: '????????????????????? / ?????????',
+      errorTh: 'กรุณาระบุข้อมูลรถยนต์ / ทะเบียนรถ',
       errorEn: 'Please provide vehicle / license plate info',
     };
   }
   if (!params.selectedPackage) {
     return {
       isValid: false,
-      errorTh: '????????????????????????????????????',
+      errorTh: 'กรุณาเลือกแพ็คเกจที่ต้องการใช้สิทธิ์',
       errorEn: 'Please select a package to redeem',
     };
   }
   if (params.selectedPackage.status !== 'active' || params.selectedPackage.remainingQuota <= 0) {
     return {
       isValid: false,
-      errorTh: '???????????????????????????? ???????????????',
+      errorTh: 'แพ็คเกจนี้ไม่มีสิทธิ์คงเหลือ หรือหมดอายุแล้ว',
       errorEn: 'This package has no remaining quota or is expired',
     };
   }
@@ -419,7 +419,7 @@ export function checkCancellationPackagePolicy(
       within15Minutes: false,
       minutesElapsed: 0,
       willRefundQuota: false,
-      messageTh: '??????????????????????????????? (????????????????????????)',
+      messageTh: 'การจองนี้ไม่ได้ใช้สิทธิ์แพ็คเกจ (ไม่มีการหักหรือคืนโควต้า)',
       messageEn: 'This booking did not use a package credit.',
     };
   }
@@ -435,7 +435,7 @@ export function checkCancellationPackagePolicy(
       within15Minutes: true,
       minutesElapsed: diffMinutes,
       willRefundQuota: true,
-      messageTh: `??????????? 15 ???? (${diffMinutes} ?????????????): ????????? 1 ??????????????????????????????`,
+      messageTh: `ยกเลิกภายใน 15 นาที (${diffMinutes} นาทีที่ผ่านมา): คืนสิทธิ์ 1 ครั้งเข้าแพ็คเกจให้ลูกค้าทันที`,
       messageEn: `Cancelled within 15 mins (${diffMinutes}m ago): 1 credit will be refunded to customer package.`,
     };
   } else {
@@ -444,7 +444,7 @@ export function checkCancellationPackagePolicy(
       within15Minutes: false,
       minutesElapsed: diffMinutes,
       willRefundQuota: false,
-      messageTh: `?????????? 15 ???? (${diffMinutes} ?????????????): ???????????????? ????????? 1 ??????????????? (????????????)`,
+      messageTh: `ยกเลิกเกิน 15 นาที (${diffMinutes} นาทีที่ผ่านมา): ตามนโยบายสตูดิโอ หักสิทธิ์ 1 ครั้งของแพ็คเกจ (ไม่คืนเครดิต)`,
       messageEn: `Cancelled after 15 mins (${diffMinutes}m ago): 1 package credit is forfeited per studio policy.`,
     };
   }
@@ -454,44 +454,44 @@ export function checkCancellationPackagePolicy(
 export const WEEKS_SCHEDULE: WeekSchedule[] = [
   {
     weekIndex: 0,
-    monthTh: '????????? 2569',
+    monthTh: 'พฤศจิกายน 2569',
     monthEn: 'November 2026',
-    monthRu: '?????? 2026',
+    monthRu: 'Ноябрь 2026',
     dates: [
-      { dateStr: '2026-11-25', dayTh: '?.', dayEn: 'Wed', dayRu: '??', dateNum: '25' },
-      { dateStr: '2026-11-26', dayTh: '??.', dayEn: 'Thu', dayRu: '??', dateNum: '26' },
-      { dateStr: '2026-11-27', dayTh: '?.', dayEn: 'Fri', dayRu: '??', dateNum: '27' },
-      { dateStr: '2026-11-28', dayTh: '?.', dayEn: 'Sat', dayRu: '??', dateNum: '28' },
-      { dateStr: '2026-11-29', dayTh: '??.', dayEn: 'Sun', dayRu: '?? (???????)', dateNum: '29 (???)', isClosed: true },
-      { dateStr: '2026-11-30', dayTh: '?.', dayEn: 'Mon', dayRu: '??', dateNum: '30' },
+      { dateStr: '2026-11-25', dayTh: 'พ.', dayEn: 'Wed', dayRu: 'Ср', dateNum: '25' },
+      { dateStr: '2026-11-26', dayTh: 'พฤ.', dayEn: 'Thu', dayRu: 'Чт', dateNum: '26' },
+      { dateStr: '2026-11-27', dayTh: 'ศ.', dayEn: 'Fri', dayRu: 'Пт', dateNum: '27' },
+      { dateStr: '2026-11-28', dayTh: 'ส.', dayEn: 'Sat', dayRu: 'Сб', dateNum: '28' },
+      { dateStr: '2026-11-29', dayTh: 'อา.', dayEn: 'Sun', dayRu: 'Вс (Закрыто)', dateNum: '29 (ปิด)', isClosed: true },
+      { dateStr: '2026-11-30', dayTh: 'จ.', dayEn: 'Mon', dayRu: 'Пн', dateNum: '30' },
     ],
   },
   {
     weekIndex: 1,
-    monthTh: '??????? 2569',
+    monthTh: 'ธันวาคม 2569',
     monthEn: 'December 2026',
-    monthRu: '??????? 2026',
+    monthRu: 'Декабрь 2026',
     dates: [
-      { dateStr: '2026-12-01', dayTh: '?.', dayEn: 'Tue', dayRu: '??', dateNum: '01' },
-      { dateStr: '2026-12-02', dayTh: '?.', dayEn: 'Wed', dayRu: '??', dateNum: '02' },
-      { dateStr: '2026-12-03', dayTh: '??.', dayEn: 'Thu', dayRu: '??', dateNum: '03' },
-      { dateStr: '2026-12-04', dayTh: '?.', dayEn: 'Fri', dayRu: '??', dateNum: '04' },
-      { dateStr: '2026-12-05', dayTh: '?.', dayEn: 'Sat', dayRu: '??', dateNum: '05' },
-      { dateStr: '2026-12-06', dayTh: '??.', dayEn: 'Sun', dayRu: '?? (???????)', dateNum: '06 (???)', isClosed: true },
+      { dateStr: '2026-12-01', dayTh: 'อ.', dayEn: 'Tue', dayRu: 'Вт', dateNum: '01' },
+      { dateStr: '2026-12-02', dayTh: 'พ.', dayEn: 'Wed', dayRu: 'Ср', dateNum: '02' },
+      { dateStr: '2026-12-03', dayTh: 'พฤ.', dayEn: 'Thu', dayRu: 'Чт', dateNum: '03' },
+      { dateStr: '2026-12-04', dayTh: 'ศ.', dayEn: 'Fri', dayRu: 'Пт', dateNum: '04' },
+      { dateStr: '2026-12-05', dayTh: 'ส.', dayEn: 'Sat', dayRu: 'Сб', dateNum: '05' },
+      { dateStr: '2026-12-06', dayTh: 'อา.', dayEn: 'Sun', dayRu: 'Вс (Закрыто)', dateNum: '06 (ปิด)', isClosed: true },
     ],
   },
   {
     weekIndex: 2,
-    monthTh: '??????? 2569',
+    monthTh: 'ธันวาคม 2569',
     monthEn: 'December 2026',
-    monthRu: '??????? 2026',
+    monthRu: 'Декабрь 2026',
     dates: [
-      { dateStr: '2026-12-07', dayTh: '?.', dayEn: 'Mon', dayRu: '??', dateNum: '07' },
-      { dateStr: '2026-12-08', dayTh: '?.', dayEn: 'Tue', dayRu: '??', dateNum: '08' },
-      { dateStr: '2026-12-09', dayTh: '?.', dayEn: 'Wed', dayRu: '??', dateNum: '09' },
-      { dateStr: '2026-12-10', dayTh: '??.', dayEn: 'Thu', dayRu: '??', dateNum: '10' },
-      { dateStr: '2026-12-11', dayTh: '?.', dayEn: 'Fri', dayRu: '??', dateNum: '11' },
-      { dateStr: '2026-12-12', dayTh: '?.', dayEn: 'Sat', dayRu: '??', dateNum: '12' },
+      { dateStr: '2026-12-07', dayTh: 'จ.', dayEn: 'Mon', dayRu: 'Пн', dateNum: '07' },
+      { dateStr: '2026-12-08', dayTh: 'อ.', dayEn: 'Tue', dayRu: 'Вт', dateNum: '08' },
+      { dateStr: '2026-12-09', dayTh: 'พ.', dayEn: 'Wed', dayRu: 'Ср', dateNum: '09' },
+      { dateStr: '2026-12-10', dayTh: 'พฤ.', dayEn: 'Thu', dayRu: 'Чт', dateNum: '10' },
+      { dateStr: '2026-12-11', dayTh: 'ศ.', dayEn: 'Fri', dayRu: 'Пт', dateNum: '11' },
+      { dateStr: '2026-12-12', dayTh: 'ส.', dayEn: 'Sat', dayRu: 'Сб', dateNum: '12' },
     ],
   },
 ];
@@ -502,84 +502,84 @@ export const ADVANCE_MONTHS: MonthOption[] = [
     month: 11,
     monthIndex: 10,
     key: '2026-11',
-    labelTh: '????????? 2569',
+    labelTh: 'พฤศจิกายน 2569',
     labelEn: 'November 2026',
-    labelRu: '?????? 2026',
-    shortTh: '?.?. 69',
+    labelRu: 'Ноябрь 2026',
+    shortTh: 'พ.ย. 69',
     shortEn: 'Nov 26',
-    shortRu: '??? 26',
+    shortRu: 'Ноя 26',
   },
   {
     year: 2026,
     month: 12,
     monthIndex: 11,
     key: '2026-12',
-    labelTh: '??????? 2569',
+    labelTh: 'ธันวาคม 2569',
     labelEn: 'December 2026',
-    labelRu: '??????? 2026',
-    shortTh: '?.?. 69',
+    labelRu: 'Декабрь 2026',
+    shortTh: 'ธ.ค. 69',
     shortEn: 'Dec 26',
-    shortRu: '??? 26',
+    shortRu: 'Дек 26',
   },
   {
     year: 2027,
     month: 1,
     monthIndex: 0,
     key: '2027-01',
-    labelTh: '?????? 2570',
+    labelTh: 'มกราคม 2570',
     labelEn: 'January 2027',
-    labelRu: '?????? 2027',
-    shortTh: '?.?. 70',
+    labelRu: 'Яนварь 2027',
+    shortTh: 'ม.ค. 70',
     shortEn: 'Jan 27',
-    shortRu: '??? 27',
+    shortRu: 'Янв 27',
   },
   {
     year: 2027,
     month: 2,
     monthIndex: 1,
     key: '2027-02',
-    labelTh: '?????????? 2570',
+    labelTh: 'กุมภาพันธ์ 2570',
     labelEn: 'February 2027',
-    labelRu: '??????? 2027',
-    shortTh: '?.?. 70',
+    labelRu: 'Февраль 2027',
+    shortTh: 'ก.พ. 70',
     shortEn: 'Feb 27',
-    shortRu: '??? 27',
+    shortRu: 'Фев 27',
   },
   {
     year: 2027,
     month: 3,
     monthIndex: 2,
     key: '2027-03',
-    labelTh: '?????? 2570',
+    labelTh: 'มีนาคม 2570',
     labelEn: 'March 2027',
-    labelRu: '???? 2027',
-    shortTh: '??.?. 70',
+    labelRu: 'Март 2027',
+    shortTh: 'มี.ค. 70',
     shortEn: 'Mar 27',
-    shortRu: '??? 27',
+    shortRu: 'Мар 27',
   },
   {
     year: 2027,
     month: 4,
     monthIndex: 3,
     key: '2027-04',
-    labelTh: '?????? 2570',
+    labelTh: 'เมษายน 2570',
     labelEn: 'April 2027',
-    labelRu: '?????? 2027',
-    shortTh: '??.?. 70',
+    labelRu: 'Апрель 2027',
+    shortTh: 'เม.ย. 70',
     shortEn: 'Apr 27',
-    shortRu: '??? 27',
+    shortRu: 'Апр 27',
   },
   {
     year: 2027,
     month: 5,
     monthIndex: 4,
     key: '2027-05',
-    labelTh: '??????? 2570',
+    labelTh: 'พฤษภาคม 2570',
     labelEn: 'May 2027',
-    labelRu: '??? 2027',
-    shortTh: '?.?. 70',
+    labelRu: 'Май 2027',
+    shortTh: 'พ.ค. 70',
     shortEn: 'May 27',
-    shortRu: '??? 27',
+    shortRu: 'Май 27',
   },
 ];
 
@@ -607,9 +607,9 @@ export function getCalendarDaysForMonth(
 } {
   const daysInMonth = new Date(year, month, 0).getDate();
   const days: CalendarDay[] = [];
-  const dayNamesTh = ['??.', '?.', '?.', '?.', '??.', '?.', '?.'];
+  const dayNamesTh = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
   const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const dayNamesRu = ['??', '??', '??', '??', '??', '??', '??'];
+  const dayNamesRu = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
   // Start offset with Monday as column 0
   const firstDt = new Date(year, month - 1, 1);
@@ -661,9 +661,9 @@ export function getWeekScheduleForDate(dateStr: string): WeekSchedule {
   mondayDate.setDate(targetDate.getDate() + diffToMonday);
 
   const dates: DateOption[] = [];
-  const dayThMap = ['??.', '?.', '?.', '?.', '??.', '?.', '?.'];
+  const dayThMap = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
   const dayEnMap = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const dayRuMap = ['??', '??', '??', '??', '??', '??', '??'];
+  const dayRuMap = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
   for (let i = 0; i < 6; i++) {
     const cur = new Date(mondayDate);
@@ -680,22 +680,22 @@ export function getWeekScheduleForDate(dateStr: string): WeekSchedule {
       dayTh: dayThMap[cDow],
       dayEn: dayEnMap[cDow],
       dayRu: dayRuMap[cDow],
-      dateNum: cd + (isClosed ? ' (???)' : ''),
+      dateNum: cd + (isClosed ? ' (ปิด)' : ''),
       isClosed,
     });
   }
 
   const thMonths = [
-    '??????', '??????????', '??????', '??????', '???????', '????????',
-    '???????', '???????', '???????', '??????', '?????????', '???????',
+    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม',
   ];
   const enMonths = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
   const ruMonths = [
-    '??????', '???????', '????', '??????', '???', '????',
-    '????', '??????', '????????', '???????', '??????', '???????',
+    'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+    'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
   ];
 
   const mIdx = targetDate.getMonth();
@@ -719,16 +719,16 @@ export function formatBookingDate(dateStr: string, lang: Language = 'th'): strin
   const d = parseInt(parts[2], 10);
 
   const thMonths = [
-    '?.?.', '?.?.', '??.?.', '??.?.', '?.?.', '??.?.',
-    '?.?.', '?.?.', '?.?.', '?.?.', '?.?.', '?.?.',
+    'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+    'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.',
   ];
   const enMonths = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
   ];
   const ruMonths = [
-    '???.', '????.', '?????', '???.', '???', '????',
-    '????', '???.', '????.', '???.', '????.', '???.',
+    'янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня',
+    'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.',
   ];
 
   if (lang === 'th') {
@@ -741,18 +741,6 @@ export function formatBookingDate(dateStr: string, lang: Language = 'th'): strin
 }
 
 export const TIME_SLOTS = ['08:30', '09:30', '10:30', '13:00', '14:00', '15:30'];
-
-// Admin Security PINs
-// Can be customized via NEXT_PUBLIC_ADMIN_PIN in Vercel environment variables
-const ENV_ADMIN_PIN = typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_ADMIN_PIN : undefined;
-export const ADMIN_SECURITY_PINS = ENV_ADMIN_PIN ? [ENV_ADMIN_PIN.trim()] : ['8888', '1234'];
-
-export function verifyAdminPin(pin: string): boolean {
-  if (!pin || typeof pin !== 'string') return false;
-  const cleanPin = pin.trim();
-  if (ENV_ADMIN_PIN && cleanPin === ENV_ADMIN_PIN.trim()) return true;
-  return ADMIN_SECURITY_PINS.includes(cleanPin);
-}
 
 // Flat-Rate Car Wash Pricing & Dynamic Size Matrix
 export const BASE_WASH_PRICE = 1;
@@ -783,12 +771,12 @@ export function calculatePrice(
 
   return {
     price,
-    duration: '1 ??.',
+    duration: '1 ชม.',
     durationEn: '1 hr',
-    durationRu: '1 ???',
-    noteTh: `????????????????????? pH 7 ?????????????? (???? ${size} - ?${price.toLocaleString()})`,
-    noteEn: `100% pH-Neutral foam detailing wash (Size ${size} - ?${price.toLocaleString()})`,
-    noteRu: `??????? ????????? ????? ? pH-??????????? ????? (???? ?1)`,
+    durationRu: '1 час',
+    noteTh: `ล้างสีดูดฝุ่นพรีเมียม pH 7 ปลอดภัยต่อสีรถ (ขนาด ${size} - ฿${price.toLocaleString()})`,
+    noteEn: `100% pH-Neutral foam detailing wash (Size ${size} - ฿${price.toLocaleString()})`,
+    noteRu: `Премиум детейлинг мойка с pH-нейтральной пеной (Тест ฿1)`,
   };
 }
 
@@ -830,7 +818,7 @@ export function getSlotAvailability(
   };
 }
 
-// Work Status Normalization (Simplified 2-stage workflow: ?????????????? / ???????????)
+// Work Status Normalization (Simplified 2-stage workflow: กำลังดำเนินการ / รถเสร็จแล้ว)
 export type StudioWorkStatus = 'pending' | 'in_progress' | 'completed' | 'cancelled';
 
 export function normalizeWorkStatus(status: BookingRecord['status']): StudioWorkStatus {
@@ -842,10 +830,10 @@ export function normalizeWorkStatus(status: BookingRecord['status']): StudioWork
 
 export function getStatusLabel(status: BookingRecord['status'], isTh: boolean = true): string {
   const norm = normalizeWorkStatus(status);
-  if (norm === 'in_progress') return isTh ? '??????????????' : 'In Progress';
-  if (norm === 'completed') return isTh ? '???????????' : 'Ready / Finished';
-  if (norm === 'cancelled') return isTh ? '??????????' : 'Cancelled';
-  return isTh ? '???????????????' : 'Scheduled';
+  if (norm === 'in_progress') return isTh ? 'กำลังดำเนินการ' : 'In Progress';
+  if (norm === 'completed') return isTh ? 'รถเสร็จแล้ว' : 'Ready / Finished';
+  if (norm === 'cancelled') return isTh ? 'ยกเลิกแล้ว' : 'Cancelled';
+  return isTh ? 'รอยืนยันนัดหมาย' : 'Scheduled';
 }
 
 // Stage mapping
@@ -895,9 +883,9 @@ export function extractCustomerProfiles(bookings: BookingRecord[]): CustomerProf
         id: `CUST-${cleanPhone.slice(-4) || Math.random().toString(36).substring(2, 6).toUpperCase()}`,
         customerName: b.customerName,
         phone: b.phone,
-        carModel: b.carModel || (b.carInfo ? b.carInfo.split('(')[0].trim() : '') || '???????????????',
-        carColor: b.carColor || '?????????',
-        licensePlate: b.licensePlate || (b.carInfo && b.carInfo.includes('(') ? b.carInfo.split('(')[1].replace(')', '').trim() : (b.carInfo || '??????????????')),
+        carModel: b.carModel || (b.carInfo ? b.carInfo.split('(')[0].trim() : '') || 'รถยนต์ส่วนบุคคล',
+        carColor: b.carColor || 'ไม่ระบุสี',
+        licensePlate: b.licensePlate || (b.carInfo && b.carInfo.includes('(') ? b.carInfo.split('(')[1].replace(')', '').trim() : (b.carInfo || 'ไม่ระบุทะเบียน')),
         defaultSize: b.size || 'M',
         visitCount: 1,
         totalSpent: b.paidAmount || 0,
@@ -915,52 +903,52 @@ export function getStageDetails(stageNum: number, isTh: boolean) {
   const stages = [
     {
       num: 1,
-      titleTh: '1. ????????????????????????????',
+      titleTh: '1. รับรถและตรวจเช็กสภาพก่อนล้าง',
       titleEn: '1. Vehicle Check-in & Pre-wash Inspection',
-      descTh: '????????????????? ?????? ???????????????? ?????????????????',
+      descTh: 'ตรวจเช็กทรัพย์สิน สภาพสี รอยสะเก็ดหินเดิม และบันทึกเข้าระบบ',
       descEn: 'Valuables verification, pre-wash defect inspection & digital logging',
       photoUrl: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80',
-      photoCaptionTh: '?????????????????????????????????????????',
+      photoCaptionTh: 'ภาพบันทึกสภาพรถและรอยเดิมก่อนเริ่มงานล้าง',
       photoCaptionEn: 'Pre-wash intake inspection photo recorded in studio system',
     },
     {
       num: 2,
-      titleTh: '2. ??????????????? & ?????? pH ???????',
+      titleTh: '2. ฉีดน้ำแรงดันสูง & พ่นโฟม pH บาลานซ์',
       titleEn: '2. High Pressure Rinse & Snow Foam',
-      descTh: '????????????? pH 7 ??????????????? ??????????? ??????? ????????? 2 ?????????',
+      descTh: 'ฉีดโฟมละเอียด pH 7 สลายคราบฝังแน่น ล้างล้อแม็ก ซุ้มล้อ และเทคนิค 2 ถังไร้รอย',
       descEn: 'pH-neutral snow foam, deep wheel decontamination & 2-bucket wash technique',
       photoUrl: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80',
-      photoCaptionTh: '???????????? pH-Neutral ????????????????????????',
+      photoCaptionTh: 'ภาพการพ่นโฟม pH-Neutral นุ่มหนาขจัดคราบสิ่งสกปรก',
       photoCaptionEn: 'High-density snow foam lifting road grime and dirt safely',
     },
     {
       num: 3,
-      titleTh: '3. ???????? ?????? & ????????????',
+      titleTh: '3. เช็ดแห้ง เป่าลม & ดูดฝุ่นภายใน',
       titleEn: '3. Microfiber Drying & Interior Vacuum',
-      descTh: '??????????????????????????????????? ?????????????????? ?????????????????????????????',
+      descTh: 'เช็ดแห้งด้วยผ้าไมโครไฟเบอร์พรีเมียม เป่าลมไล่น้ำทุกซอก และดูดฝุ่นละเอียดในห้องโดยสาร',
       descEn: 'Premium microfiber hand drying, compressed air blow-out & deep interior vacuuming',
       photoUrl: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80',
-      photoCaptionTh: '??????????????????????????????????????????????',
+      photoCaptionTh: 'ภาพการเป่าลมไล่น้ำและดูดฝุ่นทำความสะอาดเบาะพรม',
       photoCaptionEn: 'Compressed air drying and deep cabin detailing under inspection lighting',
     },
     {
       num: 4,
-      titleTh: '4. ??????????? & ????????????? QC',
+      titleTh: '4. เคลือบยางดำ & ตรวจสอบคุณภาพ QC',
       titleEn: '4. Tire Dressing & Studio Quality Control (QC)',
-      descTh: '????????????????????? ??????????? ?????????? ????????????????????????????',
+      descTh: 'เคลือบยางสูตรแห้งสนิท เช็ดกระจกใส ไร้คราบมัน และตรวจความสะอาดใต้ไฟสตูดิโอ',
       descEn: 'Non-sling satin tire dressing, streak-free glass polish & QC studio light inspection',
       photoUrl: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80',
-      photoCaptionTh: '???????????????????????????????????????????? Studio Light QC',
+      photoCaptionTh: 'ภาพการตรวจเช็กความสะอาดและความเงางามใต้แสงไฟ Studio Light QC',
       photoCaptionEn: 'Studio Light QC check inspecting gloss, glass clarity and wheels',
     },
     {
       num: 5,
-      titleTh: '5. ????????????? ???????????',
+      titleTh: '5. รถสะอาดเงางาม พร้อมส่งมอบ',
       titleEn: '5. Sparkling Clean & Ready for Handover',
-      descTh: '????????????????? 100% ?????????????? ????????????????????????????????',
+      descTh: 'รถสะอาดสมบูรณ์แบบ 100% กลิ่นหอมสดชื่น พร้อมส่งมอบหรือรอรับรถที่สตูดิโอ',
       descEn: 'Vehicle detailing completed to studio standards. Ready for customer pickup.',
       photoUrl: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
-      photoCaptionTh: '??????????????????????????? ? ?????????????',
+      photoCaptionTh: 'ภาพรถสะอาดเงางามพร้อมส่งมอบ ณ ช่องจอดส่งมอบ',
       photoCaptionEn: 'Spotless vehicle ready in the handover bay',
     },
   ];
@@ -972,17 +960,17 @@ export function getStageDetails(stageNum: number, isTh: boolean) {
 export function getWarrantyInfo(serviceKey: ServiceType = 'wash', subOptionId?: string, isTh: boolean = true) {
   return {
     warrantyId: 'AB-WSH-9921',
-    titleTh: '?????????????????? & ????? 24 ??????? (Studio Quality & Rain Guarantee)',
+    titleTh: 'รับประกันความสะอาด & กันฝน 24 ชั่วโมง (Studio Quality & Rain Guarantee)',
     titleEn: '24-Hour Studio Cleanliness & Rain Guarantee',
-    descTh: '???????????????? 100% ??????????????????????????????? 24 ??. ????????????????????????????????????????',
+    descTh: 'การันตีความสะอาด 100% หากพบจุดตกหล่นหรือเกิดฝนตกภายใน 24 ชม. สามารถนำรถกลับมาล้างภายนอกซ้ำได้ฟรีทันที',
     descEn: '100% Cleanliness satisfaction guarantee or free rain wash within 24 hours',
-    validTh: '?????????????????? & ???? 24 ??.',
+    validTh: 'รับประกันความสะอาด & ฝนตก 24 ชม.',
     validEn: '24-Hour Cleanliness Guarantee',
-    nextCheckTh: '??????????????????????? 2-3 ??????? ??????????????????',
+    nextCheckTh: 'แนะนำล้างทำความสะอาดทุก 2-3 สัปดาห์ เพื่อรักษาสภาพสีรถ',
     nextCheckEn: 'Recommended routine wash every 2-3 weeks',
     canBookMaintenance: false,
-    buttonTextTh: '?? ????????????????????',
-    buttonTextEn: '?? Book Next Wash',
+    buttonTextTh: '📅 จองคิวล้างรถรอบถัดไป',
+    buttonTextEn: '📅 Book Next Wash',
   };
 }
 
@@ -990,9 +978,9 @@ export function getWarrantyInfo(serviceKey: ServiceType = 'wash', subOptionId?: 
 export function getServiceName(serviceKey: ServiceType = 'wash', langOrIsTh: Language | boolean): string {
   const lang: Language = typeof langOrIsTh === 'boolean' ? (langOrIsTh ? 'th' : 'en') : langOrIsTh;
 
-  if (lang === 'ru') return '??????? ????? ? ????????? ????????? (#PMW)';
+  if (lang === 'ru') return 'Премиум мойка и детейлинг интерьера (#PMW)';
   return lang === 'th'
-    ? '?????????????? & ????????? (Premium Wash & Detailing #PMW)'
+    ? 'ล้างรถพรีเมียม & คลีนภายใน (Premium Wash & Detailing #PMW)'
     : 'Premium Wash & Detailing (#PMW)';
 }
 
@@ -1011,9 +999,9 @@ export function generateGoogleCalendarUrl(booking: {
   const endHour = (parseInt(startHour, 10) + 1).toString().padStart(2, '0');
   const endIso = `${dateFormatted}T${endHour}${startMin.padStart(2, '0')}00`;
 
-  const title = encodeURIComponent(`Autoboutique Phuket: ?????????????? (${booking.carInfo || '?????????'})`);
+  const title = encodeURIComponent(`Autoboutique Phuket: ล้างรถพรีเมียม (${booking.carInfo || 'คิวล้างรถ'})`);
   const details = encodeURIComponent(
-    `??????????????????????????? Autoboutique Phuket (C-Cube Automotive)\n??????: ${booking.service || '??????'}\n??????: ${booking.carInfo || '???????'}\n????: ${booking.timeSlot || '08:30'} ?.\n???????: Autoboutique Phuket ???????\n???: 066 109 8306`
+    `คิวนัดหมายล้างรถพรีเมียมกับ Autoboutique Phuket (C-Cube Automotive)\nบริการ: ${booking.service || 'ล้างรถ'}\nรถยนต์: ${booking.carInfo || 'ไม่ระบุ'}\nเวลา: ${booking.timeSlot || '08:30'} น.\nสถานที่: Autoboutique Phuket สตูดิโอ\nโทร: 066 109 8306`
   );
   const location = encodeURIComponent('Autoboutique Phuket (C-Cube Automotive), Phuket');
 
@@ -1042,8 +1030,8 @@ export function generateIcsCalendarContent(booking: {
     `DTSTAMP:${dateFormatted}T000000Z`,
     `DTSTART:${startIso}`,
     `DTEND:${endIso}`,
-    `SUMMARY:Autoboutique Phuket: ?????????????? (${booking.carInfo})`,
-    `DESCRIPTION:??????????????????????????? Autoboutique Phuket\\n??????: ${booking.service}\\n??????: ${booking.carInfo}\\n???: 066 109 8306`,
+    `SUMMARY:Autoboutique Phuket: ล้างรถพรีเมียม (${booking.carInfo})`,
+    `DESCRIPTION:คิวนัดหมายล้างรถพรีเมียมกับ Autoboutique Phuket\\nบริการ: ${booking.service}\\nรถยนต์: ${booking.carInfo}\\nโทร: 066 109 8306`,
     'LOCATION:Autoboutique Phuket (C-Cube Automotive), Phuket',
     'STATUS:CONFIRMED',
     'END:VEVENT',
@@ -1062,12 +1050,12 @@ export interface ServiceShowcase {
 
 export const SERVICE_SHOWCASE_DATA: Record<ServiceType, ServiceShowcase> = {
   wash: {
-    titleTh: '???????????: ?????????????? & ????????? (#PMW)',
+    titleTh: 'ตัวอย่างงาน: ล้างรถพรีเมียม & คลีนภายใน (#PMW)',
     titleEn: 'Service Preview: Premium Wash & Detailing',
     highlightsTh: [
-      '?????? pH Balance 100% ?????????????????????????????????',
-      '???? 2-Bucket System ???????????????????????? ???????????????',
-      '?????????????? ????????????????????? ?????????????????????',
+      'ใช้โฟม pH Balance 100% ไม่กัดกร่อนชั้นเคลือบหรือสีรถเดิม',
+      'ล้าง 2-Bucket System แยกถังล้างล้อและสีตัวถัง ป้องกันรอยขนแมว',
+      'ดูดฝุ่นละเอียด เช็ดทำความสะอาดคอนโซล และเป่าลมไล่น้ำทุกซอก',
     ],
     highlightsEn: [
       '100% pH Neutral foam, completely safe on coatings & clear coat',
@@ -1077,23 +1065,23 @@ export const SERVICE_SHOWCASE_DATA: Record<ServiceType, ServiceShowcase> = {
     images: [
       {
         url: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80',
-        captionTh: '??????????????????? Decontamination ??????????????',
+        captionTh: 'การล้างโฟมเนื้อนุ่ม Decontamination ขจัดคราบฝังลึก',
         captionEn: 'High-density snow foam wash and gentle decontamination',
       },
       {
         url: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80',
-        captionTh: '????????????????????????????????????????????',
+        captionTh: 'การเป่าลมไล่น้ำและเคลือบยางเงาสูตรแห้งไม่ดีด',
         captionEn: 'Compressed air drying and satin tire conditioning',
       },
     ],
   },
-  interior: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  ceramic: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  ppf: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  wrap: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  film: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  accessories: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
-  maintenance: { titleTh: '??????????????', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  interior: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  ceramic: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  ppf: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  wrap: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  film: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  accessories: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
+  maintenance: { titleTh: 'ล้างรถพรีเมียม', titleEn: 'Premium Wash', highlightsTh: [], highlightsEn: [], images: [] },
 };
 
 // UI & Form Formatters
@@ -1111,7 +1099,7 @@ export function isValidThaiPhone(phone: string): boolean {
 
 export function getEstimatedCompletion(timeSlot: string): string {
   const [h, m] = (timeSlot || '08:30').split(':').map((n) => parseInt(n, 10));
-  if (isNaN(h) || isNaN(m)) return `${timeSlot} + 1 ??.`;
+  if (isNaN(h) || isNaN(m)) return `${timeSlot} + 1 ชม.`;
   const endH = (h + 1) % 24;
   return `${String(endH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
@@ -1333,8 +1321,8 @@ export function generateYearlyReportSummary(yearStr: string, bookings: BookingRe
   const yearBookings = bookings.filter((b) => b.date.startsWith(yearStr) && b.status !== 'cancelled');
 
   const monthNamesTh = [
-    '?.?.', '?.?.', '??.?.', '??.?.', '?.?.', '??.?.',
-    '?.?.', '?.?.', '?.?.', '?.?.', '?.?.', '?.?.',
+    'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+    'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.',
   ];
 
   const monthMap = new Map<string, { carCount: number; revenue: number }>();
@@ -1376,10 +1364,10 @@ export function generateYearlyReportSummary(yearStr: string, bookings: BookingRe
 }
 
 export function formatBookingsToCsv(bookings: BookingRecord[]): string {
-  const header = ['??????', '????', '??????????', '??????????', '????????', '??????????', '????', '?????????', '?????? (Size)', '??????? (???)', '????????', '????????'];
+  const header = ['วันที่', 'เวลา', 'รหัสการจอง', 'ชื่อลูกค้า', 'เบอร์โทร', 'รุ่นรถยนต์', 'สีรถ', 'ทะเบียนรถ', 'ขนาดรถ (Size)', 'ยอดชำระ (บาท)', 'วิธีชำระ', 'สถานะงาน'];
   const rows = bookings.map((b) => [
     b.date || '',
-    `${b.timeSlot || ''} ?.`,
+    `${b.timeSlot || ''} น.`,
     b.id || '',
     `"${(b.customerName || '').replace(/"/g, '""')}"`,
     `"${(b.phone || '').replace(/"/g, '""')}"`,
@@ -1388,7 +1376,7 @@ export function formatBookingsToCsv(bookings: BookingRecord[]): string {
     `"${(b.licensePlate || (b.carInfo && b.carInfo.includes('(') ? b.carInfo.split('(')[1].replace(')', '') : (b.carInfo || ''))).trim().replace(/"/g, '""')}"`,
     b.size || 'M',
     b.paidAmount || 0,
-    b.paymentMethod === 'package' ? '????????????? (?0)' : (b.paymentMethod || 'PromptPay'),
+    b.paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : (b.paymentMethod || 'PromptPay'),
     getStatusLabel(b.status, true),
   ]);
 
@@ -1397,10 +1385,10 @@ export function formatBookingsToCsv(bookings: BookingRecord[]): string {
 }
 
 export function formatBookingsToTsv(bookings: BookingRecord[]): string {
-  const header = ['??????', '????', '??????????', '??????????', '????????', '??????????', '????', '?????????', '?????? (Size)', '??????? (???)', '????????', '????????'];
+  const header = ['วันที่', 'เวลา', 'รหัสการจอง', 'ชื่อลูกค้า', 'เบอร์โทร', 'รุ่นรถยนต์', 'สีรถ', 'ทะเบียนรถ', 'ขนาดรถ (Size)', 'ยอดชำระ (บาท)', 'วิธีชำระ', 'สถานะงาน'];
   const rows = bookings.map((b) => [
     b.date || '',
-    `${b.timeSlot || ''} ?.`,
+    `${b.timeSlot || ''} น.`,
     b.id || '',
     b.customerName || '',
     b.phone || '',
@@ -1409,13 +1397,11 @@ export function formatBookingsToTsv(bookings: BookingRecord[]): string {
     (b.licensePlate || (b.carInfo && b.carInfo.includes('(') ? b.carInfo.split('(')[1].replace(')', '') : (b.carInfo || ''))).trim(),
     b.size || 'M',
     b.paidAmount || 0,
-    b.paymentMethod === 'package' ? '????????????? (?0)' : (b.paymentMethod || 'PromptPay'),
+    b.paymentMethod === 'package' ? 'สิทธิ์แพ็คเกจ (฿0)' : (b.paymentMethod || 'PromptPay'),
     getStatusLabel(b.status, true),
   ]);
 
   return [header.join('\t'), ...rows.map((r) => r.join('\t'))].join('\n');
 }
-
-
 
 

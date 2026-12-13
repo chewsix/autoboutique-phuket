@@ -23,7 +23,7 @@
 5. **ระบบแจ้งเตือนลูกค้าผ่าน LINE Messaging API:**
    * ส่ง Flex Message แจ้งยืนยันการจอง ยอดเงิน ทะเบียนรถ และอัปเดตสเต็ปงานล้าง 5 ขั้นตอน
 6. **Executive Daily Dashboard (หลังบ้านแอดมิน):**
-   * รหัส PIN ปลอดภัย: `1234` หรือ `8888`
+    * รหัส PIN ตั้งค่าฝั่ง server ด้วยตัวแปร `ADMIN_PIN` (ห้ามใช้ `NEXT_PUBLIC_` — รหัสคู่เริ่มต้น `8888`/`1234` ใช้ได้เฉพาะตอนไม่ตั้งค่า)
    * สรุปรายรับรวมวันนี้ (฿), จำนวนคิววันนี้, จำนวนการใช้สิทธิ์แพ็คเกจ, สถานะคิว (Pending, In Progress, Ready)
    * จัดการแพ็คเกจลูกค้า (เพิ่ม/ลดโควตา, ยกเลิก, ออกแพ็คเกจใหม่)
    * รับรถ Walk-in ด่วน ฿500 และฟังก์ชันล็อกช่องเวลาปิดปรับปรุง
@@ -36,7 +36,7 @@
 * **Language:** TypeScript
 * **Styling:** Tailwind CSS + Google Font Prompt
 * **Icons:** Lucide React
-* **Testing:** Node.js Native Test Runner (`tsx --test`) 34 Test Cases ผ่าน 100%
+* **Testing:** Node.js Native Test Runner (`tsx --test`) 67 Test Cases ผ่าน 100%
 
 ---
 
@@ -46,7 +46,7 @@
 # 1. ติดตั้ง Dependencies
 npm install
 
-# 2. รัน Automated Test Suite (34 Test Cases)
+# 2. รัน Automated Test Suite (67 Test Cases)
 npm test
 
 # 3. รัน Development Server

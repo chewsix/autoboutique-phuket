@@ -70,7 +70,6 @@ import {
   getServiceName,
   generateGoogleCalendarUrl,
   generateIcsCalendarContent,
-  verifyAdminPin,
   SERVICE_SUB_OPTIONS,
   WEEKS_SCHEDULE,
   ADVANCE_MONTHS,
@@ -205,6 +204,7 @@ export default function AutoboutiqueApp() {
   const [adminPinModalOpen, setAdminPinModalOpen] = useState<boolean>(false);
   const [pinInput, setPinInput] = useState<string>('');
   const [pinError, setPinError] = useState<boolean>(false);
+  const [pinErrorMsg, setPinErrorMsg] = useState<string>('');
   const [adminActiveTab, setAdminActiveTab] = useState<'queue' | 'customers' | 'reports'>('queue');
   const [adminDateScope, setAdminDateScope] = useState<'all' | 'today' | 'custom'>('all');
   const [adminSelectedDate, setAdminSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
@@ -405,7 +405,20 @@ export default function AutoboutiqueApp() {
         }
 
         const savedAuth = sessionStorage.getItem('autoboutique_luxe_admin_auth');
-        if (savedAuth === 'true') setIsAdminAuthenticated(true);
+        if (savedAuth === 'true') {
+          fetch('/api/admin-auth')
+            .then((r) => r.json())
+            .then((data) => {
+              if (data?.authenticated) {
+                setIsAdminAuthenticated(true);
+              } else {
+                sessionStorage.removeItem('autoboutique_luxe_admin_auth');
+              }
+            })
+            .catch(() => {
+              sessionStorage.removeItem('autoboutique_luxe_admin_auth');
+            });
+        }
 
         const savedPackages = localStorage.getItem('autoboutique_luxe_customer_packages');
         if (savedPackages) {
@@ -952,20 +965,38 @@ export default function AutoboutiqueApp() {
     );
   };
 
-  // Admin PIN Auth
-  const handlePinSubmit = (e?: React.FormEvent) => {
+  // Admin PIN Auth (verified server-side; PIN never ships to the browser)
+  const handlePinSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (verifyAdminPin(pinInput)) {
-      setIsAdminAuthenticated(true);
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('autoboutique_luxe_admin_auth', 'true');
+    try {
+      const res = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pinInput }),
+      });
+      if (res.ok) {
+        setIsAdminAuthenticated(true);
+        if (typeof window !== 'undefined') {
+          sessionStorage.setItem('autoboutique_luxe_admin_auth', 'true');
+        }
+        setAdminPinModalOpen(false);
+        setPinInput('');
+        setPinError(false);
+        setPinErrorMsg('');
+        setView('admin');
+      } else {
+        let msg = '';
+        try {
+          const data = await res.json();
+          if (typeof data?.error === 'string') msg = data.error;
+        } catch {}
+        setPinError(true);
+        setPinErrorMsg(msg);
+        setPinInput('');
       }
-      setAdminPinModalOpen(false);
-      setPinInput('');
-      setPinError(false);
-      setView('admin');
-    } else {
+    } catch {
       setPinError(true);
+      setPinErrorMsg(isTh ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่' : 'Cannot reach server, please try again');
       setPinInput('');
     }
   };
@@ -2801,11 +2832,12 @@ export default function AutoboutiqueApp() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsAdminAuthenticated(false);
-                    sessionStorage.removeItem('autoboutique_luxe_admin_auth');
-                    setView('booking');
-                  }}
+                onClick={() => {
+                  setIsAdminAuthenticated(false);
+                  sessionStorage.removeItem('autoboutique_luxe_admin_auth');
+                  fetch('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
+                  setView('booking');
+                }}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white text-xs transition"
                 >
                   {isTh ? 'ออกจากระบบ' : 'Lock'}
@@ -4484,7 +4516,7 @@ export default function AutoboutiqueApp() {
                 </div>
 
                 {pinError && (
-                  <p className="text-[11px] text-red-500 font-semibold">{isTh ? 'รหัส PIN ไม่ถูกต้อง' : 'Incorrect PIN'}</p>
+                  <p className="text-[11px] text-red-500 font-semibold">{pinErrorMsg || (isTh ? 'รหัส PIN ไม่ถูกต้อง' : 'Incorrect PIN')}</p>
                 )}
 
                 <div className="flex gap-2 pt-2">
