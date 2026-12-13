@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
   }
   const hasValidSecret = Boolean(INTERNAL_API_SECRET && authHeader === INTERNAL_API_SECRET);
 
-  if (INTERNAL_API_SECRET && !hasValidSecret && !isSameOrigin) {
+  if (!hasValidSecret && !isSameOrigin) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Access forbidden' }, { status: 401 });
   }
 

@@ -26,10 +26,7 @@ function isAuthorizedRequest(req: NextRequest): boolean {
     }
   }
   const hasValidSecret = Boolean(INTERNAL_API_SECRET && authHeader === INTERNAL_API_SECRET);
-  if (INTERNAL_API_SECRET) {
-    return hasValidSecret || isSameOrigin;
-  }
-  return isSameOrigin || !origin;
+  return hasValidSecret || isSameOrigin;
 }
 
 export async function GET(req: NextRequest) {
