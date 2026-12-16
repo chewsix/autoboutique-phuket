@@ -109,7 +109,7 @@ describe('Autoboutique Phuket - Luxury Detailing & Wash Studio Test Suite', () =
     ];
 
     it('TC-07: Slot availability with 1 booking (1 left out of 2)', () => {
-      const availability = getSlotAvailability('2026-11-25', '08:30', mockBookings, []);
+      const availability = getSlotAvailability('2026-11-25', '08:30', mockBookings, [], 2, new Date('2026-11-24T00:00:00Z'));
       assert.strictEqual(availability.booked, 1);
       assert.strictEqual(availability.available, 1);
       assert.strictEqual(availability.isFull, false);
