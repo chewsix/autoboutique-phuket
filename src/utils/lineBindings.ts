@@ -73,12 +73,10 @@ export function loadLineBindings(): LineBindingsStore {
       const raw = fs.readFileSync(filePath, 'utf8');
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
-        memoryStore.byBookingId = { ...memoryStore.byBookingId, ...(parsed.byBookingId || {}) };
-        memoryStore.byPhone = { ...memoryStore.byPhone, ...(parsed.byPhone || {}) };
-        if (parsed.lastActiveUserId) {
-          memoryStore.lastActiveUserId = parsed.lastActiveUserId;
-          memoryStore.lastActiveTimestamp = parsed.lastActiveTimestamp;
-        }
+        memoryStore.byBookingId = parsed.byBookingId || {};
+        memoryStore.byPhone = parsed.byPhone || {};
+        memoryStore.lastActiveUserId = parsed.lastActiveUserId;
+        memoryStore.lastActiveTimestamp = parsed.lastActiveTimestamp;
       }
     }
   } catch (err) {
@@ -88,9 +86,13 @@ export function loadLineBindings(): LineBindingsStore {
 }
 
 export function saveLineBindings(store: LineBindingsStore): void {
+  memoryStore.byBookingId = store.byBookingId || {};
+  memoryStore.byPhone = store.byPhone || {};
+  memoryStore.lastActiveUserId = store.lastActiveUserId;
+  memoryStore.lastActiveTimestamp = store.lastActiveTimestamp;
   try {
     const filePath = ensureDataFile();
-    fs.writeFileSync(filePath, JSON.stringify(store, null, 2), 'utf8');
+    fs.writeFileSync(filePath, JSON.stringify(memoryStore, null, 2), 'utf8');
   } catch (err) {
     // In-memory already updated
   }

@@ -2,6 +2,12 @@
 // API route to get and update LINE bindings for bookings
 
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import {
+  ADMIN_COOKIE_NAME,
+  resolveSessionSecret,
+  verifySessionToken,
+} from '@/server/adminAuth';
 import {
   loadLineBindings,
   saveLineBindings,
@@ -11,26 +17,23 @@ import {
 
 const INTERNAL_API_SECRET = process.env.INTERNAL_API_SECRET;
 
-function isAuthorizedRequest(req: NextRequest): boolean {
+async function isAuthorizedRequest(req: NextRequest): Promise<boolean> {
   const authHeader = req.headers.get('x-internal-secret');
-  const secFetchSite = req.headers.get('sec-fetch-site');
-  const origin = req.headers.get('origin');
-  const host = req.headers.get('host');
-
-  let isSameOrigin = secFetchSite === 'same-origin';
-  if (!isSameOrigin && origin && host) {
-    try {
-      isSameOrigin = new URL(origin).host === host;
-    } catch {
-      isSameOrigin = false;
-    }
-  }
   const hasValidSecret = Boolean(INTERNAL_API_SECRET && authHeader === INTERNAL_API_SECRET);
-  return hasValidSecret || isSameOrigin;
+  if (hasValidSecret) return true;
+
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+  const secret = resolveSessionSecret({
+    adminSessionSecret: process.env.ADMIN_SESSION_SECRET,
+    internalApiSecret: process.env.INTERNAL_API_SECRET,
+    adminPin: process.env.ADMIN_PIN,
+  });
+  return verifySessionToken(token, secret);
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAuthorizedRequest(req)) {
+  if (!(await isAuthorizedRequest(req))) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Access forbidden' }, { status: 401 });
   }
   const store = loadLineBindings();
@@ -42,7 +45,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAuthorizedRequest(req)) {
+  if (!(await isAuthorizedRequest(req))) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Access forbidden' }, { status: 401 });
   }
   try {

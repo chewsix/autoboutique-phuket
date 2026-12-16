@@ -218,7 +218,8 @@ export default function AutoboutiqueApp() {
   // Studio Reporting State (Daily, Monthly, Yearly)
   const [reportType, setReportType] = useState<'daily' | 'monthly' | 'yearly'>('daily');
   const [reportSelectedDate, setReportSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
-  const [reportSelectedMonth, setReportSelectedMonth] = useState<string>('2026-11');
+  const todayBangkok = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+  const [reportSelectedMonth, setReportSelectedMonth] = useState<string>(todayBangkok.slice(0, 7));
   const [reportSelectedYear, setReportSelectedYear] = useState<string>('2026');
   const [crmSearchTerm, setCrmSearchTerm] = useState<string>('');
 
@@ -1255,7 +1256,7 @@ export default function AutoboutiqueApp() {
     const targetBookings = isAllScope
       ? bookings
       : adminDateScope === 'today'
-      ? bookings.filter((b) => b.date === '2026-11-25' || b.date === selectedDate)
+      ? bookings.filter((b) => b.date === todayBangkok || b.date === selectedDate)
       : bookings.filter((b) => b.date === adminSelectedDate);
 
     const activeBookings = targetBookings.filter((b) => b.status !== 'cancelled');
@@ -1288,7 +1289,7 @@ export default function AutoboutiqueApp() {
       if (adminDateScope === 'all') {
         // Show across all dates!
       } else if (adminDateScope === 'today') {
-        const todayStr = '2026-11-25';
+        const todayStr = todayBangkok;
         if (b.date !== todayStr && b.date !== selectedDate) return false;
       } else if (adminDateScope === 'custom') {
         if (b.date !== adminSelectedDate) return false;
@@ -2552,7 +2553,7 @@ export default function AutoboutiqueApp() {
                       <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full transition-all duration-500"
-                          style={{ width: `${(cp.remainingQuota / cp.totalQuota) * 100}%` }}
+                          style={{ width: `${cp.totalQuota > 0 ? (cp.remainingQuota / cp.totalQuota) * 100 : 0}%` }}
                         />
                       </div>
                     </div>
@@ -3105,7 +3106,7 @@ export default function AutoboutiqueApp() {
                             <td className="py-3 px-3.5 whitespace-nowrap">
                               <div className="flex items-center gap-1.5">
                                 <span className="font-bold text-white text-xs">{formatBookingDate(b.date, lang)}</span>
-                                {b.date === '2026-11-25' && (
+                                {b.date === todayBangkok && (
                                   <span className="px-1.5 py-0.5 rounded text-[9px] bg-blue-900/60 text-blue-300 border border-blue-700/50 font-semibold">
                                     {isTh ? 'วันนี้' : 'Today'}
                                   </span>
@@ -4445,7 +4446,7 @@ export default function AutoboutiqueApp() {
                   {isTh ? 'ระบบบริหารจัดการสตูดิโอ' : 'Executive Studio Auth'}
                 </h3>
                 <p className={`text-xs mt-1 ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
-                  {isTh ? 'กรุณากรอกรหัส PIN ผู้ดูแลระบบ (1234 หรือ 8888)' : 'Enter 4-digit security PIN'}
+                  {isTh ? 'กรุณากรอกรหัส PIN ผู้ดูแลระบบ' : 'Enter 4-digit security PIN'}
                 </p>
               </div>
 

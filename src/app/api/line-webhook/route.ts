@@ -23,7 +23,11 @@ export async function POST(req: NextRequest) {
     const rawBody = await req.text();
 
     // 1. Webhook Signature Verification (HMAC-SHA256)
-    if (CHANNEL_SECRET) {
+    if (!CHANNEL_SECRET) {
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json({ success: false, error: 'Server misconfiguration' }, { status: 500 });
+      }
+    } else {
       const signature = req.headers.get('x-line-signature');
       if (!signature) {
         return NextResponse.json({ success: false, error: 'Unauthorized: Missing LINE signature' }, { status: 401 });
@@ -75,10 +79,7 @@ export async function POST(req: NextRequest) {
             text: `🚗 [Autoboutique Phuket]\n✅ ผูกระบบติดตามสถานะรถสำเร็จสำหรับคิว #${bookingId}!\n\nระบบบันทึก LINE ID ของท่าน (${userId.slice(0, 6)}...) เรียบร้อยแล้ว\nเมื่อเจ้าหน้าที่สตูดิโออัปเดตขั้นตอนการล้างรถ ระบบจะส่งการแจ้งเตือนสดตรงเข้าห้องแชทนี้ทันทีครับ ✨\n\n🌐 ตรวจสอบสถานะรถสด: https://autoboutique-phuket.vercel.app/`,
           };
 
-          // Try updating remote status if configured
-          try {
-            updateRemoteBookingStatus(bookingId, 'active_linked');
-          } catch (e) {}
+          // Note: Do not overwrite booking work status (in_progress/completed) with 'active_linked'
         } else if (rawPhone) {
           replyMessage = {
             type: 'text',
@@ -117,6 +118,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, count: events.length });
   } catch (err: any) {
     console.error('LINE Webhook Error:', err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal Server Error' }, { status: 500 });
   }
 }

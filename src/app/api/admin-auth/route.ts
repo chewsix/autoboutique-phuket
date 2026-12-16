@@ -24,7 +24,7 @@ function recentFailures(ip: string, now: number): number[] {
 }
 
 function adminPinEnv(): string | undefined {
-  return process.env.ADMIN_PIN || process.env.NEXT_PUBLIC_ADMIN_PIN;
+  return process.env.ADMIN_PIN;
 }
 
 function sessionSecret(): string {
