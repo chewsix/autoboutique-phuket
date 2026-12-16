@@ -241,6 +241,19 @@ export async function POST(req: NextRequest) {
         : `🚗 [Autoboutique Phuket] กำลังดูแลรถยนต์ของท่าน: ${carDisplay}`,
       contents: {
         type: 'bubble',
+        ...(!isBookingConfirmed
+          ? {
+              hero: {
+                type: 'image',
+                url: isDone
+                  ? `${APP_BASE_URL}/status-ready.png`
+                  : `${APP_BASE_URL}/status-in-progress.png`,
+                size: 'full',
+                aspectRatio: '16:9',
+                aspectMode: 'cover',
+              },
+            }
+          : {}),
         header: {
           type: 'box',
           layout: 'vertical',
@@ -410,6 +423,19 @@ export async function POST(req: NextRequest) {
       altText: `🔔 [ผู้ดูแลสตูดิโอ] มีคิวจองใหม่: #${bookingId} (${carDisplay})`,
       contents: {
         type: 'bubble',
+        ...(!isBookingConfirmed
+          ? {
+              hero: {
+                type: 'image',
+                url: isDone
+                  ? `${APP_BASE_URL}/status-ready.png`
+                  : `${APP_BASE_URL}/status-in-progress.png`,
+                size: 'full',
+                aspectRatio: '16:9',
+                aspectMode: 'cover',
+              },
+            }
+          : {}),
         header: {
           type: 'box',
           layout: 'vertical',
@@ -547,6 +573,19 @@ export async function POST(req: NextRequest) {
       altText: `🚗 อัปเดตสถานะรถ: ${carDisplay} (${stageName})`,
       contents: {
         type: 'bubble',
+        ...(!isBookingConfirmed
+          ? {
+              hero: {
+                type: 'image',
+                url: isDone
+                  ? `${APP_BASE_URL}/status-ready.png`
+                  : `${APP_BASE_URL}/status-in-progress.png`,
+                size: 'full',
+                aspectRatio: '16:9',
+                aspectMode: 'cover',
+              },
+            }
+          : {}),
         header: {
           type: 'box',
           layout: 'vertical',
