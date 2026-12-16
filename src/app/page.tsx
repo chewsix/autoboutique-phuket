@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
-import { getNextAvailableDateBangkok } from '@/utils/bookingLogic';
+import { getNextAvailableDateBangkok, getDynamicWeeksSchedule } from '@/utils/bookingLogic';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -162,6 +162,17 @@ export default function AutoboutiqueApp() {
   const selectedService = SERVICE_SHOWCASE_DATA.wash;
   const [selectedCarSize, setSelectedCarSize] = useState<CarSize>('M');
   const [isTestPriceMode, setIsTestPriceMode] = useState<boolean>(false);
+  const [canUseTestTools, setCanUseTestTools] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const isDev = process.env.NODE_ENV !== 'production';
+    const hasTestFlag = params.get('test') === '1';
+    setCanUseTestTools(isDev || hasTestFlag);
+    if (!isDev && !hasTestFlag) {
+      setIsTestPriceMode(false);
+    }
+  }, []);
   const [selectedSubOption, setSelectedSubOption] = useState<string>('standard');
   const [selectedDate, setSelectedDate] = useState<string>(() => getNextAvailableDateBangkok());
 
@@ -1945,7 +1956,7 @@ export default function AutoboutiqueApp() {
                 <div className="space-y-3">
                   {/* Week Selector Chips */}
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-                    {WEEKS_SCHEDULE.map((w, idx) => (
+                    {getDynamicWeeksSchedule(3).map((w, idx) => (
                       <button
                         key={w.weekIndex}
                         type="button"

@@ -840,6 +840,61 @@ export function getNextAvailableDateBangkok(now: Date = new Date()): string {
   return todayStr;
 }
 
+export function getDynamicWeeksSchedule(weekCount: number = 3, now: Date = new Date()): WeekSchedule[] {
+  const todayStr = getTodayBangkok(now);
+  const [ty, tm, td] = todayStr.split('-').map((n) => parseInt(n, 10));
+  const todayDate = new Date(ty, (tm || 1) - 1, td || 1);
+  const dayOfWeek = todayDate.getDay();
+  const diffToMonday = dayOfWeek === 0 ? 1 : 1 - dayOfWeek;
+
+  const firstMonday = new Date(todayDate);
+  firstMonday.setDate(todayDate.getDate() + diffToMonday);
+
+  const weeks: WeekSchedule[] = [];
+  for (let w = 0; w < weekCount; w++) {
+    const weekMonday = new Date(firstMonday);
+    weekMonday.setDate(firstMonday.getDate() + w * 7);
+
+    const dates: DateOption[] = [];
+    for (let i = 0; i < 6; i++) {
+      const cur = new Date(weekMonday);
+      cur.setDate(weekMonday.getDate() + i);
+      const cy = cur.getFullYear();
+      const cm = String(cur.getMonth() + 1).padStart(2, '0');
+      const cdNum = String(cur.getDate()).padStart(2, '0');
+      const cStr = `${cy}-${cm}-${cdNum}`;
+      const cDow = cur.getDay();
+      const isPast = cStr < todayStr;
+      const isSunday = cDow === 0;
+
+      dates.push({
+        dateStr: cStr,
+        dayTh: DAY_NAMES_TH[cDow],
+        dayEn: DAY_NAMES_EN[cDow],
+        dayRu: DAY_NAMES_RU[cDow],
+        dateNum: cdNum + (isSunday ? ' (ปิด)' : ''),
+        isClosed: isSunday || isPast,
+        isPast,
+        isToday: cStr === todayStr,
+      });
+    }
+
+    const repDate = new Date(weekMonday);
+    repDate.setDate(weekMonday.getDate() + 2);
+    const mIdx = repDate.getMonth();
+    const yr = repDate.getFullYear();
+
+    weeks.push({
+      weekIndex: w,
+      monthTh: `${TH_MONTHS_FULL[mIdx]} ${yr + 543}`,
+      monthEn: `${EN_MONTHS_FULL[mIdx]} ${yr}`,
+      monthRu: `${RU_MONTHS_FULL[mIdx]} ${yr}`,
+      dates,
+    });
+  }
+  return weeks;
+}
+
 // Slot Count & Availability
 export function getSlotAvailability(
   dateStr: string,
