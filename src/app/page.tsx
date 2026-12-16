@@ -1,5 +1,7 @@
 ﻿'use client';
 
+export const dynamic = 'force-dynamic';
+
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
@@ -1532,7 +1534,7 @@ export default function AutoboutiqueApp() {
                   </span>
                 </div>
                 <p className="text-[10px] sm:text-[11px] text-slate-400 font-normal truncate">
-                  {isTh ? 'สตูดิโอดักฝุ่น & ล้างรถระดับพรีเมียม (Est. 2008)' : 'Luxury Automotive Detailing Studio (Est. 2008)'}
+                  {isTh ? 'สตูดิโอดีเทลลิ่ง & ล้างรถระดับพรีเมียม (Est. 2008)' : 'Luxury Automotive Detailing Studio (Est. 2008)'}
                 </p>
               </div>
             </div>
