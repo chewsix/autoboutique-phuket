@@ -819,6 +819,27 @@ export function isSlotPast(
   return slotMins <= nowMins + bufferMinutes;
 }
 
+export function getNextAvailableDateBangkok(now: Date = new Date()): string {
+  const todayStr = getTodayBangkok(now);
+  const hasSlotToday =
+    !isDateSunday(todayStr) && TIME_SLOTS.some((slot) => !isSlotPast(todayStr, slot, 15, now));
+
+  if (hasSlotToday) return todayStr;
+
+  const [y, m, d] = todayStr.split('-').map((n) => parseInt(n, 10));
+  const cursor = new Date(y, (m || 1) - 1, d || 1);
+  for (let i = 1; i <= 7; i++) {
+    cursor.setDate(cursor.getDate() + 1);
+    if (cursor.getDay() !== 0) {
+      const cy = cursor.getFullYear();
+      const cm = String(cursor.getMonth() + 1).padStart(2, '0');
+      const cd = String(cursor.getDate()).padStart(2, '0');
+      return `${cy}-${cm}-${cd}`;
+    }
+  }
+  return todayStr;
+}
+
 // Slot Count & Availability
 export function getSlotAvailability(
   dateStr: string,

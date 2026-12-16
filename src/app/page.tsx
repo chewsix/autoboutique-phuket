@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
+import { getNextAvailableDateBangkok } from '@/utils/bookingLogic';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -160,7 +161,17 @@ export default function AutoboutiqueApp() {
   const [selectedCarSize, setSelectedCarSize] = useState<CarSize>('M');
   const [isTestPriceMode, setIsTestPriceMode] = useState<boolean>(false);
   const [selectedSubOption, setSelectedSubOption] = useState<string>('standard');
-  const [selectedDate, setSelectedDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
+  const [selectedDate, setSelectedDate] = useState<string>(() => getNextAvailableDateBangkok());
+
+  useEffect(() => {
+    const syncLiveTime = () => {
+      const nextValid = getNextAvailableDateBangkok(new Date());
+      setSelectedDate((prev) => (prev < nextValid ? nextValid : prev));
+    };
+    syncLiveTime();
+    const timer = setInterval(syncLiveTime, 60_000);
+    return () => clearInterval(timer);
+  }, []);
   const [bookingTimeSlot, setBookingTimeSlot] = useState<string>('09:30');
   const [selectedWeekIdx, setSelectedWeekIdx] = useState<number>(0);
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(0);
