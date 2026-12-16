@@ -237,8 +237,8 @@ export async function POST(req: NextRequest) {
       altText: isBookingConfirmed
         ? `✅ ยืนยันการจองคิวล้างรถสำเร็จ: ${carDisplay} (${date} เวลา ${timeSlot} น.)`
         : isDone
-        ? `✨ [Autoboutique Phuket] พร้อมรับรถ: ${carDisplay}`
-        : `🚗 [Autoboutique Phuket] กำลังดำเนินการ: ${carDisplay}`,
+        ? `✨ [Autoboutique Phuket] ดำเนินการเสร็จสมบูรณ์ พร้อมส่งมอบรถยนต์: ${carDisplay}`
+        : `🚗 [Autoboutique Phuket] กำลังดูแลรถยนต์ของท่าน: ${carDisplay}`,
       contents: {
         type: 'bubble',
         header: {
@@ -259,8 +259,8 @@ export async function POST(req: NextRequest) {
               text: isBookingConfirmed
                 ? '✅ ยืนยันการจองคิวล้างรถสำเร็จ!'
                 : isDone
-                ? '✨ พร้อมรับรถแล้ว'
-                : '🚗 กำลังดำเนินการ',
+                ? '✨ ดำเนินการเสร็จสมบูรณ์ พร้อมส่งมอบรถยนต์'
+                : '🚗 กำลังดูแลรถยนต์ของท่าน',
               weight: 'bold',
               color: '#FFFFFF',
               size: 'md',
@@ -282,7 +282,7 @@ export async function POST(req: NextRequest) {
             },
             {
               type: 'text',
-              text: isDone ? 'สถานะ: พร้อมรับรถ' : 'สถานะ: กำลังดำเนินการ',
+              text: isDone ? 'สถานะ: ดำเนินการเสร็จสมบูรณ์ พร้อมส่งมอบรถยนต์' : 'สถานะ: กำลังดูแลรถยนต์ของท่าน',
               size: 'xs',
               color: isDone ? '#059669' : '#1D4ED8',
               weight: 'bold',
@@ -343,7 +343,7 @@ export async function POST(req: NextRequest) {
                         { type: 'text', text: 'สถานะงาน:', size: 'xs', color: '#64748B', flex: 4 },
                         {
                           type: 'text',
-                          text: isDone ? '✨ พร้อมรับรถ' : '🚗 กำลังดำเนินการ',
+                          text: isDone ? '✨ เสร็จสมบูรณ์ พร้อมส่งมอบ' : '🚗 กำลังดูแลรถยนต์ของท่าน',
                           size: 'xs',
                           color: isDone ? '#059669' : '#0284C7',
                           weight: 'bold',
@@ -696,8 +696,8 @@ export async function POST(req: NextRequest) {
       } else {
         if (customerUserId) {
           const stageText = isDone
-            ? `✨ [Autoboutique Phuket] สถานะ: พร้อมรับรถ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nสามารถติดต่อรับรถที่สตูดิโอได้ทันทีครับ 🚗💨`
-            : `🚗 [Autoboutique Phuket] สถานะ: กำลังดำเนินการ\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nเจ้าหน้าที่กำลังทำความสะอาดและดูแลอย่างประณีตครับ ✨`;
+            ? `✨ [Autoboutique Phuket] ดำเนินการเสร็จสมบูรณ์ พร้อมส่งมอบรถยนต์\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nสามารถติดต่อรับรถที่สตูดิโอได้ทันทีครับ 🚗💨`
+            : `🚗 [Autoboutique Phuket] กำลังดูแลรถยนต์ของท่าน\n🚗 รถยนต์: ${carInfo}\n👤 คุณ: ${customerName}\n🔖 รหัสจอง: #${bookingId}\nเจ้าหน้าที่กำลังทำความสะอาดและดูแลอย่างประณีตครับ ✨`;
           customerSent = await sendPush(customerUserId, customerFlexMessage, stageText);
         }
 
