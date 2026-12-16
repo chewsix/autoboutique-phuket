@@ -780,20 +780,61 @@ export function calculatePrice(
   };
 }
 
+export function getTodayBangkok(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+export function getNowBangkokMinutes(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(now);
+
+  const h = parseInt(parts.find((p) => p.type === 'hour')?.value || '0', 10);
+  const m = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
+  return h * 60 + m;
+}
+
+export function isSlotPast(
+  dateStr: string,
+  slotTime: string,
+  bufferMinutes: number = 15,
+  now: Date = new Date()
+): boolean {
+  const todayStr = getTodayBangkok(now);
+  if (dateStr < todayStr) return true;
+  if (dateStr > todayStr) return false;
+
+  const cleanTime = (slotTime || '08:30').split('-')[0].trim();
+  const [hStr, mStr] = cleanTime.split(':');
+  const slotMins = parseInt(hStr || '0', 10) * 60 + parseInt(mStr || '0', 10);
+  const nowMins = getNowBangkokMinutes(now);
+  return slotMins <= nowMins + bufferMinutes;
+}
+
 // Slot Count & Availability
 export function getSlotAvailability(
   dateStr: string,
   slotTime: string,
   bookings: BookingRecord[],
   lockedSlots: string[] = [],
-  totalBays: number = 2
+  totalBays: number = 2,
+  now: Date = new Date()
 ) {
   const isSunday = isDateSunday(dateStr);
 
   const slotKey = `${dateStr}_${slotTime}`;
   const isLocked = lockedSlots.includes(slotKey);
+  const past = isSlotPast(dateStr, slotTime, 15, now);
 
-  if (isSunday || isLocked) {
+  if (isSunday || isLocked || past) {
     return {
       booked: totalBays,
       total: totalBays,
@@ -801,6 +842,7 @@ export function getSlotAvailability(
       isFull: true,
       isClosed: isSunday,
       isLocked: isLocked,
+      isPast: past,
     };
   }
 
